@@ -27,7 +27,7 @@
 
     <link rel="canonical" href="{{ canonical | default(site.url + "/") }}">
 
-    <meta name="robots" content="{% if noindex %}noindex, nofollow{% else %}index, follow{% endif %}">
+    <meta name="robots" content="{% if noindex or site.isStaging %}noindex, nofollow{% else %}index, follow{% endif %}">
     <meta name="keywords" content="foundry vtt, foundry vtt modules, ttrpg tools, gm tools, rest module, soundscape module, settlement generator, tabletop rpg">
 
 {% if module %}

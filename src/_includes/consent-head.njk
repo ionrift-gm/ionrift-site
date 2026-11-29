@@ -35,7 +35,7 @@
             } catch (e) {}
             window.ionriftConsent = choice === 'granted' || choice === 'denied' ? choice : 'unset';
             window.ionriftLoadGA = function () {
-                if (window.ionriftGaLoaded) return;
+                if (!window.ionriftGaId || window.ionriftGaLoaded) return;
                 window.ionriftGaLoaded = true;
                 gtag('consent', 'update', { analytics_storage: 'granted' });
                 var s = document.createElement('script');

@@ -32,7 +32,7 @@
     <link rel="next" href="{{ site.url }}{{ pagination.href.next | url }}">
 {% endif %}
 
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="{% if noindex or site.isStaging %}noindex, nofollow{% else %}index, follow{% endif %}">
 
     {% include "consent-head.njk" %}
 

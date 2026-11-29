@@ -1,12 +1,19 @@
 /**
  * Global site data. Override IONRIFT_MEDIA_BASE for a different GCS bucket or prefix.
  */
+const isStaging = process.env.STAGING === "1";
+const siteUrl = (
+  process.env.SITE_URL ||
+  (isStaging ? "https://staging.ionrift.cloud" : "https://ionrift.cloud")
+).replace(/\/+$/, "");
+
 export default {
   name: "Ionrift Workshop",
-  url: "https://ionrift.cloud",
+  isStaging,
+  url: siteUrl,
   author: {
     name: "The Austere Maker",
-    url: "https://ionrift.cloud",
+    url: siteUrl,
   },
   get mediaBaseUrl() {
     return (
@@ -17,13 +24,13 @@ export default {
   get year() {
     return new Date().getFullYear();
   },
-  /** GA4 measurement ID. Only loaded after the visitor accepts analytics (see _includes/consent-head.njk). */
-  gaId: "G-65B9N0FZC0",
+  /** GA4 measurement ID. Disabled on staging; only loaded after analytics consent in prod. */
+  gaId: isStaging ? "" : "G-65B9N0FZC0",
   contactEmail: "ionrift.gm@gmail.com",
   patreonUrl: "https://www.patreon.com/c/Ionrift",
   youtube: "https://www.youtube.com/@IonRift-workshop",
   patreonPackCollectionUrl:
     "https://www.patreon.com/collection/2079931?view=expanded",
-  myContentUrl: "https://ionrift.cloud/overlay-shelf/",
-  overlayShelfUrl: "https://ionrift.cloud/overlay-shelf/",
+  myContentUrl: `${siteUrl}/overlay-shelf/`,
+  overlayShelfUrl: `${siteUrl}/overlay-shelf/`,
 };

@@ -1,5 +1,6 @@
 node_modules/
 _site/
+.staging-dist/
 
 # Agent handoff specs (ephemeral — see DEV_PROTOCOLS.md §30)
 .cursor/
