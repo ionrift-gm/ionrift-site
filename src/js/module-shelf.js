@@ -1,5 +1,5 @@
 /**
- * Module Shelf: one-stop Foundry module install desk (public manifests + Patreon tokens).
+ * Module Shelf: searchable 3-column workshop catalogue + Foundry manifest install desk.
  */
 
 import {
@@ -13,6 +13,7 @@ import {
 import { track } from "./track.js";
 
 const PATREON_HOME = "https://www.patreon.com/c/Ionrift";
+const PATREON_ICON = `<svg width="12" height="12" viewBox="0 0 24 24" fill="#F96854" aria-hidden="true"><path d="M15.386.524c-4.764 0-8.64 3.876-8.64 8.64 0 4.75 3.876 8.613 8.64 8.613 4.75 0 8.614-3.864 8.614-8.613C24 4.4 20.136.524 15.386.524zM.003 23.537h4.22V.524H.003z"/></svg>`;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -38,13 +39,16 @@ function renderAuthChrome(session = getSession()) {
   if (!slot) return;
   if (session.authenticated) {
     slot.innerHTML = `
-      <span class="shelf-auth-chip" id="module-shelf-auth-chip">
-        <span class="shelf-auth-tier">Connected · ${escapeHtml(session.tier || "Free")}</span>
+      <span class="v2-auth-chip" id="module-shelf-auth-chip">
+        <span class="v2-auth-tier">Connected &middot; ${escapeHtml(session.tier || "Free")}</span>
         <button type="button" class="btn btn-secondary btn-sm" id="module-shelf-disconnect-btn">Disconnect</button>
       </span>`;
   } else {
     slot.innerHTML = `
-      <button type="button" class="btn btn-secondary" id="module-shelf-connect-btn">Connect Patreon</button>`;
+      <button type="button" class="btn btn-patreon" id="module-shelf-connect-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.386.524c-4.764 0-8.64 3.876-8.64 8.64 0 4.75 3.876 8.613 8.64 8.613 4.75 0 8.614-3.864 8.614-8.613C24 4.4 20.136.524 15.386.524zM.003 23.537h4.22V.524H.003z"/></svg>
+        <span>Connect Patreon</span>
+      </button>`;
   }
 }
 
@@ -67,90 +71,116 @@ function setPageNote(message, { error = false } = {}) {
   if (!message) {
     note.hidden = true;
     note.textContent = "";
-    note.classList.toggle("module-shelf-note--error", false);
+    note.classList.toggle("v2-shelf-feedback--error", false);
     return;
   }
   note.hidden = false;
   note.textContent = message;
-  note.classList.toggle("module-shelf-note--error", error);
+  note.classList.toggle("v2-shelf-feedback--error", error);
 }
 
-function renderRow(row, session) {
-  const accent = row.accent ? ` style="--shelf-module-accent: ${escapeHtml(row.accent)}"` : "";
-  const icon = row.icon
-    ? `<img class="module-shelf-row-icon" src="${escapeHtml(row.icon)}" alt="" width="40" height="40" loading="lazy">`
-    : `<span class="module-shelf-row-icon module-shelf-row-icon--empty" aria-hidden="true"></span>`;
+/** GA access value for a card: the module's own gate, never the visitor's tier. */
+function rowAccess(row) {
+  if (row.method !== "patreon-manifest") return "public";
+  return String(row.minTier || "Acolyte").toLowerCase();
+}
 
-  const metaBits = [];
-  if (row.detailUrl) {
-    metaBits.push(`<a class="module-shelf-row-detail" href="${escapeHtml(row.detailUrl)}">Module page</a>`);
+function filterTagsForRow(row) {
+  const tags = ["all"];
+  if (row.status === "roadmap") {
+    tags.push("roadmap");
+    return tags.join(" ");
   }
-  if (row.foundryPackage) {
-    metaBits.push(
-      `<a class="module-shelf-row-detail" href="${escapeHtml(row.foundryPackage)}" target="_blank" rel="noopener">Foundry</a>`
-    );
+  if (row.status === "ea") tags.push("ea");
+  if (row.method === "foundry" || row.method === "github") {
+    tags.push("free");
+  } else if (row.method === "patreon-manifest") {
+    if (row.minTier === "Free") tags.push("members");
+    else tags.push("subscribers");
   }
-  if (row.github) {
-    metaBits.push(
-      `<a class="module-shelf-row-detail" href="${escapeHtml(row.github)}" target="_blank" rel="noopener">GitHub</a>`
-    );
-  }
-  const meta = metaBits.length
-    ? `<div class="module-shelf-row-meta">${metaBits.join('<span class="module-shelf-row-meta-sep" aria-hidden="true"> · </span>')}</div>`
-    : "";
+  return tags.join(" ");
+}
 
-  const actions = [];
+function renderBadges(row) {
+  const badges = [];
+  if (row.method === "patreon-manifest") {
+    const label = row.minTier === "Free" ? "Patreon | Member" : "Patreon Subscribers";
+    badges.push(`<span class="ui-badge ui-badge--patreon-blue">${PATREON_ICON}<span>${escapeHtml(label)}</span></span>`);
+  } else if (row.status !== "roadmap") {
+    badges.push(`<span class="ui-badge ui-badge--free">Free</span>`);
+  } else {
+    badges.push(`<span class="ui-badge ui-badge--patreon-blue">${PATREON_ICON}<span>Patreon</span></span>`);
+  }
+
+  if (row.status === "ea") {
+    badges.push(`<span class="ui-badge ui-badge--neon">Early access</span>`);
+  } else if (row.status === "roadmap") {
+    badges.push(`<span class="ui-badge ui-badge--gold">In development</span>`);
+  } else {
+    badges.push(`<span class="ui-badge ui-badge--teal">Released</span>`);
+  }
+  return badges.join("");
+}
+
+function renderInstallControl(row, session) {
+  if (row.status === "roadmap") return "";
   if (row.method === "foundry" || row.method === "github") {
     if (row.manifest) {
-      actions.push(
-        `<button type="button" class="btn btn-secondary btn-sm" data-copy-manifest="${escapeHtml(row.manifest)}">Copy manifest URL</button>`
-      );
-    } else if (row.github) {
-      // No manifest in catalogue; fall back to repo only in actions.
-      actions.push(
-        `<a class="btn btn-secondary btn-sm" href="${escapeHtml(row.github)}" target="_blank" rel="noopener" data-install-github data-track-skip>GitHub</a>`
-      );
+      return `<button type="button" class="btn btn-secondary btn-sm" data-copy-manifest="${escapeHtml(row.manifest)}">Copy manifest</button>`;
+    }
+    if (row.github) {
+      return `<a class="btn btn-secondary btn-sm" href="${escapeHtml(row.github)}" target="_blank" rel="noopener" data-install-github data-track-skip>GitHub</a>`;
     }
   } else if (row.method === "patreon-manifest") {
     const need = row.minTier || "Acolyte";
     if (session.authenticated && tierAtLeast(session.tier, need)) {
-      actions.push(
-        `<button type="button" class="btn btn-primary btn-sm" data-mint-module="${escapeHtml(row.packageId)}">Copy Foundry install link</button>`
-      );
-    } else if (!session.authenticated) {
-      actions.push(
-        `<span class="module-shelf-row-gate">Connect Patreon (${escapeHtml(need)}+) for a personal install link.</span>`
-      );
-    } else {
-      actions.push(
-        `<span class="module-shelf-row-gate">${escapeHtml(need)}+ unlocks a personal install link. <a href="${PATREON_HOME}" target="_blank" rel="noopener">Patreon</a></span>`
-      );
+      return `<button type="button" class="btn btn-primary btn-sm" data-mint-module="${escapeHtml(row.packageId)}">Copy install link</button>`;
     }
+    if (!session.authenticated) {
+      return `<button type="button" class="btn btn-secondary btn-sm" data-prompt-connect>Unlock (${escapeHtml(need)}+)</button>`;
+    }
+    return `<a class="btn btn-secondary btn-sm" href="${PATREON_HOME}" target="_blank" rel="noopener">Upgrade (${escapeHtml(need)}+)</a>`;
   }
-
-  const access = row.accessLabel
-    ? `<span class="module-shelf-row-access">${escapeHtml(row.accessLabel)}</span>`
-    : "";
-
-  return `
-    <article class="module-shelf-row" data-module-id="${escapeHtml(row.id)}" data-access="${escapeHtml(rowAccess(row))}"${accent}>
-      ${icon}
-      <div class="module-shelf-row-body">
-        <div class="module-shelf-row-heading">
-          <h3 class="module-shelf-row-title">${escapeHtml(row.name)}</h3>
-          ${access}
-        </div>
-        <p class="module-shelf-row-tag">${escapeHtml(row.tagline)}</p>
-        ${meta}
-      </div>
-      <div class="module-shelf-row-actions">${actions.join(" ")}</div>
-    </article>`;
+  return "";
 }
 
-/** GA access value for a row: the module's own gate, never the visitor's tier. */
-function rowAccess(row) {
-  if (row.method !== "patreon-manifest") return "public";
-  return String(row.minTier || "Acolyte").toLowerCase();
+function renderCard(row, session) {
+  const icon = row.icon
+    ? `<img src="${escapeHtml(row.icon)}" alt="" width="48" height="48" loading="lazy" decoding="async">`
+    : "";
+
+  const chips = [];
+  if (Array.isArray(row.highlights) && row.highlights.length) {
+    for (const h of row.highlights) chips.push(`<span class="v2-chip">${escapeHtml(h)}</span>`);
+  } else if (row.compatibility) {
+    chips.push(`<span class="v2-chip">Foundry ${escapeHtml(row.compatibility)}</span>`);
+  }
+  const chipHtml = chips.length ? `<div class="v2-chip-row">${chips.join("")}</div>` : "";
+
+  const viewLink = row.detailUrl
+    ? `<a class="v2-card-link" href="${escapeHtml(row.detailUrl)}">View module <span aria-hidden="true">&rarr;</span></a>`
+    : row.github
+      ? `<a class="v2-card-link" href="${escapeHtml(row.github)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&rarr;</span></a>`
+      : `<span class="v2-card-link v2-card-link--muted">${row.status === "roadmap" ? "Taking shape" : "Shelf utility"}</span>`;
+
+  const installBtn = renderInstallControl(row, session);
+  const searchText = [row.name, row.tagline, row.description, ...(row.highlights || [])].join(" ");
+
+  return `
+    <article class="v2-module-card" data-filter-item data-filter-tags="${escapeHtml(filterTagsForRow(row))}" data-filter-text="${escapeHtml(searchText)}" data-module-id="${escapeHtml(row.id)}" data-access="${escapeHtml(rowAccess(row))}">
+      <div class="v2-module-card-top">
+        <div class="v2-module-icon">${icon}</div>
+        <div class="v2-module-badges">${renderBadges(row)}</div>
+      </div>
+      <h3 class="v2-module-title">${escapeHtml(row.name)}</h3>
+      <p class="v2-module-tagline">${escapeHtml(row.tagline)}</p>
+      <p class="v2-module-desc">${escapeHtml(row.description || "Foundry VTT utility module from Ionrift Workshop.")}</p>
+      ${chipHtml}
+      <div class="v2-module-foot">
+        ${viewLink}
+        ${installBtn}
+      </div>
+    </article>`;
 }
 
 function renderList() {
@@ -159,50 +189,11 @@ function renderList() {
   const catalog = readCatalog();
   const session = getSession();
   if (!catalog.length) {
-    host.innerHTML = `<p class="shelf-empty">No installable modules in the catalogue yet.</p>`;
+    host.innerHTML = `<p class="shelf-empty">No modules in the catalogue yet.</p>`;
     return;
   }
-
-  const isMembers = (row) => row.method === "patreon-manifest" && row.minTier === "Free";
-  const members = catalog.filter(isMembers);
-  const premium = catalog.filter((row) => row.method === "patreon-manifest" && !isMembers(row));
-  const open = catalog.filter((row) => row.method === "foundry" || row.method === "github");
-
-  const parts = [];
-  if (members.length) {
-    parts.push(`
-      <section class="module-shelf-group" aria-labelledby="module-shelf-members-heading">
-        <div class="module-shelf-group-head">
-          <h3 id="module-shelf-members-heading" class="module-shelf-group-title">Members</h3>
-          <p class="shelf-note">Free and paid Patreon members. Connect Patreon, then copy your personal install link.</p>
-        </div>
-        <div class="module-shelf-list">${members.map((row) => renderRow(row, session)).join("")}</div>
-      </section>`);
-  }
-  if (premium.length) {
-    parts.push(`
-      <section class="module-shelf-group" aria-labelledby="module-shelf-premium-heading">
-        <div class="module-shelf-group-head">
-          <h3 id="module-shelf-premium-heading" class="module-shelf-group-title">Premium</h3>
-          <p class="shelf-note">
-            Connect Patreon, then copy a personal Foundry install link. Please do not post those links publicly.
-          </p>
-        </div>
-        <div class="module-shelf-list">${premium.map((row) => renderRow(row, session)).join("")}</div>
-      </section>`);
-  }
-  if (open.length) {
-    parts.push(`
-      <section class="module-shelf-group" aria-labelledby="module-shelf-open-heading">
-        <div class="module-shelf-group-head">
-          <h3 id="module-shelf-open-heading" class="module-shelf-group-title">Open modules</h3>
-          <p class="shelf-note">Public Foundry or GitHub installs. No Patreon login required.</p>
-        </div>
-        <div class="module-shelf-list">${open.map((row) => renderRow(row, session)).join("")}</div>
-      </section>`);
-  }
-
-  host.innerHTML = parts.join("");
+  host.innerHTML = catalog.map((row) => renderCard(row, session)).join("");
+  document.getElementById("module-shelf-filter-root")?.dispatchEvent(new CustomEvent("ionrift:items-rendered"));
 }
 
 async function runConnect() {
@@ -222,7 +213,7 @@ async function runConnect() {
     }
     renderAuthChrome(getSession());
     renderList();
-    setPageNote("Connected. Premium install links unlock for your tier.");
+    setPageNote("Connected. Personal Foundry install links unlocked for your tier.");
   } catch (err) {
     console.warn("Module Shelf: Connect failed", err);
     renderAuthChrome(getSession());
@@ -255,6 +246,11 @@ function wireUi() {
     const moduleId = (el) => el.closest("[data-module-id]")?.getAttribute("data-module-id") || undefined;
     const access = (el) => el.closest("[data-access]")?.getAttribute("data-access") || undefined;
 
+    if (target.closest("[data-prompt-connect]")) {
+      await runConnect();
+      return;
+    }
+
     const githubBtn = target.closest("a[data-install-github]");
     if (githubBtn) {
       track("module_install", { module_id: moduleId(githubBtn), method: "github", access: access(githubBtn) });
@@ -268,7 +264,12 @@ function wireUi() {
       try {
         await copyText(url);
         track("module_install", { module_id: moduleId(copyBtn), method: "copy_manifest", access: access(copyBtn) });
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
         setPageNote("Copied public manifest URL. Paste into Foundry Add-on Modules.");
+        setTimeout(() => {
+          copyBtn.textContent = prev || "Copy manifest";
+        }, 1800);
       } catch (err) {
         setPageNote(String(err?.message || err), { error: true });
       }
@@ -287,15 +288,15 @@ function wireUi() {
       if (!data?.manifestUrl) throw new Error("missing-manifest-url");
       await copyText(data.manifestUrl);
       track("module_install", { module_id: moduleId(mintBtn), method: "install_link", access: access(mintBtn) });
-      mintBtn.textContent = "Copied";
+      mintBtn.textContent = "Copied!";
       setPageNote(
         data.rotated
           ? "Copied. Previous install link for this module was replaced. Paste into Foundry Add-on Modules. Personal key: please do not post publicly."
-          : "Copied. Paste into Foundry Add-on Modules. Personal key: please do not post publicly."
+          : "Copied. Paste into Foundry Add-on Modules. Personal key: please do not post publicly.",
       );
     } catch (err) {
       console.warn("Module Shelf: mint failed", err);
-      mintBtn.textContent = prev || "Copy Foundry install link";
+      mintBtn.textContent = prev || "Copy install link";
       setPageNote(String(err?.message || err), { error: true });
       if (String(err?.message) === "unauthorized" || String(err?.message) === "not-authenticated") {
         await runConnect();
@@ -304,8 +305,8 @@ function wireUi() {
     } finally {
       setTimeout(() => {
         mintBtn.disabled = false;
-        if (mintBtn.textContent === "Copied" || mintBtn.textContent === "Minting...") {
-          mintBtn.textContent = "Copy Foundry install link";
+        if (mintBtn.textContent === "Copied!" || mintBtn.textContent === "Minting...") {
+          mintBtn.textContent = "Copy install link";
         }
       }, 2000);
     }

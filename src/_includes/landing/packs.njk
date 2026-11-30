@@ -1,35 +1,53 @@
-<!-- ═══ Content packs (teaser) ═══ -->
-        <section class="section section-packs" id="packs" data-track-location="home_packs">
-            <div class="section-packs-stage">
-                <div class="container">
-                    <div class="section-header">
-                        <h2 class="section-title">Packs for the table</h2>
-                        <p class="section-lead">Compendium packs that extend the free modules with recipes, terrain events, loot tables, and sound. One subscription unlocks the library. Download from the <a href="/overlay-shelf/">Packs</a> page.</p>
+<!-- ═══ Content Packs (Paginated 2x2 Showcase) ═══ -->
+        <section class="section section--solid" id="packs" data-track-location="home_packs">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-eyebrow">
+                        <img src="/img/eyebrow-ornament.svg" alt="" width="25" height="18" class="eyebrow-ornament">
+                        <span>FOUNDRY VTT PACKS</span>
+                        <img src="/img/eyebrow-ornament.svg" alt="" width="25" height="18" class="eyebrow-ornament eyebrow-ornament--right">
                     </div>
+                    <h2 class="section-title">Packs for the table</h2>
+                    <p class="section-subtitle section-subtitle--wide">
+                        Compendium packs that extend the free modules with recipes, terrain events, loot tables, and sound.<br>
+                        One subscription unlocks the library. Keep what you install, even if you cancel!
+                    </p>
+                    <p class="section-subnote">Download from the <a href="/overlay-shelf/">Packs</a> page.</p>
                 </div>
 
-                <div class="container">
-                    <div class="pack-grid pack-grid--landing">
-{% for pack in packShowcase.landing %}
-                        <a href="/overlays/" class="pack-card" style="--module-color: {{ pack.accent }}; --module-icon-color: {{ pack.iconAccent }};">
-                            <div class="pack-card-media">
-                                <img src="{{ pack.image }}" alt="" width="900" height="900" loading="lazy" decoding="async">
+                <div class="v2-carousel" data-carousel data-per-page-desktop="4" data-per-page-tablet="2" data-per-page-mobile="1">
+                    <button type="button" class="v2-carousel-arrow v2-carousel-arrow--prev" data-carousel-prev aria-label="Previous packs">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+
+                    <div class="v2-pack-grid" data-carousel-track>
+{% for pack in packShowcase.all %}
+{% set packBadgeClass = "ui-badge--teal" %}
+{% set packBadgeLabel = "Released" %}
 {% if pack.preview %}
-                                <span class="pack-flag">Taking shape</span>
+    {% set packBadgeClass = "ui-badge--gold" %}
+    {% set packBadgeLabel = "Taking shape" %}
+{% elif pack.tierBadge != "public" %}
+    {% set packBadgeClass = "ui-badge--patreon-blue" %}
+    {% set packBadgeLabel = pack.tierLabel %}
 {% endif %}
+                        <a href="/overlay-shelf/" class="v2-pack-card" data-carousel-item>
+                            <div class="v2-pack-media">
+                                <img src="{{ pack.image }}" alt="" width="640" height="360" loading="lazy" decoding="async">
                             </div>
-                            <div class="pack-card-body">
-                                <div class="pack-card-top">
-                                    <h3 class="pack-name">{{ pack.name }}</h3>
-                                    <span class="pack-tier pack-tier--{{ pack.tierBadge }}">{{ pack.tierLabel }}</span>
+                            <div class="v2-pack-divider"></div>
+                            <div class="v2-pack-body">
+                                <div class="v2-pack-head">
+                                    <h3 class="v2-pack-title">{{ pack.name }}</h3>
+                                    <span class="ui-badge {{ packBadgeClass }}">{{ packBadgeLabel }}</span>
                                 </div>
-                                <p class="pack-desc">{{ pack.description }}</p>
-                                <div class="pack-modules">
+                                <p class="v2-pack-desc">{{ pack.description }}</p>
+                                <div class="v2-chip-row">
 {% if pack.ai %}
-                                    <span class="shelf-tile-badge shelf-tile-badge--generative pack-ai-badge">Includes AI {{ pack.ai }}</span>
+                                    <span class="v2-chip">Includes AI {{ pack.ai }}</span>
 {% endif %}
 {% for mod in pack.modules %}
-                                    <span class="pack-module-tag">{{ mod }}</span>
+                                    <span class="v2-chip">{{ mod }}</span>
 {% endfor %}
                                 </div>
                             </div>
@@ -37,18 +55,19 @@
 {% endfor %}
                     </div>
 
-                    <div class="pack-more-row">
-                        <a href="/overlays/" class="pack-more-pill">
-                            <span class="pack-more-count">+{{ packShowcase.moreCount }} more</span>
-                            <span class="pack-more-label">Browse all {{ packShowcase.total }} packs</span>
-                        </a>
+                    <button type="button" class="v2-carousel-arrow v2-carousel-arrow--next" data-carousel-next aria-label="Next packs">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+
+                    <div class="v2-carousel-controls" data-carousel-controls>
+                        <button type="button" class="v2-carousel-inline-btn" data-carousel-prev-inline aria-label="Previous page">&lsaquo;</button>
+                        <div class="v2-carousel-pips" data-carousel-pips></div>
+                        <button type="button" class="v2-carousel-inline-btn" data-carousel-next-inline aria-label="Next page">&rsaquo;</button>
                     </div>
                 </div>
 
-                <div class="container">
-                    <div class="pack-footer">
-                        <p class="pack-footer-note">New packs arrive on the <a href="/overlay-shelf/">Packs</a> page. Keep what you install, even if you cancel.</p>
-                    </div>
+                <div class="section-cta-row">
+                    <a href="/overlay-shelf/" class="btn btn-primary btn-pill-lg">Browse all packs</a>
                 </div>
             </div>
         </section>

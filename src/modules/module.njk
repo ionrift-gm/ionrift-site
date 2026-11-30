@@ -21,13 +21,7 @@ eleventyComputed:
 
 <main class="page-main module-detail" data-track-location="module_page" data-module-id="{{ module.id }}">
     <div class="container">
-        <nav class="page-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="/#modules">Modules</a>
-            <span aria-hidden="true">/</span>
-            <span>{{ module.name }}</span>
-        </nav>
+        <a href="/module-shelf/" class="v2-back-link">&larr; Back to Modules</a>
 
         <header class="module-detail-header" style="--module-color: {{ module.accent }}; --module-icon-color: {{ module.iconAccent or module.accent }};">
             <div class="module-detail-icon">
@@ -217,9 +211,13 @@ eleventyComputed:
 {% endif %}
 
         <p class="page-back">
-            <a href="/#modules">&larr; All modules</a>
+            <a href="/module-shelf/" class="v2-back-link">&larr; All modules</a>
         </p>
     </div>
+
+    {% if not hideShelfLinks %}
+    {% include "landing/cta.njk" %}
+    {% endif %}
 </main>
 
 {% include "landing/footer.njk" %}

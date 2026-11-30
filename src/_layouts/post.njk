@@ -12,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ pageTitle or (title + " | Ionrift Workshop") }}</title>
     <meta name="description" content="{{ description }}">
-    <meta name="theme-color" content="#14141e">
+    <meta name="theme-color" content="#06091a">
     {% if seoKeywords and seoKeywords.length %}<meta name="keywords" content="{{ seoKeywords | join(', ') }}">{% endif %}
 
     <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -75,33 +75,40 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/theme-v2.css">
+    <link rel="stylesheet" href="/css/shelves-v2.css">
     <link rel="stylesheet" href="/css/blog.css">
 </head>
-<body class="blog-shell">
+<body class="blog-shell blog-post-page">
 
     {% include "consent-banner.njk" %}
 
-    <div class="atmosphere"></div>
-    <div class="noise"></div>
-
     <div class="wrapper">
         {% include "landing/nav.njk" %}
-        <article class="blog-main" data-track-location="post">
-            <header>
+
+        <article class="blog-main blog-main--post" data-track-location="post">
+            <div class="blog-back-wrap">
+                <a href="/blog/" class="v2-back-link">&larr; Back to Blog</a>
+            </div>
+
+            <header class="blog-post-header">
                 <h1 class="blog-title">{{ title }}</h1>
-                <p class="blog-meta"><time datetime="{{ page.date | htmlDateString }}">{{ page.date | htmlDateString }}</time></p>
+                <p class="blog-meta"><time datetime="{{ page.date | htmlDateString }}">{{ page.date | postDateSlash }}</time></p>
                 {% if moduleRefs and moduleRefs.length %}
                 <ul class="blog-modules" aria-label="Modules in this post">
                     {% for m in moduleRefs %}<li>{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</li>{% endfor %}
                 </ul>
                 {% endif %}
             </header>
+
             {# Site-only note for posts whose install steps are out of date. The post body stays as published on Patreon. #}
             {% if installNote %}
             <aside class="blog-install-note" role="note">
-                <strong>Update, {{ installNoteDate or "19 Oct 2026" }}:</strong> {{ installNote | safe }}
+                <strong class="blog-install-note-heading">Update, {{ installNoteDate or "19 Oct 2026" }}:</strong>
+                <div class="blog-install-note-body">{{ installNote | safe }}</div>
             </aside>
             {% endif %}
+
             {% if coverVideo and videoSrc %}
             {% if isYouTube %}
             <div class="blog-hero blog-hero--youtube">
@@ -119,30 +126,27 @@
                 <img src="{{ (ogImage | webp) if ogImage[0] == "/" else og }}" alt="{{ title }}" class="blog-hero-img" loading="eager" decoding="async">
             </div>
             {% endif %}
+
             <div class="blog-prose">
                 {{ content | safe }}
             </div>
+
             {% set resolvedPatreonUrl = patreonUrl if (patreonUrl and patreonUrl.startsWith('http')) else ('https://www.patreon.com' + patreonUrl) %}
             {% if isTeaser %}
-            {# Members-only dev log: the site shows the teaser above, never the full text. #}
             <div class="patreon-callout patreon-callout--teaser">
-                <a href="{{ resolvedPatreonUrl }}" target="_blank" rel="noopener">{{ patreonLinkText | default("Read the full dev log with a free Patreon membership") }}</a>
+                <strong>Members-only dev log:</strong> <a href="{{ resolvedPatreonUrl }}" target="_blank" rel="noopener">{{ patreonLinkText | default("Read the full dev log with a free Patreon membership") }}</a>
             </div>
             {% else %}
             <div class="patreon-callout">
-                Originally posted on Patreon: <a href="{{ resolvedPatreonUrl }}" target="_blank" rel="noopener">{{ patreonLabel | default("Ionrift on Patreon") }}</a>
+                <strong>Originally posted on Patreon:</strong> <a href="{{ resolvedPatreonUrl }}" target="_blank" rel="noopener">{{ patreonLabel | default("Ionrift on Patreon") }}</a>
             </div>
             {% endif %}
         </article>
+
         {% include "landing/footer.njk" %}
     </div>
 
-    <script>
-        const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 40);
-        }, { passive: true });
-    </script>
+    {% include "landing/scripts.njk" %}
     <script src="/js/consent.js" defer></script>
     <script type="module" src="/js/track.js"></script>
 </body>

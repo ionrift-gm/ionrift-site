@@ -1,9 +1,12 @@
+<script src="/js/site-ui.js" defer></script>
 <script>
 // ═══ Nav scroll effect ═══
         const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 40);
-        }, { passive: true });
+        if (nav) {
+            window.addEventListener('scroll', () => {
+                nav.classList.toggle('scrolled', window.scrollY > 24);
+            }, { passive: true });
+        }
 
         // ═══ API Health Ping ═══
         async function checkHealth() {
@@ -19,8 +22,8 @@
                         badge.classList.remove('offline');
                         badgeText.textContent = 'Pack services and Early Access online';
                     }
-                    apiStatus.classList.add('online');
-                    apiText.textContent = 'api online';
+                    if (apiStatus) apiStatus.classList.add('online');
+                    if (apiText) apiText.textContent = 'api online';
                 } else {
                     throw new Error(res.status);
                 }
@@ -29,38 +32,10 @@
                     badge.classList.add('offline');
                     badgeText.textContent = 'Core modules free on Foundry VTT';
                 }
-                apiStatus.classList.remove('online');
-                apiText.textContent = 'api';
+                if (apiStatus) apiStatus.classList.remove('online');
+                if (apiText) apiText.textContent = 'api';
             }
         }
 
         checkHealth();
-
-        // ═══ Intersection Observer for scroll-reveal ═══
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, { threshold: 0, rootMargin: '0px' });
-
-        document.querySelectorAll('.module-card, .ethos-card').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-            observer.observe(el);
-        });
-
-        // Reveal cards already in view on load (avoids blank peek zone)
-        requestAnimationFrame(() => {
-            document.querySelectorAll('.module-card').forEach(el => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight && rect.bottom > 0) {
-                    el.style.opacity = '1';
-                    el.style.transform = 'translateY(0)';
-                }
-            });
-        });
 </script>

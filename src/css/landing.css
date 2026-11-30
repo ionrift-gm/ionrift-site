@@ -2,20 +2,32 @@
         /*  Ionrift Landing — Design System            */
         /* ═══════════════════════════════════════════ */
         :root {
-            --void-bg: #0a0a12;
-            --void-surface: rgba(20, 20, 30, 0.95);
-            --void-card: rgba(20, 20, 32, 0.7);
-            --glass-border: rgba(139, 92, 246, 0.25);
-            --glass-border-hover: rgba(139, 92, 246, 0.5);
-            --accent: #8b5cf6;
+            --void-bg: #06091a;
+            --rift-black: #0a0a12;
+            --rift-black-light: #202032;
+            --ui-black-panel: #06091a;
+            --ui-black: #0d1023;
+            --ui-black-light: #181c36;
+            --panel-border: #39374d;
+            --void-surface: rgba(13, 16, 35, 0.96);
+            --void-card: #0d1023;
+            --glass-border: #39374d;
+            --glass-border-hover: #7c3aed;
+            --accent: #7c3aed;
+            --accent-hover: #ad7cff;
             --accent-light: #a78bfa;
-            --accent-glow: rgba(139, 92, 246, 0.4);
+            --accent-glow: rgba(124, 58, 237, 0.4);
+            --candle-gold: #e0a84a;
+            --patreon-coral: #f96854;
+            --patreon-coral-hover: #ff7e6c;
+            --rune-teal: #14b8a6;
+            --neon-blue: #22e6f0;
             --text-main: #ffffff;
             --text-muted: #a0a0b8;
-            --text-dim: #6b6b80;
+            --text-dim: #797996;
             --font-body: 'Inter', system-ui, -apple-system, sans-serif;
             --font-mono: 'JetBrains Mono', 'Consolas', monospace;
-            --radius: 12px;
+            --radius: 14px;
             --radius-sm: 8px;
         }
 

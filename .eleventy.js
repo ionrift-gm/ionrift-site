@@ -26,19 +26,22 @@ function buildCatalogue() {
     .filter((m) => !m.shelfOnly && m.status !== "retired")
     .sort((a, b) => (a.order || 0) - (b.order || 0));
   const shippable = sorted.filter((m) => m.status !== "roadmap");
+  const roadmap = sorted.filter((m) => m.status === "roadmap");
   return {
+    all: [...shippable, ...roadmap],
     hero: shippable.slice(0, 3),
     compact: shippable.slice(3),
-    roadmap: sorted.filter((m) => m.status === "roadmap"),
+    roadmap,
   };
 }
 
 function buildPackShowcase() {
-  const packs = JSON.parse(readFileSync(packsPath, "utf8"));
-  const landing = packs
-    .filter((pack) => pack.landing)
-    .sort((a, b) => (a.order || 0) - (b.order || 0));
+  const packs = JSON.parse(readFileSync(packsPath, "utf8")).sort(
+    (a, b) => (a.order || 0) - (b.order || 0),
+  );
+  const landing = packs.filter((pack) => pack.landing);
   return {
+    all: packs,
     landing,
     total: packs.length,
     moreCount: Math.max(0, packs.length - landing.length),
@@ -136,6 +139,41 @@ export default function (eleventyConfig) {
     const d = value instanceof Date ? value : new Date(value);
     if (Number.isNaN(d.getTime())) return "";
     return d.toISOString().slice(0, 10);
+  });
+
+  eleventyConfig.addFilter("cardDateDash", (value) => {
+    if (!value) return "";
+    const d = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(d.getTime())) return "";
+    const dd = String(d.getUTCDate()).padStart(2, "0");
+    const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+    const yyyy = d.getUTCFullYear();
+    return `${dd} - ${mm} - ${yyyy}`;
+  });
+
+  eleventyConfig.addFilter("postDateSlash", (value) => {
+    if (!value) return "";
+    const d = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(d.getTime())) return "";
+    const dd = String(d.getUTCDate()).padStart(2, "0");
+    const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+    const yyyy = d.getUTCFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  });
+
+  eleventyConfig.addFilter("postCategory", (post) => {
+    const data = post?.data || post || {};
+    if (data.category) return data.category;
+    const title = String(data.title || "").toLowerCase();
+    const slug = String(post?.fileSlug || "").toLowerCase();
+    const hay = `${title} ${slug}`;
+    if (hay.includes("pack") || hay.includes("overlay") || hay.includes("sfx") || hay.includes("bone") || hay.includes("core-items")) {
+      return "packs";
+    }
+    if (hay.includes("december") || hay.includes("tier") || hay.includes("dev-log") || hay.includes("dev log")) {
+      return "community";
+    }
+    return "modules";
   });
 
   eleventyConfig.addFilter("pathBasename", (p) => {

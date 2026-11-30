@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% if pagination.pageNumber > 0 %}{{ title }} (page {{ pagination.pageNumber + 1 }}){% else %}{{ title }}{% endif %} | Ionrift Workshop</title>
     <meta name="description" content="{{ description }}">
-    <meta name="theme-color" content="#14141e">
+    <meta name="theme-color" content="#06091a">
 
     <link rel="icon" href="/favicon.ico?v=2" sizes="any">
     <link rel="icon" href="/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
@@ -40,72 +40,93 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/theme-v2.css">
+    <link rel="stylesheet" href="/css/shelves-v2.css">
     <link rel="stylesheet" href="/css/blog.css">
 </head>
 <body class="blog-shell blog-index">
 
     {% include "consent-banner.njk" %}
 
-    <div class="atmosphere"></div>
-    <div class="noise"></div>
-
     <div class="wrapper">
         {% include "landing/nav.njk" %}
-        <main class="blog-main" data-track-location="blog_list">
-            <header>
-                <h1 class="blog-title">{{ title }}</h1>
-                <p class="rss-pill">RSS: <a href="/blog/feed.xml">feed.xml</a>{% if pagination.pages.length > 1 %} · Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}{% endif %}</p>
-            </header>
-            <ul class="post-list">
-                {% for post in posts %}
-                {% set localVideo = post.data.coverVideo if (post.data.coverVideo and post.data.coverVideo[0] == "/") else null %}
-                {% set hasThumb = post.data.ogImage or localVideo %}
-                <li>
-                    <a class="post-row{% if hasThumb %} post-row--has-thumb{% endif %}" href="{{ post.url }}">
-                        {% if post.data.ogImage %}
-                        <div class="post-row-thumb">
-                            <img src="{{ post.data.ogImage | blogListImage }}" alt="{{ post.data.title }}" loading="lazy" decoding="async">
+
+        <main class="v2-devlog-page" data-track-location="blog_list" data-filter-root>
+            <section class="v2-devlog-hero">
+                <div class="v2-devlog-hero-bg" aria-hidden="true">
+                    <img class="v2-devlog-hero-img" src="/img/hero-blog-bg.webp" alt="" width="1920" height="360" decoding="async">
+                    <div class="v2-devlog-hero-shade"></div>
+                    <img class="v2-devlog-astrolabe" src="/img/hero-astrolabe.svg" alt="" width="1920" height="500">
+                </div>
+
+                <div class="container v2-devlog-hero-inner">
+                    <div class="v2-devlog-toprow">
+                        <a href="/" class="v2-back-link">&larr; Back to Home</a>
+                    </div>
+                    <h1 class="v2-devlog-title">{{ title }}</h1>
+                    <p class="v2-devlog-rss">RSS: <a href="/blog/feed.xml">Feed.xml</a></p>
+
+                    <div class="v2-filter-pills v2-devlog-pills" role="group" aria-label="Filter devlog posts">
+                        <button type="button" class="v2-filter-pill is-selected" data-filter-pill="all" aria-pressed="true">All posts <span data-pill-count></span></button>
+                        <button type="button" class="v2-filter-pill" data-filter-pill="modules" aria-pressed="false">Module updates <span data-pill-count></span></button>
+                        <button type="button" class="v2-filter-pill" data-filter-pill="packs" aria-pressed="false">Pack updates <span data-pill-count></span></button>
+                        <button type="button" class="v2-filter-pill" data-filter-pill="community" aria-pressed="false">Community announcements <span data-pill-count></span></button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="v2-devlog-body">
+                <div class="container">
+                    <div class="v2-devlog-panel">
+                        <div class="v2-news-stack">
+                            {% set sourcePosts = collections.posts if pagination.pageNumber == 0 else posts %}
+                            {% for post in sourcePosts %}
+                            {% set localVideo = post.data.coverVideo if (post.data.coverVideo and post.data.coverVideo[0] == "/") else null %}
+                            {% set cat = post | postCategory %}
+                            <a class="v2-news-card" href="{{ post.url }}" data-filter-item data-filter-tags="all {{ cat }}" data-filter-text="{{ post.data.title }} {{ post.data.description }}">
+                                <div class="v2-news-thumb">
+                                    {% if post.data.ogImage %}
+                                    <img src="{{ post.data.ogImage | blogListImage }}" alt="{{ post.data.title }}" loading="lazy" decoding="async">
+                                    {% elif localVideo %}
+                                    <video class="v2-news-video" src="{{ localVideo }}" muted playsinline preload="metadata" aria-hidden="true"></video>
+                                    {% else %}
+                                    <div class="v2-news-thumb-fallback" aria-hidden="true"></div>
+                                    {% endif %}
+                                </div>
+                                <div class="v2-news-body">
+                                    <div class="v2-news-date">{{ post.date | cardDateDash }}</div>
+                                    <h2 class="v2-news-title">{{ post.data.title }}</h2>
+                                    <p class="v2-news-excerpt">{{ post.data.description }}</p>
+                                    <span class="v2-card-link">Read post <span aria-hidden="true">&rarr;</span></span>
+                                </div>
+                            </a>
+                            {% endfor %}
                         </div>
-                        {% elif localVideo %}
-                        <div class="post-row-thumb">
-                            <video class="post-thumb-video" src="{{ localVideo }}" muted playsinline preload="metadata" aria-hidden="true"></video>
-                        </div>
+                        <p class="v2-filter-empty" data-filter-empty hidden>No devlog posts in this category yet.</p>
+
+                        {% if pagination.pageNumber > 0 and pagination.pages.length > 1 %}
+                        <nav class="blog-pagination" aria-label="Devlog pages">
+                            {% if pagination.href.previous %}
+                            <a class="blog-pagination-link" href="{{ pagination.href.previous | url }}">&larr; Newer posts</a>
+                            {% endif %}
+                            <span class="blog-pagination-status">Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}</span>
+                            {% if pagination.href.next %}
+                            <a class="blog-pagination-link" href="{{ pagination.href.next | url }}">Older posts &rarr;</a>
+                            {% endif %}
+                        </nav>
                         {% endif %}
-                        <div class="post-row-body">
-                            <div class="post-row-title">{{ post.data.title }}</div>
-                            <p class="post-row-excerpt">{{ post.data.description }}</p>
-                            <div class="post-row-date">{{ post.date | htmlDateString }}</div>
-                        </div>
-                    </a>
-                </li>
-                {% endfor %}
-            </ul>
-{% if pagination.pages.length > 1 %}
-            <nav class="blog-pagination" aria-label="Devlog pages">
-{% if pagination.href.previous %}
-                <a class="blog-pagination-link" href="{{ pagination.href.previous | url }}">Newer posts</a>
-{% else %}
-                <span class="blog-pagination-link blog-pagination-link--disabled">Newer posts</span>
-{% endif %}
-                <span class="blog-pagination-status">{{ pagination.pageNumber + 1 }} / {{ pagination.pages.length }}</span>
-{% if pagination.href.next %}
-                <a class="blog-pagination-link" href="{{ pagination.href.next | url }}">Older posts</a>
-{% else %}
-                <span class="blog-pagination-link blog-pagination-link--disabled">Older posts</span>
-{% endif %}
-            </nav>
-{% endif %}
-            {{ content | safe }}
+                    </div>
+                    {{ content | safe }}
+                </div>
+            </section>
+
+            {% include "landing/cta.njk" %}
         </main>
+
         {% include "landing/footer.njk" %}
     </div>
 
-    <script>
-        const nav = document.getElementById('nav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 40);
-        }, { passive: true });
-    </script>
+    {% include "landing/scripts.njk" %}
     <script src="/js/consent.js" defer></script>
     <script type="module" src="/js/track.js"></script>
 </body>

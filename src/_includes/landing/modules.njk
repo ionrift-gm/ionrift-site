@@ -1,86 +1,94 @@
-<!-- ═══ Modules ═══ -->
-        <section class="section" id="modules" data-track-location="home_modules">
+<!-- ═══ Modules (Paginated 6-Card Workshop Line-up) ═══ -->
+        <section class="section section--band" id="modules" data-track-location="home_modules">
             <div class="container">
                 <div class="section-header">
-                    <div class="section-label">Foundry VTT Modules</div>
-                    <h2 class="section-title">The workshop lineup</h2>
+                    <div class="section-eyebrow">
+                        <img src="/img/eyebrow-ornament.svg" alt="" width="25" height="18" class="eyebrow-ornament">
+                        <span>FOUNDRY VTT MODULES</span>
+                        <img src="/img/eyebrow-ornament.svg" alt="" width="25" height="18" class="eyebrow-ornament eyebrow-ornament--right">
+                    </div>
+                    <h2 class="section-title">The workshop line-up</h2>
+                    <p class="section-subtitle">The latest and upcoming modules</p>
                 </div>
 
-                <div class="module-hero-grid">
-{% for m in catalogue.hero %}
-                    <a href="/modules/{{ m.id }}/" class="module-card module-card--hero" style="--module-color: {{ m.accent }}; --module-icon-color: {{ m.iconAccent or m.accent }};" id="mod-{{ m.id }}-hero">
-                        <div class="module-card-hero-top">
-                            <div class="module-icon"><img src="{{ m.icon | webp }}" alt="" width="44" height="44" loading="lazy" decoding="async"></div>
-                            <div class="module-card-hero-meta">
-                                <div class="module-name">{{ m.name }}</div>
-                                <div class="module-tag" style="color: {{ m.accent }};">{{ m.tagline }}</div>
-                            </div>
-                            <span class="module-pill pill-released">Released</span>
-                        </div>
-                        <p class="module-desc">{{ m.description }}</p>
-{% if m.highlights and m.highlights.length %}
-                        <div class="module-highlights">
-{% for h in m.highlights %}
-                            <span class="module-chip">{{ h }}</span>
-{% endfor %}
-                        </div>
-{% endif %}
-                        <span class="module-card-cta">View module &rarr;</span>
-                    </a>
-{% endfor %}
-                </div>
+                <div class="v2-carousel" data-carousel data-per-page-desktop="6" data-per-page-tablet="2" data-per-page-mobile="1">
+                    <button type="button" class="v2-carousel-arrow v2-carousel-arrow--prev" data-carousel-prev aria-label="Previous modules">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
 
-{% if catalogue.compact.length %}
-                <div class="module-compact-grid">
-{% for m in catalogue.compact %}
-{% set pillClass = "pill-released" %}
-{% set pillText = "Released" %}
-{% if m.status == "ea" %}{% set pillClass = "pill-ea" %}{% set pillText = "Early Access" %}{% endif %}
-{% if m.status == "ga" %}{% set pillText = "Released" %}{% endif %}
-                    <a href="/modules/{{ m.id }}/" class="module-card module-card--compact" style="--module-color: {{ m.accent }}; --module-icon-color: {{ m.iconAccent or m.accent }};" id="mod-{{ m.id }}-compact">
-                        <div class="module-icon module-icon--sm{% if not m.icon %} module-icon--empty{% endif %}">{% if m.icon %}<img src="{{ m.icon | webp }}" alt="" width="44" height="44" loading="lazy" decoding="async">{% endif %}</div>
-                        <div class="module-compact-body">
-                            <div class="module-compact-head">
-                                <span class="module-compact-name">{{ m.name }}</span>
-                                <span class="module-compact-tag" style="color: {{ m.accent }};">{{ m.tagline }}</span>
-                            </div>
-                            <p class="module-compact-desc">{{ m.description }}</p>
-                        </div>
-                        <div class="module-compact-pills">
-                            <span class="module-pill {{ pillClass }}">{{ pillText }}</span>
-{% if m.accessLabel %}
-                            <span class="module-pill pill-premium">{{ m.accessLabel }}</span>
+                    <div class="v2-module-grid" data-carousel-track>
+{% for m in catalogue.all %}
+{% set statusBadgeClass = "ui-badge--teal" %}
+{% set statusBadgeText = "Released" %}
+{% if m.status == "ea" %}
+    {% set statusBadgeClass = "ui-badge--neon" %}
+    {% set statusBadgeText = "Early access" %}
+{% elif m.status == "roadmap" %}
+    {% set statusBadgeClass = "ui-badge--gold" %}
+    {% set statusBadgeText = "In development" %}
 {% endif %}
-                        </div>
-                    </a>
-{% endfor %}
-                </div>
+                        <article class="v2-module-card" data-carousel-item id="mod-{{ m.id }}">
+                            <div class="v2-module-card-top">
+                                <div class="v2-module-icon">
+{% if m.icon %}
+                                    <img src="{{ m.icon | webp }}" alt="" width="48" height="48" loading="lazy" decoding="async">
 {% endif %}
-
-{% if catalogue.roadmap.length %}
-                <div class="module-roadmap">
-                    <p class="module-roadmap-label">In the workshop</p>
-                    <div class="module-roadmap-row">
-{% for m in catalogue.roadmap %}
-                            <div class="module-roadmap-cell">
-{% if m.links.landing %}
-                                <a href="{{ m.links.landing }}" class="module-card module-card--roadmap" style="--module-color: {{ m.accent }}; --module-icon-color: {{ m.iconAccent or m.accent }};">
-{% else %}
-                                <div class="module-card module-card--roadmap" style="--module-color: {{ m.accent }}; --module-icon-color: {{ m.iconAccent or m.accent }};">
-{% endif %}
-                                    <div class="module-icon module-icon--sm"><img src="{{ m.icon | webp }}" alt="" width="44" height="44" loading="lazy" decoding="async"></div>
-                                    <span class="module-roadmap-name">{{ m.name }}</span>
-                                    <span class="module-pill pill-roadmap">{{ m.pillLabel | default("Taking shape") }}</span>
-{% if m.links.landing %}
-                                </a>
-{% else %}
                                 </div>
+                                <div class="v2-module-badges">
+{% if m.tier == "premium" %}
+                                    <span class="ui-badge ui-badge--patreon-blue">
+                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="#F96854" aria-hidden="true"><path d="M15.386.524c-4.764 0-8.64 3.876-8.64 8.64 0 4.75 3.876 8.613 8.64 8.613 4.75 0 8.614-3.864 8.614-8.613C24 4.4 20.136.524 15.386.524zM.003 23.537h4.22V.524H.003z"/></svg>
+                                        <span>Patreon</span>
+                                    </span>
+{% elif m.status != "roadmap" %}
+                                    <span class="ui-badge ui-badge--free">Free</span>
+{% endif %}
+                                    <span class="ui-badge {{ statusBadgeClass }}">{{ statusBadgeText }}</span>
+                                </div>
+                            </div>
+
+                            <h3 class="v2-module-title">{{ m.name }}</h3>
+                            <p class="v2-module-tagline">{{ m.tagline }}</p>
+                            <p class="v2-module-desc">{{ m.description }}</p>
+
+{% if m.highlights and m.highlights.length %}
+                            <div class="v2-chip-row">
+{% for h in m.highlights %}
+                                <span class="v2-chip">{{ h }}</span>
+{% endfor %}
+                            </div>
+{% elif m.compatibility %}
+                            <div class="v2-chip-row">
+                                <span class="v2-chip">Foundry {{ m.compatibility }}</span>
+                            </div>
+{% endif %}
+
+                            <div class="v2-module-foot">
+{% if m.detail %}
+                                <a href="/modules/{{ m.id }}/" class="v2-card-link">View module <span aria-hidden="true">&rarr;</span></a>
+{% elif m.links and m.links.patreon %}
+                                <a href="{{ m.links.patreon }}" target="_blank" rel="noopener" class="v2-card-link">Follow on Patreon <span aria-hidden="true">&rarr;</span></a>
+{% else %}
+                                <span class="v2-card-link v2-card-link--muted">Taking shape in the workshop</span>
 {% endif %}
                             </div>
+                        </article>
 {% endfor %}
                     </div>
-                    <div class="module-roadmap-horizon">More past this horizon</div>
+
+                    <button type="button" class="v2-carousel-arrow v2-carousel-arrow--next" data-carousel-next aria-label="Next modules">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+
+                    <div class="v2-carousel-controls" data-carousel-controls>
+                        <button type="button" class="v2-carousel-inline-btn" data-carousel-prev-inline aria-label="Previous page">&lsaquo;</button>
+                        <div class="v2-carousel-pips" data-carousel-pips></div>
+                        <button type="button" class="v2-carousel-inline-btn" data-carousel-next-inline aria-label="Next page">&rsaquo;</button>
+                    </div>
                 </div>
-{% endif %}
+
+                <div class="section-cta-row">
+                    <a href="/module-shelf/" class="btn btn-primary btn-pill-lg">View all releases &amp; modules</a>
+                </div>
             </div>
         </section>

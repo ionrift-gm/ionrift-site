@@ -1,33 +1,45 @@
-<!-- ═══ From the workshop ═══ -->
-        <section class="section" id="workshop">
+<!-- ═══ Latest News & Updates (4 Horizontal Cards) ═══ -->
+        <section class="section section--band" id="workshop" data-track-location="home_blog">
             <div class="container">
                 <div class="section-header">
-                    <div class="section-label">Latest</div>
-                    <h2 class="section-title">From the workshop</h2>
+                    <div class="section-eyebrow">
+                        <img src="/img/eyebrow-ornament.svg" alt="" width="25" height="18" class="eyebrow-ornament">
+                        <span>IONRIFT WORKSHOP BLOG</span>
+                        <img src="/img/eyebrow-ornament.svg" alt="" width="25" height="18" class="eyebrow-ornament eyebrow-ornament--right">
+                    </div>
+                    <h2 class="section-title">Latest news and updates</h2>
+                    <p class="section-subtitle section-subtitle--wide">
+                        Release notes, dev logs, and new module &amp; pack drops from the workshop.
+                    </p>
                 </div>
-                <div class="post-cards">
+
+                <div class="v2-news-stack">
 {% for post in collections.posts %}
-{% if loop.index0 < 3 %}
+{% if loop.index0 < 4 %}
 {% set localVideo = post.data.coverVideo if (post.data.coverVideo and post.data.coverVideo[0] == "/") else null %}
-                    <a class="post-card" href="{{ post.url }}">
-                        <div class="post-card-thumb">
+                    <a class="v2-news-card" href="{{ post.url }}">
+                        <div class="v2-news-thumb">
 {% if post.data.ogImage %}
-                            <img src="{{ post.data.ogImage | blogListImage }}" alt="{{ post.data.title }}" loading="lazy" decoding="async">
+                            <img src="{{ post.data.ogImage | blogListImage }}" alt="" loading="lazy" decoding="async">
 {% elif localVideo %}
-                            <video class="post-thumb-video" src="{{ localVideo }}" muted playsinline preload="metadata" aria-hidden="true"></video>
+                            <video class="v2-news-video" src="{{ localVideo }}" muted playsinline preload="metadata" aria-hidden="true"></video>
+{% else %}
+                            <div class="v2-news-thumb-fallback" aria-hidden="true"></div>
 {% endif %}
                         </div>
-                        <div class="post-card-body">
-                            <div class="post-card-date">{{ post.date | htmlDateString }}</div>
-                            <div class="post-card-title">{{ post.data.title }}</div>
-                            <p class="post-card-excerpt">{{ post.data.description }}</p>
+                        <div class="v2-news-body">
+                            <div class="v2-news-date">{{ post.date | cardDateDash }}</div>
+                            <h3 class="v2-news-title">{{ post.data.title }}</h3>
+                            <p class="v2-news-excerpt">{{ post.data.description }}</p>
+                            <span class="v2-card-link">Read post <span aria-hidden="true">&rarr;</span></span>
                         </div>
                     </a>
 {% endif %}
 {% endfor %}
                 </div>
-                <div class="post-cards-foot">
-                    <a href="/blog/" class="btn btn-ghost">Read the blog</a>
+
+                <div class="section-cta-row">
+                    <a href="/blog/" class="btn btn-primary btn-pill-lg">Read the blog</a>
                 </div>
             </div>
         </section>

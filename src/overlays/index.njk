@@ -11,96 +11,97 @@ bodyClass: page-overlays
 
 {% include "landing/nav.njk" %}
 
-<main class="page-main page-overlays" data-track-location="pack_catalogue">
+<main class="v2-page-main page-overlays" data-track-location="pack_catalogue">
     <div class="container">
-        <nav class="page-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <span>Pack catalogue</span>
-        </nav>
+        <a href="/" class="v2-back-link">&larr; Back to Home</a>
 
-        <header class="overlays-hero" style="--overlays-hero-img: url('{{ "/img/packs/_header.jpg" | webp }}');">
-            <div class="overlays-hero-shade"></div>
-            <div class="overlays-hero-inner">
-                <div class="section-label">Content packs</div>
-                <h1 class="overlays-hero-title">Packs for the table</h1>
-                <p class="overlays-hero-lead">Compendium packs extend the free modules with recipes, terrain events, loot tables, sound, and curses. They drop straight into the modules you already run. One subscription unlocks the whole library.</p>
+        <header class="v2-shelf-banner">
+            <img class="v2-shelf-banner-bg" src="/img/hero-packs-bg.webp" alt="" width="1200" height="380" decoding="async">
+            <div class="v2-shelf-banner-shade"></div>
+            <div class="v2-shelf-banner-content">
+                <h1 class="v2-shelf-banner-title">Packs for the table</h1>
+                <p class="v2-shelf-banner-subtitle">Compendium &amp; overlay packs for Ionrift modules</p>
+                <p class="v2-shelf-banner-lead">
+                    Compendium packs extend the free modules with recipes, terrain events, loot tables, sound, and curses.
+                    One subscription unlocks the whole library. Keep what you install, even if you cancel.
+                </p>
+                <div class="v2-shelf-banner-actions">
+                    <a href="/overlay-shelf/" class="btn btn-primary">Download packs</a>
+                    <a href="{{ site.patreonPackCollectionUrl }}" target="_blank" rel="noopener" class="btn btn-patreon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.386.524c-4.764 0-8.64 3.876-8.64 8.64 0 4.75 3.876 8.613 8.64 8.613 4.75 0 8.614-3.864 8.614-8.613C24 4.4 20.136.524 15.386.524zM.003 23.537h4.22V.524H.003z"/></svg>
+                        <span>Browse on Patreon</span>
+                    </a>
+                </div>
             </div>
         </header>
+    </div>
 
-        <div class="overlays-how">
-            <div class="pack-how">
-                <div class="pack-how-step">
-                    <span class="pack-how-num">1</span>
-                    <a href="{{ site.patreonPackCollectionUrl }}" target="_blank" rel="noopener">Subscribe on Patreon</a>
+    <section class="section section--solid" data-filter-root>
+        <div class="container">
+            <div class="v2-filter-bar">
+                <div class="v2-search-box">
+                    <svg class="v2-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="search" class="v2-search-input" data-filter-search placeholder="Search compendium and overlay packs" aria-label="Search packs">
+                    <button type="button" class="v2-search-clear" data-filter-clear hidden aria-label="Clear search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
                 </div>
-                <div class="pack-how-step">
-                    <span class="pack-how-num">2</span>
-                    <a href="/overlay-shelf/">Open Packs</a>
-                </div>
-                <div class="pack-how-step">
-                    <span class="pack-how-num">3</span>
-                    <span>Download, unzip into ionrift-data, reload the world</span>
+
+                <div class="v2-filter-pills" role="group" aria-label="Filter packs">
+                    <button type="button" class="v2-filter-pill is-selected" data-filter-pill="all" aria-pressed="true">All <span data-pill-count></span></button>
+                    <button type="button" class="v2-filter-pill" data-filter-pill="public" aria-pressed="false">Free <span data-pill-count></span></button>
+                    <button type="button" class="v2-filter-pill" data-filter-pill="member" aria-pressed="false">Patreon members <span data-pill-count></span></button>
+                    <button type="button" class="v2-filter-pill" data-filter-pill="preview" aria-pressed="false">Taking shape <span data-pill-count></span></button>
                 </div>
             </div>
-            <ul class="overlays-tier-key" aria-label="Pack access tiers">
-                <li class="overlays-tier-key-item">
-                    <span class="pack-tier pack-tier--public">Public</span>
-                    <span class="overlays-tier-key-note">No subscription</span>
-                </li>
-                <li class="overlays-tier-key-item">
-                    <span class="pack-tier pack-tier--subscriber">Subscriber</span>
-                    <span class="overlays-tier-key-note">Any Patreon tier</span>
-                </li>
-                <li class="overlays-tier-key-item">
-                    <span class="pack-tier pack-tier--initiate">Initiate</span>
-                    <span class="overlays-tier-key-note">Initiate or higher</span>
-                </li>
-                <li class="overlays-tier-key-item">
-                    <span class="pack-tier pack-tier--acolyte">Acolyte</span>
-                    <span class="overlays-tier-key-note">Acolyte or higher</span>
-                </li>
-            </ul>
-        </div>
 
-        <div class="pack-grid pack-grid--full">
+            <div class="v2-pack-grid">
 {% for pack in packs %}
-            <article class="pack-card" style="--module-color: {{ pack.accent }}; --module-icon-color: {{ pack.iconAccent }};">
-                <div class="pack-card-media">
-                    <img src="{{ pack.image }}" alt="" width="900" height="900" loading="lazy" decoding="async">
+{% set filterTags = "all" %}
 {% if pack.preview %}
-                    <span class="pack-flag">Taking shape</span>
+    {% set filterTags = filterTags ~ " preview" %}
+{% elif pack.tierBadge == "public" %}
+    {% set filterTags = filterTags ~ " public" %}
+{% else %}
+    {% set filterTags = filterTags ~ " member" %}
 {% endif %}
-                </div>
-                <div class="pack-card-body">
-                    <div class="pack-card-top">
-                        <h3 class="pack-name">{{ pack.name }}</h3>
-                        <span class="pack-tier pack-tier--{{ pack.tierBadge }}">{{ pack.tierLabel }}</span>
+{% set packBadgeClass = "ui-badge--teal" %}
+{% set packBadgeLabel = "Released" %}
+{% if pack.preview %}
+    {% set packBadgeClass = "ui-badge--gold" %}
+    {% set packBadgeLabel = "Taking shape" %}
+{% elif pack.tierBadge != "public" %}
+    {% set packBadgeClass = "ui-badge--patreon-blue" %}
+    {% set packBadgeLabel = pack.tierLabel %}
+{% endif %}
+                <a href="/overlay-shelf/" class="v2-pack-card" data-filter-item data-filter-tags="{{ filterTags }}" data-filter-text="{{ pack.name }} {{ pack.description }} {{ pack.modules | join(' ') }}">
+                    <div class="v2-pack-media">
+                        <img src="{{ pack.image }}" alt="" width="640" height="360" loading="lazy" decoding="async">
                     </div>
-                    <p class="pack-desc">{{ pack.description }}</p>
-                    <div class="pack-modules">
+                    <div class="v2-pack-divider"></div>
+                    <div class="v2-pack-body">
+                        <div class="v2-pack-head">
+                            <h3 class="v2-pack-title">{{ pack.name }}</h3>
+                            <span class="ui-badge {{ packBadgeClass }}">{{ packBadgeLabel }}</span>
+                        </div>
+                        <p class="v2-pack-desc">{{ pack.description }}</p>
+                        <div class="v2-chip-row">
 {% if pack.ai %}
-                        <span class="shelf-tile-badge shelf-tile-badge--generative pack-ai-badge">Includes AI {{ pack.ai }}</span>
+                            <span class="v2-chip">Includes AI {{ pack.ai }}</span>
 {% endif %}
 {% for mod in pack.modules %}
-                        <span class="pack-module-tag">{{ mod }}</span>
+                            <span class="v2-chip">{{ mod }}</span>
 {% endfor %}
+                        </div>
                     </div>
-                </div>
-            </article>
+                </a>
 {% endfor %}
+            </div>
+            <p class="v2-filter-empty" data-filter-empty hidden>No packs match your current search or filter.</p>
         </div>
+    </section>
 
-        <div class="pack-footer">
-            <p class="pack-footer-note">New packs arrive on the <a href="/overlay-shelf/">Packs</a> page. Keep what you install, even if you cancel.</p>
-            <a href="/overlay-shelf/" class="btn btn-primary">Open Packs</a>
-            <a href="{{ site.patreonPackCollectionUrl }}" target="_blank" rel="noopener" class="btn btn-secondary">Browse Patreon</a>
-        </div>
-
-        <p class="page-back">
-            <a href="/#packs">&larr; Back to the workshop</a>
-        </p>
-    </div>
+    {% include "landing/cta.njk" %}
 </main>
 
 {% include "landing/footer.njk" %}

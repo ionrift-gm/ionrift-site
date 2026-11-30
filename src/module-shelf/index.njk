@@ -11,52 +11,67 @@ bodyClass: page-overlay-shelf page-module-shelf
 
 {% include "landing/nav.njk" %}
 
-<main class="page-main page-overlay-shelf page-module-shelf" data-track-location="module_shelf">
+<main class="v2-page-main" data-track-location="module_shelf">
     <div class="container">
-        <nav class="page-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <span>Modules</span>
-        </nav>
+        <a href="/" class="v2-back-link">&larr; Back to Home</a>
 
-        <header class="shelf-hero-split">
-            <div class="shelf-hero-copy">
-                <div class="section-label">Installs</div>
-                <h1 class="shelf-hero-title">Modules</h1>
-                <p class="shelf-hero-lead">
-                    Install links for every Ionrift Foundry module. Open modules use a public manifest.
-                    Member and Premium modules unlock a personal install link after you Connect Patreon.
+        <header class="v2-shelf-banner">
+            <img class="v2-shelf-banner-bg" src="/img/hero-modules-bg.webp" alt="" width="1200" height="380" decoding="async">
+            <div class="v2-shelf-banner-shade"></div>
+            <div class="v2-shelf-banner-content">
+                <h1 class="v2-shelf-banner-title">Modules</h1>
+                <p class="v2-shelf-banner-subtitle">Install links for every Ionrift Foundry module</p>
+                <p class="v2-shelf-banner-lead">
+                    Open modules use a public manifest. Member and Premium modules unlock a personal install link after you Connect Patreon.
                     Paste the link into Foundry Add-on Modules. Updates come through Foundry while your membership is active.
-                    {# VERIFY: lapse behaviour (cleanup-checklist F1) is not tested yet. #}
                 </p>
-                <div class="shelf-hero-actions">
-                    <div class="shelf-hero-cta">
-                        <span id="module-shelf-auth-slot" class="shelf-auth-slot"></span>
-                        <a class="btn btn-secondary" href="/overlay-shelf/">Packs</a>
-                    </div>
+                <div class="v2-shelf-banner-actions">
+                    <span id="module-shelf-auth-slot" class="shelf-auth-slot"></span>
+                    <a class="btn btn-primary" href="/overlay-shelf/">View compendium packs</a>
                 </div>
-                <p class="shelf-note shelf-hero-hint" id="module-shelf-note" hidden></p>
-            </div>
-            <div class="shelf-hero-art" aria-hidden="true">
-                <img src="/img/shelf/header.webp" alt="" width="720" height="405" decoding="async">
+                <p class="v2-shelf-feedback" id="module-shelf-note" hidden></p>
             </div>
         </header>
+    </div>
 
-        <section class="shelf-section shelf-section--tight" aria-labelledby="module-shelf-list-heading">
-            <div class="shelf-section-head">
-                <h2 id="module-shelf-list-heading" class="shelf-h2 visually-hidden">All modules</h2>
+    <section class="section section--solid v2-shelf-catalogue" data-filter-root id="module-shelf-filter-root" aria-labelledby="module-shelf-list-heading">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">
+                    <img src="/img/eyebrow-ornament.svg" alt="" width="25" height="18" class="eyebrow-ornament">
+                    <span>VTT MODULES</span>
+                    <img src="/img/eyebrow-ornament.svg" alt="" width="25" height="18" class="eyebrow-ornament eyebrow-ornament--right">
+                </div>
+                <h2 id="module-shelf-list-heading" class="section-title">Search the workshop</h2>
             </div>
-            <div id="module-shelf-list" class="module-shelf-groups" aria-live="polite">
+
+            <div class="v2-filter-bar">
+                <div class="v2-search-box">
+                    <svg class="v2-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="search" class="v2-search-input" data-filter-search placeholder="The latest and upcoming modules" aria-label="Search modules">
+                    <button type="button" class="v2-search-clear" data-filter-clear hidden aria-label="Clear search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+
+                <div class="v2-filter-pills" role="group" aria-label="Filter modules">
+                    <button type="button" class="v2-filter-pill is-selected" data-filter-pill="all" aria-pressed="true">All <span data-pill-count></span></button>
+                    <button type="button" class="v2-filter-pill" data-filter-pill="free" aria-pressed="false">Free <span data-pill-count></span></button>
+                    <button type="button" class="v2-filter-pill" data-filter-pill="members" aria-pressed="false">Patreon members <span data-pill-count></span></button>
+                    <button type="button" class="v2-filter-pill" data-filter-pill="subscribers" aria-pressed="false">Patreon Subscribers <span data-pill-count></span></button>
+                    <button type="button" class="v2-filter-pill" data-filter-pill="ea" aria-pressed="false">Early Access <span data-pill-count></span></button>
+                    <button type="button" class="v2-filter-pill" data-filter-pill="roadmap" aria-pressed="false">In development <span data-pill-count></span></button>
+                </div>
+            </div>
+
+            <div id="module-shelf-list" class="v2-module-grid" aria-live="polite">
                 <p class="shelf-loading">Loading modules...</p>
             </div>
-        </section>
+            <p class="v2-filter-empty" data-filter-empty hidden>No modules match your current search or filter.</p>
+        </div>
+    </section>
 
-        <p class="page-back">
-            <a href="/#modules">&larr; Module overview</a>
-            ·
-            <a href="/overlay-shelf/">Packs</a>
-        </p>
-    </div>
+    {% include "landing/cta.njk" %}
 </main>
 
 {% include "landing/footer.njk" %}

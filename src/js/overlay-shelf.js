@@ -228,24 +228,27 @@ function renderOverlayTile(row) {
   const title = displayName(row);
   const art = artFor(row.id);
   const metaBits = tileMetaBits(row);
+  const modName = row.moduleId ? moduleLabel(row.moduleId) : null;
 
   let action = "";
   if (row.downloadMode === "public" || (row.publicDownload && row.canDownload !== false)) {
-    action = `<a class="btn btn-secondary btn-sm" href="${escapeHtml(PUBLIC_LATEST(row.id))}" rel="noopener" data-public-download data-pack-id="${escapeHtml(row.id)}">Download</a>`;
+    action = `<a class="btn btn-primary btn-sm" href="${escapeHtml(PUBLIC_LATEST(row.id))}" rel="noopener" data-public-download data-pack-id="${escapeHtml(row.id)}">Download</a>`;
   } else if (row.downloadMode === "entitled" || (row.canDownload && !row.publicDownload)) {
-    action = `<button type="button" class="btn btn-secondary btn-sm" data-entitled-download="${escapeHtml(row.id)}">Download</button>`;
+    action = `<button type="button" class="btn btn-primary btn-sm" data-entitled-download="${escapeHtml(row.id)}">Download</button>`;
   }
 
+  const isGen = Boolean(row.generative || row.generativeKind);
+  const checkText = isGen ? "Include AI art and audio" : "Select pack";
   const select = selectable
     ? `<label class="shelf-tile-select">
         <input type="checkbox" data-select-id="${escapeHtml(row.id)}" ${selected ? "checked" : ""}>
-        <span class="visually-hidden">Select ${escapeHtml(title)}</span>
+        <span>${escapeHtml(checkText)}</span>
       </label>`
-    : "";
+    : `<span class="shelf-tile-select shelf-tile-select--placeholder"></span>`;
 
-  const imgSrc = art.image || "";
+  const imgSrc = art.cover || art.image || "";
   const media = imgSrc
-    ? `<div class="shelf-tile-media"><img src="${escapeHtml(imgSrc)}" alt="" loading="lazy" width="72" height="72"></div>`
+    ? `<div class="shelf-tile-media"><img src="${escapeHtml(imgSrc)}" alt="" loading="lazy" width="480" height="270"></div>`
     : `<div class="shelf-tile-media shelf-tile-media--empty" aria-hidden="true"></div>`;
 
   const tileClass = [
@@ -254,16 +257,27 @@ function renderOverlayTile(row) {
   ].filter(Boolean).join(" ");
 
   const pathTitle = row.installPath ? ` title="${escapeHtml(row.installPath)}"` : "";
-  const badge = generativeBadge(row);
+  const desc = art.description || row.description || "";
+  const chips = [];
+  if (row.generativeKind === "audio") chips.push(`<span class="v2-chip">Includes AI audio</span>`);
+  else if (row.generative || row.generativeKind === "art") chips.push(`<span class="v2-chip">Includes AI art</span>`);
+  if (modName) chips.push(`<span class="v2-chip">${escapeHtml(modName)}</span>`);
 
   return `
     <article class="${tileClass}" data-pack-id="${escapeHtml(row.id)}"${pathTitle}>
-      ${select}
       ${media}
-      <div class="shelf-tile-body">
-        <h4 class="shelf-tile-title">${escapeHtml(title)}</h4>
-        <p class="shelf-tile-meta"><span>${escapeHtml(metaBits.join(" · "))}</span>${badge}</p>
+      <div class="shelf-tile-actionbar">
+        ${select}
         ${action}
+      </div>
+      <div class="shelf-tile-body">
+        <div class="shelf-tile-head">
+          <h4 class="shelf-tile-title">${escapeHtml(title)}</h4>
+          <span class="ui-badge ui-badge--teal">Released</span>
+        </div>
+        <p class="shelf-tile-meta"><span>${escapeHtml(metaBits.join(" · "))}</span></p>
+        ${desc ? `<p class="shelf-tile-desc">${escapeHtml(desc)}</p>` : ""}
+        ${chips.length ? `<div class="v2-chip-row">${chips.join("")}</div>` : ""}
       </div>
     </article>
   `;
@@ -274,21 +288,27 @@ function renderUnavailableTile(row) {
   const title = displayName(row);
   const art = artFor(row.id);
   const metaBits = tileMetaBits(row, { unavailable: true });
-  const badge = generativeBadge(row);
-  const imgSrc = art.image || "";
+  const imgSrc = art.cover || art.image || "";
   const media = imgSrc
-    ? `<div class="shelf-tile-media"><img src="${escapeHtml(imgSrc)}" alt="" loading="lazy" width="72" height="72"></div>`
+    ? `<div class="shelf-tile-media"><img src="${escapeHtml(imgSrc)}" alt="" loading="lazy" width="480" height="270"></div>`
     : `<div class="shelf-tile-media shelf-tile-media--empty" aria-hidden="true"></div>`;
-  const moduleBit = row.moduleId
-    ? `<span class="shelf-tile-module">${escapeHtml(moduleLabel(row.moduleId))}</span>`
-    : "";
+  const desc = art.description || row.description || "";
+  const chips = [];
+  if (row.generativeKind === "audio") chips.push(`<span class="v2-chip">Includes AI audio</span>`);
+  else if (row.generative || row.generativeKind === "art") chips.push(`<span class="v2-chip">Includes AI art</span>`);
+  if (row.moduleId) chips.push(`<span class="v2-chip">${escapeHtml(moduleLabel(row.moduleId))}</span>`);
 
   return `
     <article class="shelf-tile shelf-tile--unavailable" data-pack-id="${escapeHtml(row.id)}" aria-disabled="true">
       ${media}
       <div class="shelf-tile-body">
-        <h4 class="shelf-tile-title">${escapeHtml(title)}</h4>
-        <p class="shelf-tile-meta"><span>${escapeHtml(metaBits.join(" · "))}</span>${badge}${moduleBit}</p>
+        <div class="shelf-tile-head">
+          <h4 class="shelf-tile-title">${escapeHtml(title)}</h4>
+          <span class="ui-badge ui-badge--patreon-blue">${escapeHtml(tierLabel(row))}</span>
+        </div>
+        <p class="shelf-tile-meta"><span>${escapeHtml(metaBits.join(" · "))}</span></p>
+        ${desc ? `<p class="shelf-tile-desc">${escapeHtml(desc)}</p>` : ""}
+        ${chips.length ? `<div class="v2-chip-row">${chips.join("")}</div>` : ""}
       </div>
     </article>
   `;
@@ -566,13 +586,16 @@ function renderAuthChrome(session = getSession()) {
   if (!slot) return;
   if (session.authenticated) {
     slot.innerHTML = `
-      <span class="shelf-auth-chip" id="shelf-auth-chip">
-        <span class="shelf-auth-tier">Connected · ${escapeHtml(session.tier || "Free")}</span>
+      <span class="v2-auth-chip" id="shelf-auth-chip">
+        <span class="v2-auth-tier">Connected &middot; ${escapeHtml(session.tier || "Free")}</span>
         <button type="button" class="btn btn-secondary btn-sm" id="shelf-disconnect-btn">Disconnect</button>
       </span>`;
   } else {
     slot.innerHTML = `
-      <button type="button" class="btn btn-secondary" id="shelf-connect-btn">Connect Patreon</button>`;
+      <button type="button" class="btn btn-patreon" id="shelf-connect-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.386.524c-4.764 0-8.64 3.876-8.64 8.64 0 4.75 3.876 8.613 8.64 8.613 4.75 0 8.614-3.864 8.614-8.613C24 4.4 20.136.524 15.386.524zM.003 23.537h4.22V.524H.003z"/></svg>
+        <span>Patreon: Click to connect</span>
+      </button>`;
   }
 }
 

@@ -1,22 +1,41 @@
 <!-- ═══ Nav ═══ -->
+{% set currentUrl = page.url or "/" %}
+{% set isModulesNav = ("/module-shelf/" in currentUrl) or ("/modules/" in currentUrl) %}
+{% set isPacksNav = ("/overlay-shelf/" in currentUrl) or ("/overlays/" in currentUrl) %}
+{% set isBlogNav = ("/blog/" in currentUrl) %}
         <nav class="nav" id="nav" data-track-location="nav">
             <div class="container nav-inner">
-                <a href="/" class="nav-brand">
-                    <div class="nav-logo">
-                        <img src="/img/ionrift_logo.webp?v=2" alt="" width="32" height="32">
-                    </div>
-                    <img class="nav-wordmark" src="/img/ionrift-wordmark.svg?v=2" alt="Ionrift Workshop" width="190" height="15">
+                <a href="/" class="nav-brand" aria-label="Ionrift Workshop Home">
+                    <img class="nav-lockup" src="/img/ionrift-logo-lockup-white.svg" alt="Ionrift Workshop" width="218" height="28">
                 </a>
-                <ul class="nav-links">
-{% if not hideShelfLinks %}
-                    <li><a href="/overlay-shelf/">Packs</a></li>
-                    <li><a href="/module-shelf/">Modules</a></li>
-{% endif %}
-                    <li><a href="/blog/">Blog</a></li>
 
+                <ul class="nav-links" id="nav-links">
+{% if not hideShelfLinks %}
+                    <li><a href="/module-shelf/"{% if isModulesNav %} class="is-active" aria-current="page"{% endif %}>Modules</a></li>
+                    <li><a href="/overlay-shelf/"{% if isPacksNav %} class="is-active" aria-current="page"{% endif %}>Packs</a></li>
+{% endif %}
+                    <li><a href="/blog/"{% if isBlogNav %} class="is-active" aria-current="page"{% endif %}>Devlog</a></li>
                     <li><a href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube</a></li>
                     <li><a href="https://discord.gg/vFGXf7Fncj" target="_blank" rel="noopener">Discord</a></li>
-                    <li><a href="https://www.patreon.com/c/Ionrift" target="_blank" rel="noopener" class="nav-cta">Support on Patreon</a></li>
+                    <li><a href="https://foundryvtt.com/packages/ionrift-library" target="_blank" rel="noopener">Foundry VTT</a></li>
+                    <li class="nav-cta-item">
+                        <a href="{{ site.patreonUrl }}" target="_blank" rel="noopener" class="btn btn-patreon btn-nav-patreon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.386.524c-4.764 0-8.64 3.876-8.64 8.64 0 4.75 3.876 8.613 8.64 8.613 4.75 0 8.614-3.864 8.614-8.613C24 4.4 20.136.524 15.386.524zM.003 23.537h4.22V.524H.003z"/></svg>
+                            <span>Support us on Patreon</span>
+                        </a>
+                    </li>
                 </ul>
+
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+                    <svg class="nav-toggle-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                    <svg class="nav-toggle-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                    </svg>
+                </button>
             </div>
         </nav>

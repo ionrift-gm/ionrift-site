@@ -1,0 +1,526 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Ionrift Workshop — v2 Shelves (Modules & Packs Pages + Framed Banners)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.v2-page-main {
+  padding-top: 28px;
+}
+
+.v2-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #926fd3;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.v2-back-link:hover {
+  color: #ad7cff;
+}
+
+/* ═══ Framed Shelf Hero Banner ═══ */
+.v2-shelf-banner {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #2d2c44;
+  background: #0d1023;
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  padding: 44px 48px;
+  margin-bottom: 28px;
+}
+
+.v2-shelf-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.v2-shelf-banner-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 10, 18, 0.92) 0%, rgba(10, 10, 18, 0.78) 52%, rgba(10, 10, 18, 0.36) 100%);
+  pointer-events: none;
+}
+
+.v2-shelf-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+
+.v2-shelf-banner-title {
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.v2-shelf-banner-subtitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e0a84a;
+  margin: 0 0 14px;
+}
+
+.v2-shelf-banner-lead {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #b7b7cc;
+  margin: 0;
+}
+
+.v2-shelf-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.v2-shelf-feedback {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  color: #d5f7f2;
+  font-size: 13px;
+}
+
+.v2-shelf-feedback--error {
+  background: rgba(249, 104, 84, 0.15);
+  border-color: rgba(249, 104, 84, 0.45);
+  color: #ffd4cd;
+}
+
+.v2-auth-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  background: rgba(13, 16, 35, 0.9);
+  border: 1px solid #39374d;
+  font-size: 13px;
+  font-weight: 600;
+  color: #14b8a6;
+}
+
+.v2-filter-empty {
+  text-align: center;
+  color: #a0a0b8;
+  font-size: 15px;
+  padding: 36px 0;
+}
+
+/* ═══ Packs Action Bar ═══ */
+.v2-packs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 20px 26px;
+  border-radius: 14px;
+  background: #101327;
+  border: 1px solid #2d2c44;
+  margin-bottom: 24px;
+}
+
+.v2-packs-toolbar-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.v2-packs-toolbar-hint {
+  font-size: 12.5px;
+  color: #8c8ca6;
+  margin: 0;
+}
+
+.v2-packs-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.v2-packs-checks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-left: 6px;
+}
+
+.v2-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #d5d4e2;
+  cursor: pointer;
+  user-select: none;
+}
+
+.v2-check-label input[type="checkbox"],
+.shelf-tile-select input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #14b8a6;
+  cursor: pointer;
+}
+
+/* ═══ Packs Module Accordions & 3-Column Pack Cards ═══ */
+.v2-packs-accordions {
+  padding-bottom: 64px;
+}
+
+.page-overlay-shelf details.shelf-module-block,
+.page-overlay-shelf details.shelf-not-offered {
+  border-radius: 14px;
+  background: #0b0e20;
+  border: 1px solid #2d2c44;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.page-overlay-shelf summary.shelf-module-summary,
+.page-overlay-shelf summary.shelf-not-offered-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  background: #101327;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+}
+
+.page-overlay-shelf details[open] > summary.shelf-module-summary,
+.page-overlay-shelf details[open] > summary.shelf-not-offered-summary {
+  border-bottom-color: #2d2c44;
+}
+
+.page-overlay-shelf summary.shelf-module-summary::-webkit-details-marker,
+.page-overlay-shelf summary.shelf-not-offered-summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-overlay-shelf summary.shelf-module-summary::after,
+.page-overlay-shelf summary.shelf-not-offered-summary::after {
+  content: "";
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background-color: #0a0a12;
+  border: 1px solid #2d2c44;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a0a0b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.18s ease;
+}
+
+.page-overlay-shelf details[open] > summary.shelf-module-summary::after,
+.page-overlay-shelf details[open] > summary.shelf-not-offered-summary::after {
+  transform: rotate(90deg);
+}
+
+.page-overlay-shelf .shelf-module-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.page-overlay-shelf .shelf-module-summary-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.page-overlay-shelf .shelf-module-label,
+.page-overlay-shelf .shelf-not-offered-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.page-overlay-shelf .shelf-module-count,
+.page-overlay-shelf .shelf-not-offered-count {
+  font-size: 13px;
+  color: #8c8ca6;
+}
+
+.page-overlay-shelf .shelf-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 22px;
+}
+
+.page-overlay-shelf .shelf-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #101327;
+  border: 1px solid #2d2c44;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.page-overlay-shelf .shelf-tile--selected {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.35);
+}
+
+.page-overlay-shelf .shelf-tile-media {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0a0a12;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.page-overlay-shelf .shelf-tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.page-overlay-shelf .shelf-tile-actionbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #161a33;
+  border-top: 1px solid #2d2c44;
+  border-bottom: 1px solid #2d2c44;
+}
+
+.page-overlay-shelf .shelf-tile-select {
+  position: static;
+  top: auto;
+  right: auto;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #c6c6d8;
+  cursor: pointer;
+}
+
+.page-overlay-shelf .shelf-tile-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.page-overlay-shelf .shelf-tile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.page-overlay-shelf .shelf-tile-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.page-overlay-shelf .shelf-tile-meta {
+  font-size: 12px;
+  color: #8c8ca6;
+  margin: 0 0 10px;
+}
+
+.page-overlay-shelf .shelf-tile-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #a0a0b8;
+  margin: 0 0 14px;
+  flex: 1;
+}
+
+.page-overlay-shelf .shelf-tile-body .v2-chip-row {
+  margin-bottom: 0;
+  margin-top: auto;
+}
+
+.page-overlay-shelf .shelf-not-offered-note {
+  padding: 16px 24px 0;
+  margin: 0;
+  color: #a0a0b8;
+  font-size: 13.5px;
+}
+
+/* ═══ Where ionrift-data lives (Folder Tree + Macro Card) ═══ */
+.v2-fs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto 28px;
+}
+
+.v2-fs-panel {
+  margin: 0;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: #0d1023;
+  border: 1px solid #2d2c44;
+}
+
+.v2-fs-panel--after {
+  border-color: rgba(20, 184, 166, 0.45);
+}
+
+.v2-fs-panel figcaption {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e0a84a;
+  margin-bottom: 12px;
+}
+
+.v2-fs-tree {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  color: #d5d4e2;
+  overflow-x: auto;
+}
+
+.v2-confirm-card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 22px 26px;
+  border-radius: 14px;
+  background: #101327;
+  border: 1px solid #2d2c44;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.v2-confirm-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.v2-confirm-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.v2-confirm-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.v2-confirm-note {
+  font-size: 13.5px;
+  color: #a0a0b8;
+  margin: 0 0 10px;
+}
+
+@media (max-width: 1059px) {
+  .page-overlay-shelf .shelf-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  .v2-shelf-banner {
+    padding: 28px 22px;
+  }
+
+  .page-overlay-shelf .shelf-tile-grid,
+  .v2-fs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v2-confirm-card {
+    flex-direction: column;
+  }
+}
+
+
+/* ═══ Module Detail v2 Surface Harmonisation ═══ */
+.page-module-detail .page-main.module-detail {
+  padding-top: 32px;
+}
+
+.page-module-detail .module-detail-body,
+.page-module-detail .module-related-card,
+.page-module-detail .module-trailer-embed,
+.page-module-detail .module-trailer-preview-frame,
+.page-module-detail .module-gallery-viewport {
+  background: #101327;
+  border-color: #2d2c44;
+  border-radius: 14px;
+}
+
+.page-module-detail .module-chip,
+.page-module-detail .module-system {
+  background: rgba(24, 28, 54, 0.85);
+  border-color: #39374d;
+  color: #a0a0b8;
+  border-radius: 6px;
+}
+
+.page-module-detail .pill-released {
+  background: #0b333b;
+  color: #14b8a6;
+  border: 0;
+}
+
+.page-module-detail .pill-ea {
+  background: #12305b;
+  color: #22e6f0;
+  border: 0;
+}
+
+.page-module-detail .pill-premium {
+  background: #052d49;
+  color: #22e6f0;
+  border: 0;
+}

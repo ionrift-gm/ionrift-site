@@ -1,13 +1,16 @@
 <!-- ═══ Footer ═══ -->
         <footer class="footer" data-track-location="footer">
             <div class="container footer-inner">
-                <div class="footer-left">
-                    <span>&copy; {{ site.year }} Ionrift Workshop</span>
-                    <span style="color: var(--text-dim);">·</span>
-                    <span class="api-status" id="api-status">
-                        <span class="dot"></span>
-                        <span id="api-status-text">api</span>
-                    </span>
+                <div class="footer-left-stack">
+                    <div class="footer-left">
+                        <span>&copy; {{ site.year }} Ionrift Workshop</span>
+                        <span class="footer-sep">&middot;</span>
+                        <span class="api-status" id="api-status">
+                            <span class="dot"></span>
+                            <span id="api-status-text">api</span>
+                        </span>
+                    </div>
+                    <p class="footer-note">The images on this site are made with AI.</p>
                 </div>
                 <ul class="footer-links">
                     <li><a href="https://github.com/ionrift-gm" target="_blank" rel="noopener">GitHub</a></li>
@@ -17,12 +20,11 @@
                     <li><a href="/blog/">Blog</a></li>
                     <li><a href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube</a></li>
                     <li><a href="https://discord.gg/vFGXf7Fncj" target="_blank" rel="noopener">Discord</a></li>
-                    <li><a href="https://www.patreon.com/c/Ionrift" target="_blank" rel="noopener">Patreon</a></li>
+                    <li><a href="{{ site.patreonUrl }}" target="_blank" rel="noopener">Patreon</a></li>
+                    <li><a href="https://foundryvtt.com/packages/ionrift-library" target="_blank" rel="noopener">Foundry VTT</a></li>
                     <li><a href="/privacy/">Privacy</a></li>
-                    <li><button type="button" class="footer-linkbtn" data-consent-open>Cookie settings</button></li>
+                    <li><a href="mailto:{{ site.contactEmail }}">Contact</a></li>
+                    <li><button type="button" class="footer-linkbtn" data-consent-open>Cookie Settings</button></li>
                 </ul>
-            </div>
-            <div class="container">
-                <p class="footer-note">The images on this site are made with AI.</p>
             </div>
         </footer>
