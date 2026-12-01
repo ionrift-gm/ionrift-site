@@ -15,7 +15,7 @@ bodyClass: page-overlay-shelf
     <div class="container">
         <a href="/" class="v2-back-link">&larr; Back to Home</a>
 
-        <header class="v2-shelf-banner">
+        <header class="v2-shelf-banner v2-shelf-banner--packs">
             <img class="v2-shelf-banner-bg" src="/img/hero-packs-bg.webp" alt="" width="1200" height="380" decoding="async">
             <div class="v2-shelf-banner-shade"></div>
             <div class="v2-shelf-banner-content">
@@ -24,25 +24,20 @@ bodyClass: page-overlay-shelf
                 <p class="v2-shelf-banner-lead">
                     Overlay packs for the Ionrift modules. Browser download, then unzip into Foundry's Data folder.
                     The list below shows packs available to download now.<br><br>
-                    Connect Patreon to refresh the list for your membership.<br>
                     Nothing on this page installs files from inside Foundry.
                 </p>
-            </div>
-        </header>
-
-        <div class="v2-packs-toolbar" role="region" aria-label="Pack download controls">
-            <div class="v2-packs-toolbar-left">
-                <h2 id="shelf-packs-heading" class="v2-packs-toolbar-title">Download packs</h2>
-                <p class="v2-packs-toolbar-hint" id="download-selected-hint">
-                    Select one or more packs, then Download selected, or use Download on a single card.
+                <p class="v2-shelf-banner-jump">
+                    <a href="#install" class="v2-card-link">How to install the packs <span aria-hidden="true">&rarr;</span></a>
                 </p>
-            </div>
-            <div class="v2-packs-toolbar-actions">
-                <span id="shelf-auth-slot" class="shelf-auth-slot"></span>
-                <button type="button" class="btn btn-primary" id="download-selected-btn" disabled>
-                    Download selected packs
-                </button>
-                <div class="v2-packs-checks" role="group" aria-label="Bulk selection">
+
+                <div class="v2-shelf-banner-actions">
+                    <span id="shelf-auth-slot" class="shelf-auth-slot"></span>
+                    <button type="button" class="btn btn-primary" id="download-selected-btn" disabled>
+                        Download selected packs
+                    </button>
+                </div>
+
+                <div class="v2-shelf-banner-checks" role="group" aria-label="Bulk selection">
                     <label class="v2-check-label">
                         <input type="checkbox" id="select-all-toggle">
                         <span>Select all</span>
@@ -52,10 +47,22 @@ bodyClass: page-overlay-shelf
                         <span>Include AI art and audio</span>
                     </label>
                 </div>
+
+                <p class="v2-shelf-feedback" id="download-selected-hint" hidden></p>
             </div>
+        </header>
+
+        <div class="v2-tier-legend" aria-label="Patreon access tiers">
+            <span class="v2-tier-legend-title">Patreon tiers:</span>
+            <ul class="v2-tier-legend-list">
+                <li><span class="ui-badge ui-badge--teal">Public</span> <span>No subscription</span></li>
+                <li><span class="ui-badge ui-badge--neon">Subscriber</span> <span>Any Patreon tier</span></li>
+                <li><span class="ui-badge ui-badge--free">Initiate</span> <span>Initiate or higher</span></li>
+                <li><span class="ui-badge ui-badge--gold">Acolyte</span> <span>Acolyte or higher</span></li>
+            </ul>
         </div>
 
-        <section class="v2-packs-accordions" aria-labelledby="shelf-packs-heading">
+        <section class="v2-packs-accordions" aria-label="Downloadable module packs">
             <div id="shelf-overlays" aria-live="polite">
                 <p class="shelf-loading">Loading pack list...</p>
             </div>
@@ -122,80 +129,6 @@ bodyClass: page-overlay-shelf
                     <button type="button" class="btn btn-secondary btn-sm" id="copy-macro-btn">Copy macro</button>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="section section--solid" data-filter-root aria-labelledby="all-packs-heading">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-eyebrow">
-                    <img src="/img/eyebrow-ornament.svg" alt="" width="25" height="18" class="eyebrow-ornament">
-                    <span>ALL PACKS</span>
-                    <img src="/img/eyebrow-ornament.svg" alt="" width="25" height="18" class="eyebrow-ornament eyebrow-ornament--right">
-                </div>
-                <h2 id="all-packs-heading" class="section-title">Search the workshop</h2>
-            </div>
-
-            <div class="v2-filter-bar">
-                <div class="v2-search-box">
-                    <svg class="v2-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="search" class="v2-search-input" data-filter-search placeholder="Search compendium and overlay packs" aria-label="Search packs">
-                    <button type="button" class="v2-search-clear" data-filter-clear hidden aria-label="Clear search">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    </button>
-                </div>
-
-                <div class="v2-filter-pills" role="group" aria-label="Filter packs">
-                    <button type="button" class="v2-filter-pill is-selected" data-filter-pill="all" aria-pressed="true">All <span data-pill-count></span></button>
-                    <button type="button" class="v2-filter-pill" data-filter-pill="public" aria-pressed="false">Free <span data-pill-count></span></button>
-                    <button type="button" class="v2-filter-pill" data-filter-pill="member" aria-pressed="false">Patreon members <span data-pill-count></span></button>
-                    <button type="button" class="v2-filter-pill" data-filter-pill="preview" aria-pressed="false">Taking shape <span data-pill-count></span></button>
-                </div>
-            </div>
-
-            <div class="v2-pack-grid">
-{% for pack in packs %}
-{% set filterTags = "all" %}
-{% if pack.preview %}
-    {% set filterTags = filterTags ~ " preview" %}
-{% elif pack.tierBadge == "public" %}
-    {% set filterTags = filterTags ~ " public" %}
-{% else %}
-    {% set filterTags = filterTags ~ " member" %}
-{% endif %}
-{% set packBadgeClass = "ui-badge--teal" %}
-{% set packBadgeLabel = "Released" %}
-{% if pack.preview %}
-    {% set packBadgeClass = "ui-badge--gold" %}
-    {% set packBadgeLabel = "Taking shape" %}
-{% elif pack.tierBadge != "public" %}
-    {% set packBadgeClass = "ui-badge--patreon-blue" %}
-    {% set packBadgeLabel = pack.tierLabel %}
-{% endif %}
-                <article class="v2-pack-card" data-filter-item data-filter-tags="{{ filterTags }}" data-filter-text="{{ pack.name }} {{ pack.description }} {{ pack.modules | join(' ') }}">
-                    <div class="v2-pack-media">
-                        <img src="{{ pack.image }}" alt="" width="640" height="360" loading="lazy" decoding="async">
-                    </div>
-                    <div class="v2-pack-divider"></div>
-                    <div class="v2-pack-body">
-                        <div class="v2-pack-head">
-                            <h3 class="v2-pack-title">{{ pack.name }}</h3>
-                            <span class="ui-badge {{ packBadgeClass }}">{{ packBadgeLabel }}</span>
-                        </div>
-                        <p class="v2-pack-desc">{{ pack.description }}</p>
-                        <div class="v2-chip-row">
-{% if pack.ai %}
-                            <span class="v2-chip">Includes AI {{ pack.ai }}</span>
-{% endif %}
-{% for mod in pack.modules %}
-                            <span class="v2-chip">{{ mod }}</span>
-{% endfor %}
-                        </div>
-                    </div>
-                </article>
-{% endfor %}
-            </div>
-            <p class="v2-filter-empty" data-filter-empty hidden>No packs match your current search or filter.</p>
         </div>
     </section>
 

@@ -236,7 +236,7 @@ body {
 }
 
 .ui-badge--patreon-blue {
-  color: #22e6f0;
+  color: #f96854;
   background: #052d49;
 }
 
@@ -483,7 +483,7 @@ body {
 .v2-module-card:hover {
   border-color: #7c3aed;
   transform: translateY(-2px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 0 22px rgba(124, 58, 237, 0.16);
 }
 
 .v2-module-card-top {
@@ -892,6 +892,15 @@ body {
   color: #8e8ea8;
 }
 
+.v2-search-input::-webkit-search-cancel-button,
+.v2-search-input::-webkit-search-decoration,
+.v2-search-input::-webkit-search-results-button,
+.v2-search-input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 .v2-search-clear {
   background: transparent;
   border: 0;
@@ -962,6 +971,13 @@ body {
   border-radius: 16px;
   background: #101327;
   border: 1px solid #2d2c44;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.value-card:hover {
+  border-color: #7c3aed;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 0 22px rgba(124, 58, 237, 0.16);
 }
 
 .value-head {
@@ -1022,6 +1038,11 @@ body {
 .value-list--purple li::before {
   background: #3e2c5f;
   color: #ad7cff;
+}
+
+.value-list--patreon li::before {
+  background: #052d49;
+  color: #f96854;
 }
 
 .value-list--teal li::before {

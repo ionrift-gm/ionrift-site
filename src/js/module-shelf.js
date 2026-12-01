@@ -13,7 +13,10 @@ import {
 import { track } from "./track.js";
 
 const PATREON_HOME = "https://www.patreon.com/c/Ionrift";
-const PATREON_ICON = `<svg width="12" height="12" viewBox="0 0 24 24" fill="#F96854" aria-hidden="true"><path d="M15.386.524c-4.764 0-8.64 3.876-8.64 8.64 0 4.75 3.876 8.613 8.64 8.613 4.75 0 8.614-3.864 8.614-8.613C24 4.4 20.136.524 15.386.524zM.003 23.537h4.22V.524H.003z"/></svg>`;
+const PATREON_PATH =
+  "M19.14 6.025C19.14 3.471 17.15 1.378 14.82 0.623C11.92 -0.315 8.10 -0.179 5.33 1.127C1.98 2.709 0.93 6.176 0.89 9.633C0.85 12.476 1.14 19.963 5.36 20.016C8.50 20.056 8.97 16.013 10.42 14.066C11.45 12.680 12.78 12.289 14.42 11.884C17.23 11.187 19.15 8.967 19.14 6.025Z";
+const PATREON_ICON = `<svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="${PATREON_PATH}"/></svg>`;
+const PATREON_BTN_ICON = `<svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="${PATREON_PATH}"/></svg>`;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -38,16 +41,18 @@ function renderAuthChrome(session = getSession()) {
   const slot = document.getElementById("module-shelf-auth-slot");
   if (!slot) return;
   if (session.authenticated) {
+    const tierName = String(session.tier || "Free").trim() || "Free";
     slot.innerHTML = `
       <span class="v2-auth-chip" id="module-shelf-auth-chip">
-        <span class="v2-auth-tier">Connected &middot; ${escapeHtml(session.tier || "Free")}</span>
-        <button type="button" class="btn btn-secondary btn-sm" id="module-shelf-disconnect-btn">Disconnect</button>
+        ${PATREON_BTN_ICON}
+        <span class="v2-auth-tier">Connected - ${escapeHtml(tierName)} tier</span>
+        <button type="button" class="v2-auth-disconnect" id="module-shelf-disconnect-btn">Disconnect</button>
       </span>`;
   } else {
     slot.innerHTML = `
       <button type="button" class="btn btn-patreon" id="module-shelf-connect-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.386.524c-4.764 0-8.64 3.876-8.64 8.64 0 4.75 3.876 8.613 8.64 8.613 4.75 0 8.614-3.864 8.614-8.613C24 4.4 20.136.524 15.386.524zM.003 23.537h4.22V.524H.003z"/></svg>
-        <span>Connect Patreon</span>
+        ${PATREON_BTN_ICON}
+        <span>Connect to Patreon</span>
       </button>`;
   }
 }
@@ -126,20 +131,21 @@ function renderInstallControl(row, session) {
   if (row.status === "roadmap") return "";
   if (row.method === "foundry" || row.method === "github") {
     if (row.manifest) {
-      return `<button type="button" class="btn btn-secondary btn-sm" data-copy-manifest="${escapeHtml(row.manifest)}">Copy manifest</button>`;
+      return `<button type="button" class="btn btn-secondary btn-sm" data-copy-manifest="${escapeHtml(row.manifest)}">Copy Foundry install link</button>`;
     }
     if (row.github) {
       return `<a class="btn btn-secondary btn-sm" href="${escapeHtml(row.github)}" target="_blank" rel="noopener" data-install-github data-track-skip>GitHub</a>`;
     }
   } else if (row.method === "patreon-manifest") {
     const need = row.minTier || "Acolyte";
+    const tierReqText = need === "Free" ? "Free Patreon member" : `${need} tier & above`;
     if (session.authenticated && tierAtLeast(session.tier, need)) {
-      return `<button type="button" class="btn btn-primary btn-sm" data-mint-module="${escapeHtml(row.packageId)}">Copy install link</button>`;
+      return `<button type="button" class="btn btn-primary btn-sm" data-mint-module="${escapeHtml(row.packageId)}">Copy Foundry install link</button>`;
     }
     if (!session.authenticated) {
-      return `<button type="button" class="btn btn-secondary btn-sm" data-prompt-connect>Unlock (${escapeHtml(need)}+)</button>`;
+      return `<button type="button" class="btn btn-secondary btn-sm" data-prompt-connect>Unlock - ${escapeHtml(tierReqText)}</button>`;
     }
-    return `<a class="btn btn-secondary btn-sm" href="${PATREON_HOME}" target="_blank" rel="noopener">Upgrade (${escapeHtml(need)}+)</a>`;
+    return `<a class="btn btn-secondary btn-sm" href="${PATREON_HOME}" target="_blank" rel="noopener">Upgrade - ${escapeHtml(tierReqText)}</a>`;
   }
   return "";
 }
@@ -161,7 +167,7 @@ function renderCard(row, session) {
     ? `<a class="v2-card-link" href="${escapeHtml(row.detailUrl)}">View module <span aria-hidden="true">&rarr;</span></a>`
     : row.github
       ? `<a class="v2-card-link" href="${escapeHtml(row.github)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&rarr;</span></a>`
-      : `<span class="v2-card-link v2-card-link--muted">${row.status === "roadmap" ? "Taking shape" : "Shelf utility"}</span>`;
+      : `<span class="v2-card-link v2-card-link--muted">${row.status === "roadmap" ? "In development" : "Patreon utility"}</span>`;
 
   const installBtn = renderInstallControl(row, session);
   const searchText = [row.name, row.tagline, row.description, ...(row.highlights || [])].join(" ");
@@ -268,7 +274,7 @@ function wireUi() {
         copyBtn.textContent = "Copied!";
         setPageNote("Copied public manifest URL. Paste into Foundry Add-on Modules.");
         setTimeout(() => {
-          copyBtn.textContent = prev || "Copy manifest";
+          copyBtn.textContent = prev || "Copy Foundry install link";
         }, 1800);
       } catch (err) {
         setPageNote(String(err?.message || err), { error: true });
@@ -296,7 +302,7 @@ function wireUi() {
       );
     } catch (err) {
       console.warn("Module Shelf: mint failed", err);
-      mintBtn.textContent = prev || "Copy install link";
+      mintBtn.textContent = prev || "Copy Foundry install link";
       setPageNote(String(err?.message || err), { error: true });
       if (String(err?.message) === "unauthorized" || String(err?.message) === "not-authenticated") {
         await runConnect();
@@ -306,7 +312,7 @@ function wireUi() {
       setTimeout(() => {
         mintBtn.disabled = false;
         if (mintBtn.textContent === "Copied!" || mintBtn.textContent === "Minting...") {
-          mintBtn.textContent = "Copy install link";
+          mintBtn.textContent = "Copy Foundry install link";
         }
       }, 2000);
     }

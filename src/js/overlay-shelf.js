@@ -4,7 +4,6 @@
 
 import {
   isSelectablePack,
-  partitionShelfOverlays,
   defaultSelectedIds,
   applySelectTree,
   dataSelectionState,
@@ -24,6 +23,10 @@ import { track } from "./track.js";
 const API_BASE = "https://api.ionrift.cloud";
 const PUBLIC_LATEST = (id) => `${API_BASE}/packs/public/${id}/latest`;
 const PATREON_HOME = "https://www.patreon.com/c/Ionrift";
+const PATREON_PATH =
+  "M19.14 6.025C19.14 3.471 17.15 1.378 14.82 0.623C11.92 -0.315 8.10 -0.179 5.33 1.127C1.98 2.709 0.93 6.176 0.89 9.633C0.85 12.476 1.14 19.963 5.36 20.016C8.50 20.056 8.97 16.013 10.42 14.066C11.45 12.680 12.78 12.289 14.42 11.884C17.23 11.187 19.15 8.967 19.14 6.025Z";
+const PATREON_ICON = `<svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="${PATREON_PATH}"/></svg>`;
+const PATREON_BTN_ICON = `<svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="${PATREON_PATH}"/></svg>`;
 
 /** Local Eleventy builds serve workspace registry+catalog; production uses the API. */
 function statusUrl() {
@@ -213,17 +216,35 @@ function formatPublishedAt(iso) {
   });
 }
 
-function tileMetaBits(row, { unavailable = false } = {}) {
-  const bits = unavailable
-    ? [`Requires ${tierLabel(row)}`, row.latest ? `v${row.latest}` : null]
-    : [tierLabel(row), row.latest ? `v${row.latest}` : null];
+function packTierBadge(row) {
+  if (row.downloadMode === "public" || row.publicDownload) {
+    return `<span class="ui-badge ui-badge--teal">Public</span>`;
+  }
+  const tier = tierLabel(row);
+  if (tier === "Member" || /^subscriber$/i.test(tier)) {
+    return `<span class="ui-badge ui-badge--neon">Subscriber</span>`;
+  }
+  if (/^initiate$/i.test(tier)) {
+    return `<span class="ui-badge ui-badge--free">Initiate</span>`;
+  }
+  if (/^acolyte$/i.test(tier)) {
+    return `<span class="ui-badge ui-badge--gold">Acolyte</span>`;
+  }
+  return `<span class="ui-badge ui-badge--gold">${escapeHtml(tier)}</span>`;
+}
+
+function tileMetaBits(row) {
+  const bits = [tierLabel(row), row.latest ? `v${row.latest}` : null];
   const published = formatPublishedAt(row.publishedAt);
   if (published) bits.push(published);
   return bits.filter(Boolean);
 }
 
 function renderOverlayTile(row) {
-  const selectable = isSelectablePack(row);
+  const isPublic = row.downloadMode === "public" || (row.publicDownload && row.canDownload !== false);
+  const isEntitled = !isPublic && (row.downloadMode === "entitled" || (row.canDownload && !row.publicDownload));
+  const isEntitledOrPublic = isPublic || isEntitled;
+  const selectable = isEntitledOrPublic && isSelectablePack(row);
   const selected = selectable && selectedIds.has(row.id);
   const title = displayName(row);
   const art = artFor(row.id);
@@ -231,10 +252,14 @@ function renderOverlayTile(row) {
   const modName = row.moduleId ? moduleLabel(row.moduleId) : null;
 
   let action = "";
-  if (row.downloadMode === "public" || (row.publicDownload && row.canDownload !== false)) {
+  if (isPublic) {
     action = `<a class="btn btn-primary btn-sm" href="${escapeHtml(PUBLIC_LATEST(row.id))}" rel="noopener" data-public-download data-pack-id="${escapeHtml(row.id)}">Download</a>`;
-  } else if (row.downloadMode === "entitled" || (row.canDownload && !row.publicDownload)) {
+  } else if (isEntitled) {
     action = `<button type="button" class="btn btn-primary btn-sm" data-entitled-download="${escapeHtml(row.id)}">Download</button>`;
+  } else if (getSession().authenticated) {
+    action = `<a class="btn btn-patreon btn-sm" href="${PATREON_HOME}" target="_blank" rel="noopener">Upgrade - ${escapeHtml(tierLabel(row))}</a>`;
+  } else {
+    action = `<button type="button" class="btn btn-patreon btn-sm" data-prompt-connect>Patreon only - connect</button>`;
   }
 
   const isGen = Boolean(row.generative || row.generativeKind);
@@ -244,7 +269,10 @@ function renderOverlayTile(row) {
         <input type="checkbox" data-select-id="${escapeHtml(row.id)}" ${selected ? "checked" : ""}>
         <span>${escapeHtml(checkText)}</span>
       </label>`
-    : `<span class="shelf-tile-select shelf-tile-select--placeholder"></span>`;
+    : `<label class="shelf-tile-select shelf-tile-select--disabled">
+        <input type="checkbox" disabled>
+        <span>${escapeHtml(checkText)}</span>
+      </label>`;
 
   const imgSrc = art.cover || art.image || "";
   const media = imgSrc
@@ -255,6 +283,10 @@ function renderOverlayTile(row) {
     "shelf-tile",
     selected ? "shelf-tile--selected" : "",
   ].filter(Boolean).join(" ");
+
+  const headBadge = isEntitledOrPublic
+    ? packTierBadge(row)
+    : `<span class="ui-badge ui-badge--patreon-blue">${PATREON_ICON}<span>Patreon content</span></span>`;
 
   const pathTitle = row.installPath ? ` title="${escapeHtml(row.installPath)}"` : "";
   const desc = art.description || row.description || "";
@@ -273,7 +305,7 @@ function renderOverlayTile(row) {
       <div class="shelf-tile-body">
         <div class="shelf-tile-head">
           <h4 class="shelf-tile-title">${escapeHtml(title)}</h4>
-          <span class="ui-badge ui-badge--teal">Released</span>
+          ${headBadge}
         </div>
         <p class="shelf-tile-meta"><span>${escapeHtml(metaBits.join(" · "))}</span></p>
         ${desc ? `<p class="shelf-tile-desc">${escapeHtml(desc)}</p>` : ""}
@@ -281,45 +313,6 @@ function renderOverlayTile(row) {
       </div>
     </article>
   `;
-}
-
-/** Read-only tile for packs not offered in this session. */
-function renderUnavailableTile(row) {
-  const title = displayName(row);
-  const art = artFor(row.id);
-  const metaBits = tileMetaBits(row, { unavailable: true });
-  const imgSrc = art.cover || art.image || "";
-  const media = imgSrc
-    ? `<div class="shelf-tile-media"><img src="${escapeHtml(imgSrc)}" alt="" loading="lazy" width="480" height="270"></div>`
-    : `<div class="shelf-tile-media shelf-tile-media--empty" aria-hidden="true"></div>`;
-  const desc = art.description || row.description || "";
-  const chips = [];
-  if (row.generativeKind === "audio") chips.push(`<span class="v2-chip">Includes AI audio</span>`);
-  else if (row.generative || row.generativeKind === "art") chips.push(`<span class="v2-chip">Includes AI art</span>`);
-  if (row.moduleId) chips.push(`<span class="v2-chip">${escapeHtml(moduleLabel(row.moduleId))}</span>`);
-
-  return `
-    <article class="shelf-tile shelf-tile--unavailable" data-pack-id="${escapeHtml(row.id)}" aria-disabled="true">
-      ${media}
-      <div class="shelf-tile-body">
-        <div class="shelf-tile-head">
-          <h4 class="shelf-tile-title">${escapeHtml(title)}</h4>
-          <span class="ui-badge ui-badge--patreon-blue">${escapeHtml(tierLabel(row))}</span>
-        </div>
-        <p class="shelf-tile-meta"><span>${escapeHtml(metaBits.join(" · "))}</span></p>
-        ${desc ? `<p class="shelf-tile-desc">${escapeHtml(desc)}</p>` : ""}
-        ${chips.length ? `<div class="v2-chip-row">${chips.join("")}</div>` : ""}
-      </div>
-    </article>
-  `;
-}
-
-function notOfferedNote() {
-  const session = getSession();
-  if (session.authenticated) {
-    return `Connected as ${session.tier || "Free"}. Packs listed here need a higher Patreon tier than this account currently has.`;
-  }
-  return "These packs need a Patreon membership tier. Connect Patreon above to refresh the list for your account.";
 }
 
 function captureNotOfferedOpen() {
@@ -353,40 +346,12 @@ function renderModuleBlocks(rows) {
   }).join("");
 }
 
-function renderUnavailableSection(unavailable) {
-  if (!unavailable.length) return "";
-  const sorted = [...unavailable].sort((a, b) => {
-    const ma = moduleLabel(a.moduleId).localeCompare(moduleLabel(b.moduleId), undefined, { sensitivity: "base" });
-    if (ma !== 0) return ma;
-    return displayName(a).localeCompare(displayName(b), undefined, { sensitivity: "base" });
-  });
-  const n = sorted.length;
-  return `
-    <details class="shelf-not-offered" id="shelf-not-offered"${notOfferedOpen ? " open" : ""}>
-      <summary class="shelf-not-offered-summary">
-        <span class="shelf-not-offered-title">Other packs</span>
-        <span class="shelf-not-offered-count">${n} pack${n === 1 ? "" : "s"}</span>
-      </summary>
-      <p class="shelf-note shelf-not-offered-note">${escapeHtml(notOfferedNote())}</p>
-      <div class="shelf-tile-grid shelf-tile-grid--unavailable">
-        ${sorted.map(renderUnavailableTile).join("")}
-      </div>
-    </details>
-  `;
-}
-
 function renderOverlayGroups(overlays) {
   const visible = visibleOverlays(overlays);
   if (!visible.length) {
     return `<p class="shelf-empty">No packs in the status listing yet.</p>`;
   }
-
-  const { available, unavailable } = partitionShelfOverlays(visible);
-  const main = available.length
-    ? renderModuleBlocks(available)
-    : `<p class="shelf-empty">No packs available for download in this session.</p>`;
-
-  return `${main}${renderUnavailableSection(unavailable)}`;
+  return renderModuleBlocks(visible);
 }
 
 function renderModules(modules) {
@@ -395,11 +360,26 @@ function renderModules(modules) {
   return `<a class="btn btn-secondary btn-sm" href="/module-shelf/">Modules</a>`;
 }
 
+function setDownloadNotice(message) {
+  const hint = document.getElementById("download-selected-hint");
+  if (!hint) return;
+  if (!message) {
+    delete hint.dataset.activeNotice;
+    hint.hidden = true;
+    hint.textContent = "";
+    return;
+  }
+  hint.dataset.activeNotice = "1";
+  hint.hidden = false;
+  hint.textContent = message;
+}
+
 function syncSelectionFromDom() {
   selectedIds.clear();
   document.querySelectorAll("[data-select-id]:checked").forEach((el) => {
     selectedIds.add(el.getAttribute("data-select-id"));
   });
+  setDownloadNotice("");
   updateSelectedHint();
 }
 
@@ -407,12 +387,9 @@ function updateSelectedHint() {
   const hint = document.getElementById("download-selected-hint");
   const btn = document.getElementById("download-selected-btn");
   const n = selectedIds.size;
-  if (hint) {
-    if (!n) {
-      hint.textContent = "Select one or more packs, then Download selected, or use Download on a single tile.";
-    } else {
-      hint.textContent = `${n} pack${n === 1 ? "" : "s"} selected.`;
-    }
+  if (hint && !hint.dataset.activeNotice) {
+    hint.hidden = true;
+    hint.textContent = "";
   }
   if (btn) {
     btn.disabled = n === 0;
@@ -424,6 +401,7 @@ function updateSelectedHint() {
 function applySelectionSet(next) {
   selectedIds.clear();
   for (const id of next) selectedIds.add(id);
+  setDownloadNotice("");
   rerenderOverlays();
   updateSelectedHint();
 }
@@ -487,7 +465,6 @@ async function downloadSelectedOverlays() {
   if (!ids.length) return;
 
   const btn = document.getElementById("download-selected-btn");
-  const hint = document.getElementById("download-selected-hint");
   if (btn instanceof HTMLButtonElement) {
     btn.disabled = true;
     btn.textContent = "Preparing download...";
@@ -507,22 +484,18 @@ async function downloadSelectedOverlays() {
         access: bundleHit.publicDownload || bundleHit.downloadMode === "public" ? "public" : "entitled",
         method: "bundle",
       });
-      if (hint) {
-        hint.textContent = `Started ${bundleHit.label}. Unzip at Foundry Data root (creates ionrift-data/overlays/...).`;
-      }
+      setDownloadNotice(`Started ${bundleHit.label}. Unzip at Foundry Data root (creates ionrift-data/overlays/...).`);
       updateSelectedHint();
       return;
     } catch (err) {
       console.warn("Overlay Shelf: bundle download failed; falling back to per-pack", err);
       if (String(err?.message) === "unauthorized" || String(err?.message) === "not-authenticated") {
-        if (hint) hint.textContent = "Connect Patreon, then try Download selected again.";
+        setDownloadNotice("Connect Patreon, then try Download selected again.");
         await runConnect();
         updateSelectedHint();
         return;
       }
-      if (hint) {
-        hint.textContent = "Cached bundle unavailable; starting each pack zip in turn.";
-      }
+      setDownloadNotice("Cached bundle unavailable; starting each pack zip in turn.");
     }
   }
 
@@ -546,7 +519,7 @@ async function downloadSelectedOverlays() {
       failed += 1;
       console.warn(`Overlay Shelf: selected download failed for ${id}`, err);
       if (String(err?.message) === "unauthorized" || String(err?.message) === "not-authenticated") {
-        if (hint) hint.textContent = "Connect Patreon, then try Download selected again.";
+        setDownloadNotice("Connect Patreon, then try Download selected again.");
         await runConnect();
         updateSelectedHint();
         return;
@@ -559,11 +532,11 @@ async function downloadSelectedOverlays() {
     if (done + failed < ids.length) await sleep(450);
   }
 
-  if (hint) {
-    hint.textContent = failed
+  setDownloadNotice(
+    failed
       ? `Started ${done} of ${ids.length} downloads (${failed} failed). Check the browser download bar.`
-      : `Started ${done} download${done === 1 ? "" : "s"}. Check the browser download bar, then unzip into ionrift-data.`;
-  }
+      : `Started ${done} download${done === 1 ? "" : "s"}. Check the browser download bar, then unzip into ionrift-data.`,
+  );
   updateSelectedHint();
 }
 
@@ -585,16 +558,18 @@ function renderAuthChrome(session = getSession()) {
   const slot = document.getElementById("shelf-auth-slot");
   if (!slot) return;
   if (session.authenticated) {
+    const tierName = String(session.tier || "Free").trim() || "Free";
     slot.innerHTML = `
       <span class="v2-auth-chip" id="shelf-auth-chip">
-        <span class="v2-auth-tier">Connected &middot; ${escapeHtml(session.tier || "Free")}</span>
-        <button type="button" class="btn btn-secondary btn-sm" id="shelf-disconnect-btn">Disconnect</button>
+        ${PATREON_BTN_ICON}
+        <span class="v2-auth-tier">Connected - ${escapeHtml(tierName)} tier</span>
+        <button type="button" class="v2-auth-disconnect" id="shelf-disconnect-btn">Disconnect</button>
       </span>`;
   } else {
     slot.innerHTML = `
       <button type="button" class="btn btn-patreon" id="shelf-connect-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.386.524c-4.764 0-8.64 3.876-8.64 8.64 0 4.75 3.876 8.613 8.64 8.613 4.75 0 8.614-3.864 8.614-8.613C24 4.4 20.136.524 15.386.524zM.003 23.537h4.22V.524H.003z"/></svg>
-        <span>Patreon: Click to connect</span>
+        ${PATREON_BTN_ICON}
+        <span>Connect to Patreon for more packs</span>
       </button>`;
   }
 }
@@ -716,6 +691,11 @@ function wireUi() {
   document.getElementById("shelf-overlays")?.addEventListener("click", async (event) => {
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
+
+    if (target.closest("[data-prompt-connect]")) {
+      await runConnect();
+      return;
+    }
 
     const publicLink = target.closest("a[data-public-download]");
     if (publicLink instanceof HTMLAnchorElement) {
