@@ -177,7 +177,7 @@
     "detailBody": [
       "Strikes spray directional droplets across the floor from the attacker through the target, while persistent wounds accumulate on tokens and fade into dried battle stains as characters heal.",
       "Creature biology drives what hits the canvas: oozes bleed green, constructs and skeletons shed dry debris, and intangible spirits leave no stain. When paired with Waterline, blood disperses into water plumes and washes off soaking tokens.",
-      "Install from the GitHub release through Foundry Add-on Modules. Free for everyone (MIT). Not listed in the Foundry package browser yet. Needs Foundry v14 and Ionrift Library 3.3.1 or later."
+      "Install from the GitHub release through Foundry Add-on Modules. Free for everyone (MIT). Needs Foundry v14 and Ionrift Library 3.3.1 or later."
     ]
   },
   {
