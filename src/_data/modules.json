@@ -157,20 +157,18 @@
     "description": "Directional blood and fluid splatter for Foundry VTT. Ballistic droplet bursts and persistent floor decals reactive to attack angles, damage types, and creature biology. System-agnostic.",
     "accent": "#DC2626",
     "icon": "/img/modules/bloodshed.png",
-    "status": "ea",
-    "tier": "premium",
-    "compatibility": "v12+, verified v14",
+    "status": "ga",
+    "tier": "free",
+    "compatibility": "v14, verified v14",
     "install": {
-      "method": "patreon-manifest",
-      "moduleId": "ionrift-bloodshed",
-      "minTier": "Acolyte",
-      "manifest": null,
-      "label": "Get install link"
+      "method": "github",
+      "manifest": "https://github.com/ionrift-gm/ionrift-bloodshed/releases/latest/download/module.json",
+      "label": "GitHub Release"
     },
-    "links": { "github": null, "foundryPackage": null, "patreon": "https://www.patreon.com/c/Ionrift" },
+    "links": { "github": "https://github.com/ionrift-gm/ionrift-bloodshed", "foundryPackage": null, "patreon": "https://www.patreon.com/c/Ionrift" },
     "try": null,
     "trailer": null,
-    "accessLabel": "Early Access, on Patreon",
+    "accessLabel": null,
     "highlights": ["Directional splatter", "Creature biology palettes", "Waterline dispersion"],
     "systems": [],
     "detail": true,
@@ -179,7 +177,7 @@
     "detailBody": [
       "Strikes spray directional droplets across the floor from the attacker through the target, while persistent wounds accumulate on tokens and fade into dried battle stains as characters heal.",
       "Creature biology drives what hits the canvas: oozes bleed green, constructs and skeletons shed dry debris, and intangible spirits leave no stain. When paired with Waterline, blood disperses into water plumes and washes off soaking tokens.",
-      "Subscribe on Patreon (Acolyte+), then open the Modules page, Connect Patreon, and copy your personal Foundry install link. Paste that into Foundry Add-on Modules to install the Early Access release."
+      "Install from the GitHub release through Foundry Add-on Modules. Free for everyone (MIT). Not listed in the Foundry package browser yet. Needs Foundry v14 and Ionrift Library 3.3.1 or later."
     ]
   },
   {
