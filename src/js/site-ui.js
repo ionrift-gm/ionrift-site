@@ -202,6 +202,9 @@ function initFilterRoots() {
             ? items.length
             : items.filter((el) => (el.getAttribute("data-filter-tags") || "").split(/\s+/).includes(key)).length;
         countEl.textContent = `(${n})`;
+        if (items.length > 0 && key !== "all") {
+          pill.hidden = n === 0;
+        }
       });
     }
 

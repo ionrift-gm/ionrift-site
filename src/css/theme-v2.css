@@ -380,15 +380,13 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0.78;
+  opacity: 1;
 }
 
 .hero-v2-bg-shade {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(10, 10, 18, 0.35) 0%, rgba(10, 10, 18, 0.78) 72%),
-    linear-gradient(180deg, rgba(10, 10, 18, 0.35) 0%, rgba(6, 9, 26, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(6, 9, 26, 0) 70%, rgba(6, 9, 26, 0.88) 100%);
 }
 
 .hero-v2-astrolabe {
@@ -476,6 +474,7 @@ body {
 
 .v2-module-card[hidden],
 .v2-pack-card[hidden],
+.v2-filter-pill[hidden],
 [data-filter-item][hidden] {
   display: none !important;
 }
@@ -964,7 +963,8 @@ body {
   margin: 0 auto;
 }
 
-.value-card {
+.value-card,
+.value-card--patreon {
   display: flex;
   flex-direction: column;
   padding: 28px;
@@ -974,7 +974,8 @@ body {
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.value-card:hover {
+.value-card:hover,
+.value-card--patreon:hover {
   border-color: #7c3aed;
   transform: translateY(-2px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 0 22px rgba(124, 58, 237, 0.16);
@@ -1035,21 +1036,26 @@ body {
   font-weight: 800;
 }
 
+.value-card .value-list--purple li::before,
 .value-list--purple li::before {
   background: #3e2c5f;
   color: #ad7cff;
 }
 
+.value-card .value-list--patreon li::before,
+.value-card--patreon .value-list li::before,
 .value-list--patreon li::before {
   background: #052d49;
   color: #f96854;
 }
 
+.value-card .value-list--teal li::before,
 .value-list--teal li::before {
   background: #0b333b;
   color: #14b8a6;
 }
 
+.value-card .value-list--neutral li::before,
 .value-list--neutral li::before {
   background: #25263a;
   color: #a0a0b8;
