@@ -10,28 +10,18 @@
 
         // ═══ API Health Ping ═══
         async function checkHealth() {
-            const badge = document.getElementById('hero-badge');
-            const badgeText = document.getElementById('badge-text');
             const apiStatus = document.getElementById('api-status');
             const apiText = document.getElementById('api-status-text');
 
             try {
                 const res = await fetch('https://api.ionrift.cloud/health', { signal: AbortSignal.timeout(5000) });
                 if (res.ok) {
-                    if (badge && badgeText) {
-                        badge.classList.remove('offline');
-                        badgeText.textContent = 'Pack services and Early Access online';
-                    }
                     if (apiStatus) apiStatus.classList.add('online');
                     if (apiText) apiText.textContent = 'api online';
                 } else {
                     throw new Error(res.status);
                 }
             } catch {
-                if (badge && badgeText) {
-                    badge.classList.add('offline');
-                    badgeText.textContent = 'Core modules free on Foundry VTT';
-                }
                 if (apiStatus) apiStatus.classList.remove('online');
                 if (apiText) apiText.textContent = 'api';
             }
