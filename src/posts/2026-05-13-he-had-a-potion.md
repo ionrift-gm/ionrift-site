@@ -27,7 +27,7 @@ The player screamed. "It's poisoned!?"
 
 _(It was. I'd planted it that way. They'd carried it through most of the campaign. The signs were there at the start, in the cache where they found it, but those were long forgotten by the final act.)_
 
-That moment is basically the design spec for what's now in Cursewright.
+That moment is basically the design spec for what's now in [Cursewright](/modules/cursewright/).
 
 ![](https://c10.patreonusercontent.com/4/patreon-media/p/post/158196713/f2bf7ab9e16348958ce4353f53c8b0fa/eyJhIjoxLCJ3Ijo4MjB9/1.png?token-hash=F85VvgfcJjMz3LddDBW6RNSw7eKk8pfRmqV-1ZzNXDE%3D&token-time=1780444800)
 

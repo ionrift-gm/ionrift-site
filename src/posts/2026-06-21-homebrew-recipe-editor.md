@@ -14,7 +14,7 @@ patreonLabel: "Ionrift on Patreon"
 coverVideo: "/img/blog/2026/homebrew-recipe-editor/cover.mp4"
 ---
 
-Up till now, the cooking system in Respite has been fairly vestigial. Enough to prove the concept worked, make sure the crafting loop held together, but not really something you could make your own.
+Up till now, the cooking system in [Respite](/modules/respite/) has been fairly vestigial. Enough to prove the concept worked, make sure the crafting loop held together, but not really something you could make your own.
 
 With the core systems more stable now, I've been able to spend some time opening it up. v3.3.1 adds a homebrew recipe editor. GMs can author their own recipes, define ingredients and foraging results, set DCs, and shape the cooking system around their game where it makes sense.
 

@@ -13,7 +13,7 @@ patreonLabel: "Ionrift on Patreon"
 ogImage: "/img/blog/2026/respite-is-live/cover.png"
 ---
 
-Ionrift Respite v1.0.0 is tagged and available. Replaces the default DnD5e rest dialog with a structured rest flow - terrain, shelter, survival, campfire, the lot.
+Ionrift [Respite](/modules/respite/) v1.0.0 is tagged and available. Replaces the default DnD5e rest dialog with a structured rest flow - terrain, shelter, survival, campfire, the lot.
 
 ![](https://c10.patreonusercontent.com/4/patreon-media/p/post/154027111/1269809cbea84f73a67cc107dd526cff/eyJhIjoxLCJ3Ijo4MjB9/1.png?token-hash=rmUVPF-J4YcCcFctvR9P0_-u2ji0GSpDlkoa7DEBykg%3D&token-time=1778284800)
 

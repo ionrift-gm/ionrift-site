@@ -11,7 +11,8 @@ eleventyComputed:
   description: "{{ module.seoDescription or module.description }}"
   canonical: "{{ site.url }}/modules/{{ module.id }}/"
   ogTitle: "{{ module.name }} for Foundry VTT"
-  ogDescription: "{{ module.description }}"
+  ogDescription: "{{ module.seoDescription or module.description }}"
+  twitterDescription: "{% if module.seoDescription %}{{ module.seoDescription }}{% else %}GM tools for tabletop RPGs. Less bookkeeping, more story.{% endif %}"
   ogImage: "{{ site.url }}{{ module.preview or module.icon }}"
   bodyClass: "page-module-detail"
 ---
@@ -40,7 +41,11 @@ eleventyComputed:
 {% endif %}
                 </div>
                 <h1 class="module-detail-title">{{ module.name }}</h1>
+{%- if module.detailTagline %}
+                <h2 class="module-detail-tag" style="color: {{ module.accent }};">{{ module.detailTagline }}</h2>
+{% else %}
                 <p class="module-detail-tag" style="color: {{ module.accent }};">{{ module.tagline }}</p>
+{%- endif %}
 {% if module.systems and module.systems.length %}
                 <div class="module-systems">
 {% for s in module.systems %}
@@ -134,6 +139,17 @@ eleventyComputed:
                     <li>{% if itMod %}<a href="/modules/{{ itMod.id }}/">{{ itMod.name }}</a> - {% endif %}{{ it.text }}</li>
 {% endfor %}
                 </ul>
+            </div>
+{% endfor %}
+{% endif %}
+
+{%- if module.seoSections and module.seoSections.length %}
+{% for sec in module.seoSections %}
+            <div class="module-detail-copy module-detail-seo-section">
+                <h2 class="module-detail-section-heading">{{ sec.heading }}</h2>
+{% for para in sec.paragraphs %}
+                <p>{{ para }}</p>
+{% endfor %}
             </div>
 {% endfor %}
 {% endif %}

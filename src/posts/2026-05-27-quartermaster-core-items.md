@@ -13,7 +13,7 @@ patreonLabel: "Ionrift on Patreon"
 ogImage: "/img/blog/2026/quartermaster-core-items/cover.png"
 ---
 
-Quartermaster Core. The base content overlay for Quartermaster. ~60 items across three categories, to flavor your loot caches - no tier required.
+Quartermaster Core. The base content overlay for [Quartermaster](/modules/quartermaster/). ~60 items across three categories, to flavor your loot caches - no tier required.
 
 **Treasure (36 items).** Art objects and trade goods to add character and flavor, not just coinage to the loot caches.
 

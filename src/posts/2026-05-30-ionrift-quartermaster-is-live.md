@@ -14,7 +14,7 @@ coverVideo: "https://www.youtube.com/embed/DBLM4srxaGE"
 ogImage: "https://img.youtube.com/vi/DBLM4srxaGE/maxresdefault.jpg"
 ---
 
-Quartermaster has been quietly available for about a week now, but I wanted the core item pack and the install pipeline solid before making noise about it. That's done. Here's what it is.
+[Quartermaster](/modules/quartermaster/) has been quietly available for about a week now, but I wanted the core item pack and the install pipeline solid before making noise about it. That's done. Here's what it is.
 
 [https://youtu.be/DBLM4srxaGE](https://youtu.be/DBLM4srxaGE)
 

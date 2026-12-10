@@ -31,7 +31,7 @@ I've been chasing that feeling in Foundry for a while now.
 
 ### **What Respite was**
 
-Respite v1 tried to do this through UI. A contained dialogue workflow that walked the group through the rest. Setup phase, activities phase, events, resolution. All managed through panels and tabs and dropdowns.
+[Respite](/modules/respite/) v1 tried to do this through UI. A contained dialogue workflow that walked the group through the rest. Setup phase, activities phase, events, resolution. All managed through panels and tabs and dropdowns.
 
 ![](https://c10.patreonusercontent.com/4/patreon-media/p/post/156763759/8f6714cf1e554a56b71fb616ccf9b125/eyJhIjoxLCJ3Ijo4MjB9/1.png?token-hash=oU9DMmQN26CdBmqWHb5XMGjye-DdXtHVwg12dnEG3jU%3D&token-time=1779062400)
 

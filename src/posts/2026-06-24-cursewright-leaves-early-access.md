@@ -18,7 +18,7 @@ That was a Potion of Healing stack, but one of those in the stack was poisoned. 
 
 ![](https://c10.patreonusercontent.com/4/patreon-media/p/post/161874966/3992841bb54a46f3b490af64acce8332/eyJhIjoxLCJwIjoxfQ%3D%3D/1.png?token-hash=ZhJ9f-9HAkMwZuTYD_ZtGhyUhkqJy4Yshukbe9fnX7A%3D&token-time=1783641600)
 
-That is a Deceptive Consumable, one of Cursewright's curse archetypes. The item presents as the genuine article, down to the description and the Drink action and **Stacking behavior.** The healing never fires. What fires is a Constitution save and a lungful of venom + the Poisoned condition for the next hour. The table sees a healing potion right up until the moment it doesn't.
+That is a Deceptive Consumable, one of [Cursewright](/modules/cursewright/)'s curse archetypes. The item presents as the genuine article, down to the description and the Drink action and **Stacking behavior.** The healing never fires. What fires is a Constitution save and a lungful of venom + the Poisoned condition for the next hour. The table sees a healing potion right up until the moment it doesn't.
 
 ![](https://c10.patreonusercontent.com/4/patreon-media/p/post/161874966/772b3163e1a14a278dc3a11c420aedb5/eyJhIjoxLCJ3Ijo4MjB9/1.png?token-hash=mP79CH8B0zJuR1DPs1cBf8lBYPPGEWzRhDrGW-S3EkQ%3D&token-time=1783641600)
 
