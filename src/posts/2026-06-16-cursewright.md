@@ -13,7 +13,7 @@ patreonLabel: "Ionrift on Patreon"
 ogImage: "/img/blog/2026/cursewright/cover.png"
 ---
 
-For those who haven't seen it: Cursewright is a cursed item system for Foundry VTT. Mechanical curses that use what the platform can actually do. The inventory system, item sheets, combat hooks, rest cycles. The goal is to capture the intent behind each curse in a way that pen-and-paper never could.
+For those who haven't seen it: [Cursewright](/modules/cursewright/) is a cursed item system for Foundry VTT. Mechanical curses that use what the platform can actually do. The inventory system, item sheets, combat hooks, rest cycles. The goal is to capture the intent behind each curse in a way that pen-and-paper never could.
 
 The starting point is the classic SRD cursed items, rebuilt from the ground up. Original curses are coming after that foundation is in place.
 

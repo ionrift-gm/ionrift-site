@@ -13,7 +13,7 @@ patreonLabel: "Ionrift on Patreon"
 ogImage: "/img/blog/2026/monstrous-feast-1-0-0/cover.png"
 ---
 
-Monstrous Feast is leaving Early Access. The module is on public GitHub now as **1.0.0**.
+[Monstrous Feast](/modules/monstrous-feast/) is leaving Early Access. The module is on public GitHub now as **1.0.0**.
 
 Butcher the monsters you kill, cook at camp, and feed the party.
 

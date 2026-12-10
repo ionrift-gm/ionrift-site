@@ -49,7 +49,7 @@ Food spoils. Perishable items (game meat, foraged herbs) track how long they've 
 
 Identification has been rebuilt. The old version was an activity option in a list: pick "identify item," select the item, wait. It was a submenu inside a submenu inside a dialogue. Nothing about it felt like examining a mysterious item.
 
-The new identification station is a workstation at the camp. Walk up, interact, and the UI shows what the character is carrying and what can be examined. Drag a gear item or a potion into the focus slot, commit the examination, and Respite resolves the identification. The context is narrow: you're at the workbench, you can see the items, you examine one.
+The new identification station is a workstation at the camp. Walk up, interact, and the UI shows what the character is carrying and what can be examined. Drag a gear item or a potion into the focus slot, commit the examination, and [Respite](/modules/respite/) resolves the identification. The context is narrow: you're at the workbench, you can see the items, you examine one.
 
 ![](https://c10.patreonusercontent.com/4/patreon-media/p/post/157161644/685f8e4b61044fe8a1c7aeac021fe57f/eyJhIjoxLCJwIjoxfQ%3D%3D/1.png?token-hash=zTTTq8TI1ytetB9b2UTGNgWvOOiUAoTUurYTWsM1GIw%3D&token-time=1779062400)
 

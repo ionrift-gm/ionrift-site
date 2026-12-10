@@ -15,7 +15,7 @@ ogImage: "https://img.youtube.com/vi/vRZeyZqYwxw/maxresdefault.jpg"
 ---
 
 Dev log - finally got round to recording a proper action sequence running on DnD5e (Daggerheart is compatible and has specific sounds for resource uses e.g. hope/fear use - i'll do another video when I can)  
-\- wanted to show what Resonance actually sounds like in practice rather than just talking about it.
+\- wanted to show what [Resonance](/modules/resonance/) actually sounds like in practice rather than just talking about it.
 
 Weapons hit, spells land, crits pop, things die loudly. All playing from the built-in sound library, nothing hand-configured. v2.1 also fixed a handful of bugs, crossbow was matching to the bow sound (substring issue), armor use/repair had the direction swapped, and NPC deaths were playing PC vocals. All sorted now.
 

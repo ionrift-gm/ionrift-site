@@ -13,7 +13,7 @@ patreonLabel: "Ionrift on Patreon"
 ogImage: "/img/blog/2026/terrain-pack-for-respite-bone-dust/cover.png"
 ---
 
-New terrain pack for Respite - Bone & Dust
+New terrain pack for [Respite](/modules/respite/) - Bone & Dust
 
 Two dungeon terrains: catacombs and ruins. 12 camp events built for underground and enclosed resting. No foraging, no hunting, no disasters. Different risks.
 

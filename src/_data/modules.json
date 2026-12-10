@@ -29,7 +29,9 @@
     "id": "resonance",
     "name": "Resonance",
     "tagline": "Combat Audio",
-    "seoTitle": "Resonance: Automatic Combat Sound Effects for Foundry VTT | Ionrift Workshop",
+    "seoTitle": "Resonance: Automatic Combat Sound Effects & Audio for Foundry VTT | Ionrift Workshop",
+    "seoDescription": "A Foundry VTT audio module for combat: attacks, hits, misses, crits, healing and deaths play a sound matched to the weapon, spell or creature. Your own files or Syrinscape.",
+    "detailTagline": "Combat sound effects and audio",
     "description": "Combat sound effects that play themselves. Attacks, damage, healing, critical hits and deaths trigger a sound matched to the weapon, spell or creature, from your own files or Syrinscape.",
     "accent": "#4A6FD9",
     "icon": "/img/modules/resonance.png",
@@ -50,6 +52,27 @@
       "Resonance picks the most specific sound it can find. An override on the item beats the monster family, which beats the weapon category, which beats the core fallback. Weapon name, damage type and spell school all feed the choice, and every actor and item sheet has a Sounds button for your own bindings.",
       "Budget windows stop sounds piling up, and timing offsets space out layered sounds such as an impact followed by a vocal.",
       "Daggerheart works natively, with hooks for Hope, Fear, Duality Dice and the Fear Tracker. D&D 5e runs through Midi-QOL. Pathfinder 2e, Starfinder 1e and eight more systems hook in natively. Foundry v12 or later, verified on v14. Needs Ionrift Library."
+    ],
+    "seoSections": [
+      {
+        "heading": "What sounds play automatically",
+        "paragraphs": [
+          "Resonance is a Foundry audio module for combat. If you are looking through Foundry VTT audio modules, this one is built for fights. For attacks, Foundry VTT automatic combat sound effects cover the swing, the hit or the miss, and a stinger on top for a critical hit or a fumble. Damage, healing and deaths each get their own sound, and creature types bring their own grunts, screams and death cries.",
+          "Attacks use a proposal and conclusion model. The proposal, such as a sword slash, fires as the attack roll happens, and the conclusion, a hit or a miss, fires as the result lands, so the table hears the swing as it sees the outcome. Each sound key has several variants, and Resonance picks between them at random so combat does not repeat itself."
+        ]
+      },
+      {
+        "heading": "Use your own sounds or Syrinscape",
+        "paragraphs": [
+          "For Foundry VTT combat sounds, point Resonance at your own sound files in Foundry, or use the built-in Syrinscape explorer to link sound IDs from Syrinscape. The Sounds button on every actor and item sheet is where you set your own bindings."
+        ]
+      },
+      {
+        "heading": "Supported game systems",
+        "paragraphs": [
+          "Daggerheart works natively, with hooks for Hope, Fear, Duality Dice and the Fear Tracker. D&D 5e runs through Midi-QOL. Pathfinder 2e, Pathfinder 1e, Starfinder 1e, D&D 3.5e, Old-School Essentials, Call of Cthulhu 7e, Savage Worlds (SWADE), Warhammer Fantasy Roleplay 4e, Cyberpunk RED and Blades in the Dark hook in natively. It needs Foundry v12 or later, verified on v14, and Ionrift Library."
+        ]
+      }
     ]
   },
   {

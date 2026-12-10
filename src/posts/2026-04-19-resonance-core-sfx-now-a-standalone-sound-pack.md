@@ -16,7 +16,7 @@ installNote: 'Install steps have changed since this post. The sound pack is on t
 
 *Update, October 2026: Resonance no longer ships or downloads sounds. Resonance Core is a separate, website-only pack on the Packs page, and its audio is AI-generated.*
 
-Resonance's sounds have been carved out into their own pack.
+[Resonance](/modules/resonance/)'s sounds have been carved out into their own pack.
 
 Up until now all the combat SFX shipped inside the module itself. That was simple and it worked - but the sounds are going to grow. Every new pack adds weight, and Forge is already taking half an hour just to pull an update. It wasn't going to scale.
 

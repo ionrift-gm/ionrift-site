@@ -13,7 +13,7 @@ patreonLabel: "Ionrift on Patreon"
 ogImage: "/img/blog/2026/ionrift-resonance-v2-0-0/cover.gif"
 ---
 
-Automated combat sounds for Foundry with Ionrift Resonance - now live on the Foundry package registry. Both MIT licensed.  
+Automated combat sounds for Foundry with Ionrift [Resonance](/modules/resonance/) - now live on the Foundry package registry. Both MIT licensed.  
 
 ![](https://c10.patreonusercontent.com/4/patreon-media/p/post/151020056/921a2ecf768d4c72a8ad820baf03bcfc/eyJhIjoxLCJwIjoxfQ%3D%3D/1.gif?token-hash=vO9MPP7Bcg3Sv_zDxR6sLVFdjfjs3Tv_Dqz_ggcKN10%3D&token-time=1778284800)
 
