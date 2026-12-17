@@ -1,5 +1,7 @@
 {% set canonical = site.url + page.url %}
 {% set og = (site.url + ogImage) if ogImage and ogImage[0] == "/" else ogImage %}
+{# Social preview image. Text-only posts fall back to the default cover; the article hero still depends on ogImage. #}
+{% set socialImage = og if og else (site.url + "/img/blog/default-cover.png") %}
 {% set videoSrc = (site.url + coverVideo) if coverVideo and coverVideo[0] == "/" else coverVideo %}
 {% set videoMime = 'video/webm' if (coverVideo and '.webm' in coverVideo) else 'video/mp4' %}
 {% set isYouTube = coverVideo and ('youtube.com/embed' in coverVideo) %}
@@ -26,7 +28,7 @@
     <meta property="og:url" content="{{ canonical }}">
     <meta property="og:site_name" content="Ionrift Workshop">
     <meta property="og:locale" content="en_GB">
-    {% if og %}<meta property="og:image" content="{{ og }}">{% endif %}
+    <meta property="og:image" content="{{ socialImage }}">
     <meta property="article:published_time" content="{{ page.date | dateToRfc3339 }}">
     {% for kw in seoKeywords or [] %}<meta property="article:tag" content="{{ kw }}">
     {% endfor %}
@@ -34,7 +36,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ title }}">
     <meta name="twitter:description" content="{{ description }}">
-    {% if og %}<meta name="twitter:image" content="{{ og }}">{% endif %}
+    <meta name="twitter:image" content="{{ socialImage }}">
 
     <link rel="canonical" href="{{ canonical }}">
 
@@ -51,7 +53,7 @@
       "url": {{ canonical | jsonEncode | safe }},
       {% if seoKeywords and seoKeywords.length %}"keywords": {{ seoKeywords | join(', ') | jsonEncode | safe }},{% endif %}
       {% if moduleRefs and moduleRefs.length %}"about": [{% for m in moduleRefs %}{"@type": "SoftwareApplication", "name": {{ m.name | jsonEncode | safe }}, "applicationCategory": "GameApplication", "operatingSystem": "Foundry VTT"{% if m.url %}, "url": {{ (site.url + m.url) | jsonEncode | safe }}{% endif %}}{% if not loop.last %}, {% endif %}{% endfor %}],{% endif %}
-      {% if og %}"image": {{ og | jsonEncode | safe }},{% endif %}
+      "image": {{ socialImage | jsonEncode | safe }},
       "author": {
         "@type": "Person",
         "name": {{ site.author.name | jsonEncode | safe }},

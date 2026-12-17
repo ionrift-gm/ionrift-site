@@ -24,7 +24,7 @@
 {% elif localVideo %}
                             <video class="v2-news-video" src="{{ localVideo }}" muted playsinline preload="metadata" aria-hidden="true"></video>
 {% else %}
-                            <div class="v2-news-thumb-fallback" aria-hidden="true"></div>
+                            <img src="/img/blog/default-cover-list.jpg" alt="" loading="lazy" decoding="async">
 {% endif %}
                         </div>
                         <div class="v2-news-body">
