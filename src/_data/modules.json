@@ -200,6 +200,39 @@
     ]
   },
   {
+    "id": "luminance",
+    "name": "Luminance",
+    "tagline": "Light, Fuel & Darkness",
+    "seoTitle": "Luminance: Light Sources, Fuel Tracking and Vision Cones for Foundry VTT | Ionrift Workshop",
+    "description": "Quality of light for Foundry VTT. Intelligent light source management, fuel and burn tracking, umbral stealth, and tactile keyhole vision for the unlit.",
+    "accent": "#F59E0B",
+    "icon": null,
+    "status": "ea",
+    "tier": "premium",
+    "compatibility": "v12+, verified v14",
+    "install": {
+      "method": "patreon-manifest",
+      "moduleId": "ionrift-luminance",
+      "minTier": "Acolyte",
+      "manifest": null,
+      "label": "Get install link"
+    },
+    "links": { "github": null, "foundryPackage": null, "patreon": "https://www.patreon.com/c/Ionrift" },
+    "try": null,
+    "trailer": null,
+    "accessLabel": "Early Access, on Patreon",
+    "highlights": ["Fuel & burn tracking", "Tactical vision cones", "Tactile keyhole vision"],
+    "systems": ["dnd5e", "pf2e", "generic"],
+    "detail": true,
+    "order": 39,
+    "related": ["respite", "resonance"],
+    "detailBody": [
+      "Ignite, hood, and douse torches, oil lanterns, candles, and glowing blades from character sheets, item sheets, or an optional Token HUD control, with fuel minutes and oil flasks tracked across world time. Light spells gain a target and color picker on sheets and chat cards with casting reach and wall checks.",
+      "Unlit characters in pitch darkness get a short forward tactile keyhole arc to feel out walls and doors, while directional vision cones, day and night ambient lights, and umbral stealth checks respond to live scene illumination. Map world items and equipment compendiums through the Light Source Registry.",
+      "Subscribe on Patreon (Acolyte+), then open the Modules page, Connect Patreon, and copy your personal Foundry install link. Paste that into Foundry Add-on Modules to install the Early Access release."
+    ]
+  },
+  {
     "id": "cursewright",
     "name": "Cursewright",
     "tagline": "Curse Engine",
