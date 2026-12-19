@@ -142,6 +142,8 @@
     "name": "Voice",
     "tagline": "Proximity & Acoustics",
     "seoTitle": "Voice: Proximity Voice Chat and Subterranean Acoustics for Foundry VTT | Ionrift Workshop",
+    "seoDescription": "Proximity voice chat for Foundry VTT, relayed from the Discord voice channel your table uses. Voices fade with distance and pan from each token, and walls, closed doors and floorboards muffle speech.",
+    "detailTagline": "Proximity voice chat and acoustics",
     "description": "Proximity voice chat with subterranean acoustics, physical wall occlusion, arcane telepathy bridges, and GM omnipresence.",
     "accent": "#C9D254",
     "icon": "/img/modules/voice.png",
@@ -163,9 +165,25 @@
     "detail": true,
     "order": 36,
     "related": ["resonance"],
-    "detailBody": [
-      "Voices fade with distance and pan across the canvas relative to token placement. Walls, closed doors, and floorboards muffle sound naturally as characters explore.",
-      "Subscribe on Patreon (Acolyte+), then open the Modules page, Connect Patreon, and copy your personal Foundry install link. Paste that into Foundry Add-on Modules to install it."
+    "seoSections": [
+      {
+        "heading": "How proximity voice chat works",
+        "paragraphs": [
+          "Ionrift Voice is proximity voice chat for Foundry VTT. A companion bot connects to your table's Discord voice channel and relays speech into Foundry, where each player's voice comes from their token. Voices fade with distance and pan across the canvas relative to token placement, and carry around corners and down corridors through open archways. Players join the Discord channel as usual and deafen their Discord client, then hear everything through Foundry."
+        ]
+      },
+      {
+        "heading": "Walls, doors and shouting",
+        "paragraphs": [
+          "Walls, closed doors and floorboards muffle sound naturally as characters explore, and closed doors and stone walls muffle or silence speech. Holding the shout key, the tilde (~) by default, pushes a voice over double the normal distance and through one wall. The GM can start a private whisper with one player token: music and other voices drop to 50% for both of them, and the player's microphone goes only to the GM."
+        ]
+      },
+      {
+        "heading": "Scenes without proximity",
+        "paragraphs": [
+          "World maps, splash lobbies and resting safehouses rarely need distance falloff. The Voice Acoustics section on a scene's configuration turns proximity off for that scene, so everyone there speaks and hears each other globally. With Resonance installed, its attacks and spells pick up the same map acoustics."
+        ]
+      }
     ]
   },
   {
@@ -173,6 +191,8 @@
     "name": "Bloodshed",
     "tagline": "Combat Splatter & Wounds",
     "seoTitle": "Bloodshed: Directional Blood Splatter and Token Wounds for Foundry VTT | Ionrift Workshop",
+    "seoDescription": "Free Foundry VTT blood splatter for v14: strikes spray directional droplets, wounds stay on tokens and dry over time, and each creature type bleeds its own colour. MIT licence.",
+    "detailTagline": "Blood splatter and combat wounds",
     "description": "Directional blood and fluid splatter for Foundry VTT. Ballistic droplet bursts and persistent floor decals reactive to attack angles, damage types, and creature biology. System-agnostic.",
     "accent": "#DC2626",
     "icon": "/img/modules/bloodshed.png",
@@ -193,10 +213,26 @@
     "detail": true,
     "order": 37,
     "related": ["waterline", "resonance"],
-    "detailBody": [
-      "Strikes spray directional droplets across the floor from the attacker through the target, while persistent wounds accumulate on tokens and fade into dried battle stains as characters heal.",
-      "Creature biology drives what hits the canvas: oozes bleed green, constructs and skeletons shed dry debris, and intangible spirits leave no stain. When paired with Waterline, blood disperses into water plumes and washes off soaking tokens.",
-      "Install from the GitHub release through Foundry Add-on Modules. Free for everyone (MIT). Needs Foundry v14 and Ionrift Library 3.3.1 or later."
+    "seoSections": [
+      {
+        "heading": "Directional blood splatter",
+        "paragraphs": [
+          "Strikes spray directional droplets across the floor from the attacker through the target, and the splatter changes with the type of attack and the monster. Freshly wounded combatants leave heavier directional blood smears from the site of the injury. The smears taper off over distance, rounds and time, and stop when the creature is healed or rests. Dragging a creature at 0 HP a short distance leaves a tapering floor smear, and large creatures shed fewer, heavier blood marks instead of fine spray."
+        ]
+      },
+      {
+        "heading": "Wounds on tokens",
+        "paragraphs": [
+          "Persistent wounds build up on tokens, and tokens carry the scars of recent battles. Wounds fade into dried battle stains as characters heal, and blood dries over time but can wash off in water or after a rest. Tokens shake when struck, and the camera shakes when damage lands on a character you own."
+        ]
+      },
+      {
+        "heading": "Creature colours and Waterline",
+        "paragraphs": [
+          "Creature biology decides what hits the canvas: oozes bleed green, constructs and skeletons shed dry debris, and intangible spirits leave no stain. Quick Setup offers Lightweight, Standard and Cinematic presets for how much blood appears. With Waterline installed, blood disperses into water plumes and washes off tokens that soak in the water.",
+          "Bloodshed is free for everyone under the MIT licence. It needs Foundry v14 and Ionrift Library 3.3.1 or later."
+        ]
+      }
     ]
   },
   {

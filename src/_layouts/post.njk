@@ -138,7 +138,7 @@
             <div class="patreon-callout patreon-callout--teaser">
                 <strong>Members-only dev log:</strong> <a href="{{ resolvedPatreonUrl }}" target="_blank" rel="noopener">{{ patreonLinkText | default("Read the full dev log with a free Patreon membership") }}</a>
             </div>
-            {% else %}
+            {% elif patreonUrl %}
             <div class="patreon-callout">
                 <strong>Originally posted on Patreon:</strong> <a href="{{ resolvedPatreonUrl }}" target="_blank" rel="noopener">{{ patreonLabel | default("Ionrift on Patreon") }}</a>
             </div>
