@@ -41,7 +41,12 @@
     "install": { "method": "foundry", "manifest": "https://github.com/ionrift-gm/ionrift-resonance/releases/latest/download/module.json", "label": "Foundry Module" },
     "links": { "github": "https://github.com/ionrift-gm/ionrift-resonance", "foundryPackage": "https://foundryvtt.com/packages/ionrift-resonance", "patreon": "https://www.patreon.com/c/Ionrift", "wiki": "https://github.com/ionrift-gm/ionrift-library/wiki/2-Setup-Resonance" },
     "try": null,
-    "trailer": "vRZeyZqYwxw",
+    "trailer": "_hstfwNcAFo",
+    "trailerTitle": "Core sound pack: Resonance for Foundry VTT",
+    "trailerCredits": [
+      "AI-generated: sound effects.",
+      "Music: \"Crusade\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+    ],
     "accessLabel": null,
     "highlights": ["Sounds fire on rolls", "Local files or Syrinscape", "Per-item overrides"],
     "systems": ["daggerheart", "dnd5e", "pf2e", "sfrpg", "pf1", "D35E", "ose", "CoC7", "swade", "wfrp4e", "cyberpunk-red-core", "blades-in-the-dark"],
