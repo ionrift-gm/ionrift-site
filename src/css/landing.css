@@ -1755,6 +1755,14 @@
             background: rgba(0, 0, 0, 0.4);
         }
 
+        .module-trailer-credits {
+            margin: 8px 2px 0;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            overflow-wrap: anywhere;
+        }
+
         .module-trailer-embed iframe {
             position: absolute;
             inset: 0;

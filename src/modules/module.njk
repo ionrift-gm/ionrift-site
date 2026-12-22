@@ -95,12 +95,15 @@ eleventyComputed:
             <div class="module-trailer-embed">
                 <iframe
                     src="https://www.youtube-nocookie.com/embed/{{ module.trailer }}"
-                    title="{{ module.name }} trailer"
+                    title="{{ module.trailerTitle or (module.name + ' trailer') }}"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen
                     loading="lazy"
                 ></iframe>
-            </div>
+            </div>{% if module.trailerCredits and module.trailerCredits.length %}
+            <p class="module-trailer-credits">
+{% for line in module.trailerCredits %}                {{ line }}{% if not loop.last %}<br>{% endif %}
+{% endfor %}            </p>{% endif %}
 {% elif module.preview %}
             <figure class="module-trailer-preview">
                 <div class="module-trailer-preview-label">Preview</div>
