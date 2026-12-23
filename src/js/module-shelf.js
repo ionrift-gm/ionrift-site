@@ -45,7 +45,7 @@ function renderAuthChrome(session = getSession()) {
     slot.innerHTML = `
       <span class="v2-auth-chip" id="module-shelf-auth-chip">
         ${PATREON_BTN_ICON}
-        <span class="v2-auth-tier">Connected - ${escapeHtml(tierName)} tier</span>
+        <span class="v2-auth-tier">Connected: ${escapeHtml(tierName)} tier</span>
         <button type="button" class="v2-auth-disconnect" id="module-shelf-disconnect-btn">Disconnect</button>
       </span>`;
   } else {
@@ -143,9 +143,9 @@ function renderInstallControl(row, session) {
       return `<button type="button" class="btn btn-primary btn-sm" data-mint-module="${escapeHtml(row.packageId)}">Copy Foundry install link</button>`;
     }
     if (!session.authenticated) {
-      return `<button type="button" class="btn btn-secondary btn-sm" data-prompt-connect>Unlock - ${escapeHtml(tierReqText)}</button>`;
+      return `<button type="button" class="btn btn-secondary btn-sm" data-prompt-connect>Unlock (${escapeHtml(tierReqText)})</button>`;
     }
-    return `<a class="btn btn-secondary btn-sm" href="${PATREON_HOME}" target="_blank" rel="noopener">Upgrade - ${escapeHtml(tierReqText)}</a>`;
+    return `<a class="btn btn-secondary btn-sm" href="${PATREON_HOME}" target="_blank" rel="noopener">Upgrade (${escapeHtml(tierReqText)})</a>`;
   }
   return "";
 }
@@ -288,7 +288,7 @@ function wireUi() {
     if (!packageId) return;
     mintBtn.disabled = true;
     const prev = mintBtn.textContent;
-    mintBtn.textContent = "Minting...";
+    mintBtn.textContent = "Generating link...";
     try {
       const data = await mintFoundryInstallToken(packageId);
       if (!data?.manifestUrl) throw new Error("missing-manifest-url");
@@ -311,7 +311,7 @@ function wireUi() {
     } finally {
       setTimeout(() => {
         mintBtn.disabled = false;
-        if (mintBtn.textContent === "Copied!" || mintBtn.textContent === "Minting...") {
+        if (mintBtn.textContent === "Copied!" || mintBtn.textContent === "Generating link...") {
           mintBtn.textContent = "Copy Foundry install link";
         }
       }, 2000);

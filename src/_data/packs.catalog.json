@@ -6,7 +6,7 @@
     "image": "/img/packs/authoring-kit.webp",
     "featured": true,
     "name": "Authoring Kit",
-    "description": "Schema reference, authoring guide, and importable example packs for custom Respite rest events.",
+    "description": "Schema reference, authoring guide, and importable example packs for custom rest events.",
     "landing": true,
     "order": 40
   },
@@ -31,8 +31,20 @@
     "image": "/img/packs/frost-stone.webp",
     "featured": false,
     "name": "Frost & Stone",
-    "description": "Mountain and arctic terrains, camp events, and disasters for Respite.",
+    "description": "Mountain and arctic terrains, camp events, and disasters.",
     "order": 60
+  },
+  {
+    "id": "gloom-spore",
+    "catalogKeys": [
+      "respite-gloom-spore-overlay"
+    ],
+    "category": "terrain",
+    "image": "/img/packs/gloom-spore.webp",
+    "featured": false,
+    "name": "Gloom & Spore",
+    "description": "Deep underground caverns and tunnels terrain, 8 camp events, and The Spore Tide disaster.",
+    "order": 65
   },
   {
     "id": "wanderers",
@@ -40,6 +52,8 @@
     "category": "events",
     "image": "/img/packs/wanderers.webp",
     "featured": true,
+    "name": "Wanderer's",
+    "description": "50 camp events across core terrains.",
     "landing": true,
     "order": 30
   },
@@ -51,6 +65,7 @@
     "image": "/img/packs/qm-core.webp",
     "featured": true,
     "name": "Quartermaster Core",
+    "description": "Gems, treasure, and trinkets for cache generation.",
     "landing": true,
     "order": 10
   },
@@ -74,7 +89,8 @@
     "ai": "art",
     "image": "/img/packs/respite-core-art.webp",
     "featured": false,
-    "name": "Respite Core Art",
+    "name": "Core pack art",
+    "description": "Terrain banners, station tokens, camp phase images, and cooking, forage, and brewing icons, including Frost & Stone and Bone & Dust terrains.",
     "order": 25
   },
   {
@@ -84,6 +100,7 @@
     "image": "/img/packs/craft-professions.webp",
     "featured": false,
     "name": "Craft Professions",
+    "description": "Brewing craft profession recipes that reuse Core Cooking Pack forage. Drink icons ship in Core pack art.",
     "order": 80
   },
   {
@@ -93,6 +110,7 @@
     "image": "/img/packs/cursewright.webp",
     "featured": false,
     "name": "Curse Archetypes",
+    "description": "Curse archetype plugins: weight shift, parasitic drain, and more.",
     "order": 90
   }
 ]

@@ -40,7 +40,7 @@ const targets = [
   // Hero art: background up to ~960px wide on large screens.
   ["hero-panel.png", 1024, 80],
   // Pack covers: up to 450px wide cards.
-  ...["qm-core.png", "dust-bone.png", "craft-professions.png", "respite-core-art.png",
+  ...["qm-core.png", "dust-bone.png", "craft-professions.png", "respite-core-art.png", "gloom-spore.png",
     "resonance-core.jpg", "wanderers.jpg", "authoring-kit.jpg", "frost-stone.jpg", "cursewright.jpg"]
     .map((f) => [`packs/${f}`, 900, 80]),
   ["packs/_header.jpg", 1400, 78],

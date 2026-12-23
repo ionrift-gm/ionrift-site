@@ -80,7 +80,7 @@ bodyClass: page-overlay-shelf
                 <h2 id="install-heading" class="section-title">Where <code>ionrift-data</code> lives</h2>
                 <p class="section-subtitle section-subtitle--wide">
                     Foundry's <strong>Data</strong> folder is the root. Create <code>ionrift-data</code> next to <code>modules</code> and <code>worlds</code> if it is not there yet.
-                    Cached overlay bundles unzip at Data root and create that tree. Per-pack zips still go into each subfolder so <code>overlay-manifest.json</code> lands correctly. Then reload the world.
+                    Multi-pack bundle downloads unzip directly inside Data and create the folders automatically. Individual pack zips unzip into their module subfolder so <code>overlay-manifest.json</code> lands in the right place. Reload the world after extracting.
                 </p>
             </div>
 

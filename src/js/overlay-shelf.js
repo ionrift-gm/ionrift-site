@@ -257,9 +257,9 @@ function renderOverlayTile(row) {
   } else if (isEntitled) {
     action = `<button type="button" class="btn btn-primary btn-sm" data-entitled-download="${escapeHtml(row.id)}">Download</button>`;
   } else if (getSession().authenticated) {
-    action = `<a class="btn btn-patreon btn-sm" href="${PATREON_HOME}" target="_blank" rel="noopener">Upgrade - ${escapeHtml(tierLabel(row))}</a>`;
+    action = `<a class="btn btn-patreon btn-sm" href="${PATREON_HOME}" target="_blank" rel="noopener">Upgrade (${escapeHtml(tierLabel(row))})</a>`;
   } else {
-    action = `<button type="button" class="btn btn-patreon btn-sm" data-prompt-connect>Patreon only - connect</button>`;
+    action = `<button type="button" class="btn btn-patreon btn-sm" data-prompt-connect>Patreon: connect</button>`;
   }
 
   const isGen = Boolean(row.generative || row.generativeKind);
@@ -495,7 +495,7 @@ async function downloadSelectedOverlays() {
         updateSelectedHint();
         return;
       }
-      setDownloadNotice("Cached bundle unavailable; starting each pack zip in turn.");
+      setDownloadNotice("Bundle download unavailable; starting each pack zip in turn.");
     }
   }
 
@@ -562,7 +562,7 @@ function renderAuthChrome(session = getSession()) {
     slot.innerHTML = `
       <span class="v2-auth-chip" id="shelf-auth-chip">
         ${PATREON_BTN_ICON}
-        <span class="v2-auth-tier">Connected - ${escapeHtml(tierName)} tier</span>
+        <span class="v2-auth-tier">Connected: ${escapeHtml(tierName)} tier</span>
         <button type="button" class="v2-auth-disconnect" id="shelf-disconnect-btn">Disconnect</button>
       </span>`;
   } else {

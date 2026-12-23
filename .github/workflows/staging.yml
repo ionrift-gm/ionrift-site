@@ -24,6 +24,7 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - run: npm run check:copy
       - run: npm run build:staging
 
       - uses: google-github-actions/auth@v2

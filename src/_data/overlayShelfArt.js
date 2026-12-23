@@ -16,37 +16,37 @@ const FALLBACKS = {
     image: "/img/packs/thumbs/respite-core-art.jpg",
     cover: "/img/packs/respite-core-art.webp",
     name: "Respite Core",
-    description: "Core terrains, camp events, and resting activities for Ionrift Respite.",
+    description: "Core terrains, camp events, and resting activities.",
   },
   "respite-core-art-overlay": {
     image: "/img/packs/thumbs/respite-core-art.jpg",
     cover: "/img/packs/respite-core-art.webp",
     name: "Core pack art",
-    description: "Terrain banners, station tokens, camp phase images, and crafting icons for Respite.",
+    description: "Terrain banners, station tokens, camp phase images, and crafting icons.",
   },
   "respite-cooking-overlay": {
     image: "/img/packs/thumbs/respite-core-art.jpg",
     cover: "/img/packs/respite-core-art.webp",
     name: "Core Cooking Pack",
-    description: "Campfire recipes, ingredients, and meal buffs for Ionrift Respite.",
+    description: "Campfire recipes, ingredients, and meal buffs.",
   },
   "respite-craft-professions-overlay": {
     image: "/img/packs/thumbs/craft-professions.jpg",
     cover: "/img/packs/craft-professions.webp",
     name: "Craft Professions Pack",
-    description: "Downtime crafting professions, tools, and camp station projects for Respite.",
+    description: "Downtime crafting professions, tools, and camp station projects.",
   },
   "quartermaster-core-art-overlay": {
     image: "/img/packs/thumbs/qm-core.jpg",
     cover: "/img/packs/qm-core.webp",
     name: "Quartermaster Core Art",
-    description: "Painted item and container icons for Quartermaster Core treasure caches.",
+    description: "Painted item and container icons for Core, Frost & Stone, and Bone & Dust caches.",
   },
   "quartermaster-frost-stone-overlay": {
     image: "/img/packs/thumbs/frost-stone.jpg",
     cover: "/img/packs/frost-stone.webp",
     name: "Frost & Stone",
-    description: "Alpine and subterranean containers, gems, and treasure caches for Quartermaster.",
+    description: "Arctic and mountain containers for cache generation.",
   },
 };
 

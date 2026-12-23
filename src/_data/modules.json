@@ -29,10 +29,9 @@
     "id": "resonance",
     "name": "Resonance",
     "tagline": "Combat Audio",
-    "seoTitle": "Resonance: Automatic Combat Sound Effects & Audio for Foundry VTT | Ionrift Workshop",
-    "seoDescription": "A Foundry VTT audio module for combat: attacks, hits, misses, crits, healing and deaths play a sound matched to the weapon, spell or creature. Your own files or Syrinscape.",
-    "detailTagline": "Combat sound effects and audio",
-    "description": "Combat sound effects that play themselves. Attacks, damage, healing, critical hits and deaths trigger a sound matched to the weapon, spell or creature, from your own files or Syrinscape.",
+    "seoTitle": "Resonance: Combat Sound Effects & Audio for Foundry VTT | Ionrift Workshop",
+    "seoDescription": "Automated combat audio for Foundry VTT. Plays weapon swings, hits, misses, spells, and creature vocals from the Resonance Core pack, custom files, or Syrinscape.",
+    "description": "Contextual combat audio for attacks, spells, damage, healing, critical hits, and deaths, matched to the weapon, magic school, or creature type. Runs on local sound packs, custom files, or Syrinscape.",
     "accent": "#4A6FD9",
     "icon": "/img/modules/resonance.png",
     "status": "released",
@@ -53,27 +52,10 @@
     "detail": true,
     "order": 20,
     "related": ["respite"],
-    "seoSections": [
-      {
-        "heading": "What sounds play automatically",
-        "paragraphs": [
-          "Resonance is a Foundry audio module for combat. For attacks, Foundry VTT automatic combat sound effects cover the swing, the hit or the miss, and a stinger on top for a critical hit or a fumble. Damage, healing and deaths each get their own sound, and creature types bring their own grunts, screams and death cries.",
-          "Attacks use a proposal and conclusion model. The proposal, such as a sword slash, fires as the attack roll happens, and the conclusion, a hit or a miss, fires as the result lands, so the table hears the swing as it sees the outcome. Each sound key has several variants, and Resonance picks between them at random so combat does not repeat itself.",
-          "Resonance picks the most specific sound it can find. An override on the item beats the monster family, which beats the weapon category, which beats the core fallback. Weapon name, damage type and spell school all feed the choice."
-        ]
-      },
-      {
-        "heading": "Use your own sounds or Syrinscape",
-        "paragraphs": [
-          "For Foundry VTT combat sounds, point Resonance at your own sound files in Foundry, or use the built-in Syrinscape explorer to link sound IDs from Syrinscape. The Sounds button on every actor and item sheet is where you set your own bindings. Budget windows stop sounds piling up, and timing offsets space out layered sounds such as an impact followed by a vocal."
-        ]
-      },
-      {
-        "heading": "Supported game systems",
-        "paragraphs": [
-          "Daggerheart works natively, with hooks for Hope, Fear, Duality Dice and the Fear Tracker. D&D 5e runs through Midi-QOL. Pathfinder 2e, Pathfinder 1e, Starfinder 1e, D&D 3.5e, Old-School Essentials, Call of Cthulhu 7e, Savage Worlds (SWADE), Warhammer Fantasy Roleplay 4e, Cyberpunk RED and Blades in the Dark hook in natively. It needs Foundry v12 or later, verified on v14, and Ionrift Library."
-        ]
-      }
+    "detailBody": [
+      "Attacks play in two beats: the weapon swing, bow draw, or spell cast fires on the roll, and the hit, miss, or critical stinger lands with the result. Damage, healing, and deaths trigger creature-matched vocals across 26 monster families, randomized across multiple variants.",
+      "Run local audio with the free Resonance Core sound pack, connect a Syrinscape token, or map custom files. Every actor and item sheet gets a Sounds button for per-weapon and per-creature overrides, with timing controls to space impacts apart from vocals.",
+      "Native support for Daggerheart (Duality Dice, Hope, Fear, and Fear Tracker thresholds), Pathfinder 2e, Pathfinder 1e, Starfinder 1e, D&D 3.5e, Old-School Essentials, Call of Cthulhu 7e, Savage Worlds, WFRP 4e, Cyberpunk RED, and Blades in the Dark. D&D 5e runs combat automation through Midi-QOL. Foundry v12 or later, verified on v14. Needs Ionrift Library."
     ]
   },
   {
@@ -97,8 +79,8 @@
     "order": 30,
     "related": ["cursewright"],
     "detailBody": [
-      "Generated caches fill loot piles through Item Piles (recommended for D&D 5e), so players can loot them on the map. Magic items in the pool are hidden when the cache is made, and the GM reveals them later.",
-      "Scroll distribution keeps spell scrolls turning up, so the party mage still finds new spells months into a campaign. Supports D&D 5e, Pathfinder 2e and Starfinder 2e on Foundry v12 or later, verified on v14. Needs Ionrift Library."
+      "On D&D 5e, generated caches populate lootable map tokens through Item Piles. Unidentified magic items stay concealed when the cache is rolled until the GM reveals them or players identify them at camp.",
+      "Scroll distribution keeps spell scrolls turning up across levels so casters continue finding new spells deep into a campaign. Supports D&D 5e, Pathfinder 2e, and Starfinder 2e on Foundry v12 or later, verified on v14. Needs Ionrift Library."
     ]
   },
   {
@@ -106,7 +88,7 @@
     "name": "Monstrous Feast",
     "tagline": "Monster Hunting & Cooking",
     "seoTitle": "Monstrous Feast: Monster Hunting and Cooking Module for Foundry VTT | Ionrift Workshop",
-    "description": "Butcher and cook the monsters you kill. Turn slain creatures into ingredients, cook them at camp, and feed the party. Monster hunting and creature cooking for Foundry VTT, in the spirit of delicious dungeon crawling.",
+    "description": "Harvest ingredients from slain monsters, build a shared party cookbook, and cook camp meals with mechanical buffs for the next day's travel or dungeon crawl.",
     "accent": "#D57430",
     "icon": "/img/modules/monstrous-feast.png",
     "status": "released",
@@ -116,7 +98,7 @@
     "try": null,
     "trailer": null,
     "preview": "/img/modules/previews/monstrous-feast-owlbear.png",
-    "previewAlt": "Butchering an owlbear into culinary components in Monstrous Feast",
+    "previewAlt": "Butchering an owlbear for ingredients in Monstrous Feast",
     "accessLabel": null,
     "highlights": ["Monster butchering", "Campfire cooking", "Respite integration"],
     "systems": ["dnd5e", "pf2e"],
@@ -124,8 +106,8 @@
     "order": 35,
     "related": ["respite"],
     "detailBody": [
-      "Butcher monsters post-combat to harvest culinary components. Drag ingredients into the party's shared cookbook, inscribe new recipes, and cook meals over the campfire.",
-      "Install from the GitHub release through Foundry Add-on Modules. Free and open source; not listed in the Foundry package browser yet. Needs Ionrift Library. Crossover with Respite bridges cooking and ingredient spoilage."
+      "Carve monsters after combat using survival or tool checks to gather monster parts alongside standard pantry staples. Add discoveries to the party cookbook and cook meals at camp.",
+      "Pairs with Respite to run monster cooking during camp rests and track ingredient spoilage. Supports D&D 5e and Pathfinder 2e. Not listed in the Foundry package browser yet. Needs Ionrift Library."
     ]
   },
   {
@@ -147,7 +129,7 @@
     "name": "Voice",
     "tagline": "Proximity & Acoustics",
     "seoTitle": "Voice: Proximity Voice Chat and Subterranean Acoustics for Foundry VTT | Ionrift Workshop",
-    "description": "Proximity voice chat with subterranean acoustics, physical wall occlusion, arcane telepathy bridges, and GM omnipresence.",
+    "description": "Proximity voice chat for Foundry VTT. Voices pan and fade with token distance, muffle through walls and closed doors, and link across rooms with telepathy channels and GM broadcast.",
     "accent": "#C9D254",
     "icon": "/img/modules/voice.png",
     "status": "ga",
@@ -169,8 +151,8 @@
     "order": 36,
     "related": ["resonance"],
     "detailBody": [
-      "Voices fade with distance and pan across the canvas relative to token placement. Walls, closed doors, and floorboards muffle sound naturally as characters explore.",
-      "Subscribe on Patreon (Acolyte+), then open the Modules page, Connect Patreon, and copy your personal Foundry install link. Paste that into Foundry Add-on Modules to install it."
+      "Token positions drive live volume and stereo panning across the map. Stone corridors, caverns, closed doors, and floors dampen or carry speech based on scene walls and room acoustics.",
+      "Includes telepathy channels for silent mind-to-mind speech, GM broadcast controls to speak to the whole table from anywhere, and an optional Discord bridge. System-agnostic."
     ]
   },
   {
@@ -178,7 +160,7 @@
     "name": "Bloodshed",
     "tagline": "Combat Splatter & Wounds",
     "seoTitle": "Bloodshed: Directional Blood Splatter and Token Wounds for Foundry VTT | Ionrift Workshop",
-    "description": "Directional blood and fluid splatter for Foundry VTT. Ballistic droplet bursts and persistent floor decals reactive to attack angles, damage types, and creature biology. System-agnostic.",
+    "description": "Directional combat splatter and token wounds for Foundry VTT. Attacks leave directional floor spray and wound stains matched to weapon angles, damage types, and creature biology.",
     "accent": "#DC2626",
     "icon": "/img/modules/bloodshed.png",
     "status": "ga",
@@ -199,9 +181,8 @@
     "order": 37,
     "related": ["waterline", "resonance"],
     "detailBody": [
-      "Strikes spray directional droplets across the floor from the attacker through the target, while persistent wounds accumulate on tokens and fade into dried battle stains as characters heal.",
-      "Creature biology drives what hits the canvas: oozes bleed green, constructs and skeletons shed dry debris, and intangible spirits leave no stain. When paired with Waterline, blood disperses into water plumes and washes off soaking tokens.",
-      "Install from the GitHub release through Foundry Add-on Modules. Free for everyone (MIT). Needs Foundry v14 and Ionrift Library 3.3.1 or later."
+      "Hits cast directional spray from the attacker through the target. Token wounds build up as HP drops and dry into faded battle stains as characters heal.",
+      "Creature biology sets the palette: oozes bleed green, skeletons and constructs shed dry debris, and spirits leave no mark. With Waterline active, blood disperses into water plumes and washes off wading tokens. System-agnostic. Needs Foundry v14 and Ionrift Library 3.3.1 or later."
     ]
   },
   {
@@ -209,7 +190,7 @@
     "name": "Luminance",
     "tagline": "Light, Fuel & Darkness",
     "seoTitle": "Luminance: Light Sources, Fuel Tracking and Vision Cones for Foundry VTT | Ionrift Workshop",
-    "description": "Quality of light for Foundry VTT. Intelligent light source management, fuel and burn tracking, umbral stealth, and tactile keyhole vision for the unlit.",
+    "description": "Torch, lantern, and spell light tracking for Foundry VTT. Tracks burn duration and oil flasks across world time, with directional vision cones and close-range dark navigation.",
     "accent": "#F59E0B",
     "icon": null,
     "status": "ea",
@@ -225,24 +206,23 @@
     "links": { "github": null, "foundryPackage": null, "patreon": "https://www.patreon.com/c/Ionrift" },
     "try": null,
     "trailer": null,
-    "accessLabel": "Early Access, on Patreon",
-    "highlights": ["Fuel & burn tracking", "Tactical vision cones", "Tactile keyhole vision"],
+    "accessLabel": "On Patreon",
+    "highlights": ["Fuel & burn tracking", "Directional vision cones", "Close-range dark sense"],
     "systems": ["dnd5e", "pf2e", "generic"],
     "detail": true,
     "order": 39,
     "related": ["respite", "resonance"],
     "detailBody": [
-      "Ignite, hood, and douse torches, oil lanterns, candles, and glowing blades from character sheets, item sheets, or an optional Token HUD control, with fuel minutes and oil flasks tracked across world time. Light spells gain a target and color picker on sheets and chat cards with casting reach and wall checks.",
-      "Unlit characters in pitch darkness get a short forward tactile keyhole arc to feel out walls and doors, while directional vision cones, day and night ambient lights, and umbral stealth checks respond to live scene illumination. Map world items and equipment compendiums through the Light Source Registry.",
-      "Subscribe on Patreon (Acolyte+), then open the Modules page, Connect Patreon, and copy your personal Foundry install link. Paste that into Foundry Add-on Modules to install the Early Access release."
+      "Light, hood, and douse torches, lanterns, candles, and glowing blades from character or item sheets, with burn minutes and oil flasks tracked against world time. Light spells add target and colour controls on sheets and chat cards with range and wall checks.",
+      "Characters without darkvision get a short forward arc in pitch darkness to feel out adjacent walls and doors. Directional vision cones, day and night scene lighting, and shadow stealth checks update from live map light. Supports D&D 5e, Pathfinder 2e, and other systems on Foundry v12 or later, verified on v14."
     ]
   },
   {
     "id": "cursewright",
     "name": "Cursewright",
-    "tagline": "Curse Engine",
+    "tagline": "Escalating Curses",
     "seoTitle": "Cursewright: Escalating Curses and Combat Intervention for Foundry VTT | Ionrift Workshop",
-    "description": "Escalating curses with combat intervention, GM activation gates, and a growing library of cursed items. The dread your loot table has been missing.",
+    "description": "Multi-stage cursed items for D&D 5e with hidden progression, combat triggers, GM activation gates, and narrative removal conditions.",
     "accent": "#8b5cf6",
     "iconAccent": "#6de896",
     "icon": "/img/modules/cursewright.png",
@@ -259,14 +239,14 @@
     "try": null,
     "trailer": "3C12IIHVs3M",
     "accessLabel": "Premium, on Patreon",
-    "highlights": ["Escalating curses", "Combat intervention", "Designed for discovery"],
+    "highlights": ["Multi-stage progression", "Combat triggers", "GM activation gates"],
     "systems": ["dnd5e"],
     "detail": true,
     "order": 40,
     "related": ["quartermaster"],
     "detailBody": [
-      "Curses escalate across sessions with GM activation gates, combat intervention, and items designed for discovery rather than stat sticks.",
-      "Subscribe on Patreon (Acolyte+), then open the Modules page, Connect Patreon, and copy the personal Foundry install link. Paste that into Foundry Add-on Modules. The link is a personal install key; please do not post it publicly."
+      "Cursed items look and work like ordinary magic gear when found, then escalate across stages as the bearer wears them in combat, rests with them, or crosses trigger thresholds. GMs control when stages unlock and whether hints go only to the bearer or the whole table.",
+      "Pairs with Quartermaster to seed disguised curses straight into generated loot caches. Supports D&D 5e. Needs Ionrift Library."
     ]
   },
   {
@@ -303,7 +283,7 @@
     "order": 38,
     "detailBody": [
       "Organise rounds and questions, set the answers, and adjust the marking as you go when a player appeals. Players answer multiple choice, true/false and picture questions in Foundry. Results stay hidden until after the final round, then the prizes go out.",
-      "Works with any game system. Free for Foundry v12 or later, verified on v14, and needs Ionrift Library. Install it from Foundry Add-on Modules by searching for Ionrift Quiz Night, or use the manifest URL from the GitHub release. With Resonance installed you can add your own quiz sound effects."
+      "Works with any game system on Foundry v12 or later, verified on v14. Needs Ionrift Library. Pairs with Resonance for round start, timer, and prize reveal sound cues."
     ]
   },
   {
@@ -327,7 +307,7 @@
     "order": 50,
     "detailBody": [
       "Click a water body and Waterline fills its shape. Shift adds a section, Ctrl removes one, and undo steps back as you go.",
-      "Each region gets a water shader that matches what the water is doing, from a coastline to a river or an underground lake. Needs Foundry v13 or later and Ionrift Library. With Resonance installed you can hook your own splash sounds to tokens moving through water."
+      "Each region animates to match the water body, from coastal surf to flowing rivers and still underground lakes. Needs Foundry v13 or later and Ionrift Library. Pairs with Resonance to play wading and splash sounds as tokens cross water."
     ]
   },
   {
@@ -356,9 +336,9 @@
   {
     "id": "library",
     "name": "Ionrift Library",
-    "tagline": "Shared code and features",
+    "tagline": "Shared Roster, Entities & Terrains",
     "seoTitle": "Ionrift Library: Shared Code, Entity Manifest and Party Roster for Foundry VTT | Ionrift Workshop",
-    "description": "The Library is a central place to keep all the shared code and features used across the Ionrift ecosystem.",
+    "description": "Shared foundation required by the Ionrift module suite. Manages the party roster, system-agnostic creature classification, and custom terrains in one place.",
     "accent": "#8B5CF6",
     "icon": "/img/modules/library.png",
     "status": "released",
@@ -376,33 +356,28 @@
       { "src": "/img/modules/previews/library-settings.png", "width": 1053, "height": 854, "caption": "Library settings panel", "alt": "Ionrift Library settings panel with buttons to edit the party roster, inspect entities and manage custom terrains, each marked with icons for the modules that use it, followed by links to join Discord, submit a bug report and open the wiki." }
     ],
     "accessLabel": null,
-    "highlights": [],
+    "highlights": ["Entity Manifest", "Shared party roster", "Custom terrains"],
     "systems": ["dnd5e", "pf2e", "sf2e", "daggerheart", "generic"],
     "detail": true,
     "order": 65,
     "shelfOrder": 5,
     "suppressShelfLinks": true,
     "detailBody": [
-      "The library mostly contains all the shared concerns for the Ionrift modules but it also has some features which can be tuned e.g. the 'Entity manifest' which is a database of creature types allowing modules to query creature attributes in a system agnostic way so a skeleton in one system maps the same as a skeleton in another system for example.",
-      "The library is also used to manage the party roster in a central and abstracted means for the modules and we can also introduce custom 'terrains' for modules which need those concepts shared."
+      "Classifies monsters across game systems through the Entity Manifest so companion modules know whether a token is undead, a construct, an ooze, or a dragon without per-module setup.",
+      "Provides a single party roster and shared terrain definitions used across Respite, Resonance, Quartermaster, Bloodshed, and other Ionrift modules. Supports Foundry v12 or later, verified on v14."
     ],
     "detailSections": [
-      { "heading": "What it does in a nutshell:", "items": [
-        { "text": "Centralises and abstracts concerns needed to manage Ionrift modules" },
-        { "text": "Abstracts creature entities and attributes" },
-        { "text": "Abstracts party management" },
-        { "text": "Abstracts Ionrift specific concepts across modules" }
-      ] },
-      { "heading": "Things what it needs:", "items": [
-        { "text": "Foundry 12+" }
-      ] },
-      { "heading": "Things what use the Library", "items": [
-        { "text": "Self serve rest activities", "moduleId": "respite" },
-        { "text": "Automated combat and reactive sounds", "moduleId": "resonance" },
-        { "text": "Heuristically generated loot pools", "moduleId": "quartermaster" },
-        { "text": "Water body estimation and animation", "moduleId": "waterline" },
-        { "text": "Pub Quiz trivia night in Foundry!", "moduleId": "quiz-night" }
-      ] }
+      {
+        "heading": "Used by",
+        "items": [
+          { "moduleId": "respite", "text": "Camp rests, night events, meals, and survival tracking" },
+          { "moduleId": "resonance", "text": "Combat sound effects and creature vocals" },
+          { "moduleId": "quartermaster", "text": "Level-scaled loot caches and concealed magic items" },
+          { "moduleId": "waterline", "text": "Flood-fill animated water regions and token wakes" },
+          { "moduleId": "bloodshed", "text": "Directional combat splatter and creature biology palettes" },
+          { "moduleId": "quiz-night", "text": "Live campaign trivia and prize rounds" }
+        ]
+      }
     ]
   }
 ]

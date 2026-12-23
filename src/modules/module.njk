@@ -26,7 +26,7 @@ eleventyComputed:
 
         <header class="module-detail-header" style="--module-color: {{ module.accent }}; --module-icon-color: {{ module.iconAccent or module.accent }};">
             <div class="module-detail-icon">
-                <img src="{{ module.icon | webp }}" alt="" width="72" height="72">
+                {% if module.icon %}<img src="{{ module.icon | webp }}" alt="" width="72" height="72">{% endif %}
             </div>
             <div class="module-detail-intro">
                 <div class="module-detail-pills">
@@ -139,7 +139,7 @@ eleventyComputed:
                 <ul class="module-detail-list">
 {% for it in sec.items %}
 {% set itMod = it.moduleId | moduleById %}
-                    <li>{% if itMod %}<a href="/modules/{{ itMod.id }}/">{{ itMod.name }}</a> - {% endif %}{{ it.text }}</li>
+                    <li>{% if itMod %}<a href="/modules/{{ itMod.id }}/">{{ itMod.name }}</a>: {% endif %}{{ it.text }}</li>
 {% endfor %}
                 </ul>
             </div>
