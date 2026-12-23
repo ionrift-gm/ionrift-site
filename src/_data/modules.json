@@ -29,9 +29,10 @@
     "id": "resonance",
     "name": "Resonance",
     "tagline": "Combat Audio",
-    "seoTitle": "Resonance: Combat Sound Effects & Audio for Foundry VTT | Ionrift Workshop",
-    "seoDescription": "Automated combat audio for Foundry VTT. Plays weapon swings, hits, misses, spells, and creature vocals from the Resonance Core pack, custom files, or Syrinscape.",
-    "description": "Contextual combat audio for attacks, spells, damage, healing, critical hits, and deaths, matched to the weapon, magic school, or creature type. Runs on local sound packs, custom files, or Syrinscape.",
+    "seoTitle": "Resonance: Automatic Combat Sound Effects & Audio for Foundry VTT | Ionrift Workshop",
+    "seoDescription": "Foundry VTT audio module for automatic combat sound effects: weapon swings, hits, spells, and creature vocals via Resonance Core, custom files, or Syrinscape.",
+    "detailTagline": "Automatic combat sound effects for Foundry VTT",
+    "description": "Contextual combat sounds for attacks, spells, damage, healing, critical hits, and deaths, matched to the weapon, magic school, or creature type. Runs on local sound packs, custom files, or Syrinscape.",
     "accent": "#4A6FD9",
     "icon": "/img/modules/resonance.png",
     "status": "released",
@@ -52,10 +53,26 @@
     "detail": true,
     "order": 20,
     "related": ["respite"],
-    "detailBody": [
-      "Attacks play in two beats: the weapon swing, bow draw, or spell cast fires on the roll, and the hit, miss, or critical stinger lands with the result. Damage, healing, and deaths trigger creature-matched vocals across 26 monster families, randomized across multiple variants.",
-      "Run local audio with the free Resonance Core sound pack, connect a Syrinscape token, or map custom files. Every actor and item sheet gets a Sounds button for per-weapon and per-creature overrides, with timing controls to space impacts apart from vocals.",
-      "Native support for Daggerheart (Duality Dice, Hope, Fear, and Fear Tracker thresholds), Pathfinder 2e, Pathfinder 1e, Starfinder 1e, D&D 3.5e, Old-School Essentials, Call of Cthulhu 7e, Savage Worlds, WFRP 4e, Cyberpunk RED, and Blades in the Dark. D&D 5e runs combat automation through Midi-QOL. Foundry v12 or later, verified on v14. Needs Ionrift Library."
+    "seoSections": [
+      {
+        "heading": "Two-beat attacks and creature vocals",
+        "paragraphs": [
+          "Attacks play in two beats: the weapon swing, bow draw, or spell cast plays on the roll, and the hit, miss, critical stinger, or fumble lands when the result resolves.",
+          "Damage, healing, and deaths each trigger their own audio cues. Ionrift Library classifies monsters across 26 creature families so undead, beasts, constructs, dragons, and humanoids play matching pain and death vocals, picked at random from multiple variants."
+        ]
+      },
+      {
+        "heading": "Sound packs, custom files, and Syrinscape",
+        "paragraphs": [
+          "Run local audio with the free Resonance Core sound pack from the Packs page, connect a Syrinscape account token, or assign custom audio files in Foundry. Every actor and item sheet adds a Sounds button in the header for per-weapon and per-creature overrides, alongside timing controls to space weapon impacts apart from vocal reactions."
+        ]
+      },
+      {
+        "heading": "Supported game systems",
+        "paragraphs": [
+          "Native support for Daggerheart (Duality Dice, Hope, Fear, and Fear Tracker thresholds), Pathfinder 2e, Pathfinder 1e, Starfinder 1e, D&D 3.5e, Old-School Essentials, Call of Cthulhu 7e, Savage Worlds, WFRP 4e, Cyberpunk RED, and Blades in the Dark. D&D 5e runs automated attack, damage, and death audio through Midi-QOL. Requires Foundry VTT v12 or later (verified on v14) and Ionrift Library."
+        ]
+      }
     ]
   },
   {
@@ -129,7 +146,9 @@
     "name": "Voice",
     "tagline": "Proximity & Acoustics",
     "seoTitle": "Voice: Proximity Voice Chat and Subterranean Acoustics for Foundry VTT | Ionrift Workshop",
-    "description": "Proximity voice chat for Foundry VTT. Voices pan and fade with token distance, muffle through walls and closed doors, and link across rooms with telepathy channels and GM broadcast.",
+    "seoDescription": "Foundry VTT proximity voice chat bridged from Discord. Token distance falloff, stereo panning, wall and door muffling, shouting, private GM whispers, and scene lobbies.",
+    "detailTagline": "Proximity voice chat and map acoustics for Foundry VTT",
+    "description": "Proximity voice chat for Foundry VTT, relayed from the table's Discord voice channel. Speech pans and fades with token distance, carries through open archways, and muffles behind walls and closed doors.",
     "accent": "#C9D254",
     "icon": "/img/modules/voice.png",
     "status": "ga",
@@ -150,9 +169,27 @@
     "detail": true,
     "order": 36,
     "related": ["resonance"],
-    "detailBody": [
-      "Token positions drive live volume and stereo panning across the map. Stone corridors, caverns, closed doors, and floors dampen or carry speech based on scene walls and room acoustics.",
-      "Includes telepathy channels for silent mind-to-mind speech, GM broadcast controls to speak to the whole table from anywhere, and an optional Discord bridge. System-agnostic."
+    "seoSections": [
+      {
+        "heading": "Discord voice bridge and map acoustics",
+        "paragraphs": [
+          "A companion bot connects to the table's Discord voice channel and routes each speaker into Foundry VTT. Players stay in Discord as usual, deafen their Discord client, and hear everyone positioned on the canvas from their token.",
+          "Volume drops off with distance and pans in stereo as tokens move. Speech carries around corners and through open doorways, and stone walls, closed doors, and floorboards muffle or block voices between rooms."
+        ]
+      },
+      {
+        "heading": "Shouting, private GM whispers, and scene lobbies",
+        "paragraphs": [
+          "Holding the shout key (~ by default) doubles speaking range and pushes speech through a single wall. The GM can open a two-way private whisper with one player token, ducking background audio and other voices to 50% for both participants while keeping the exchange unheard by the rest of the party.",
+          "World maps, tavern lobbies, and resting safehouses can switch off proximity rules per scene under Voice Acoustics in Scene Configuration so everyone talks at flat table volume."
+        ]
+      },
+      {
+        "heading": "System support and Resonance integration",
+        "paragraphs": [
+          "System-agnostic across any Foundry VTT ruleset on Foundry v12 or later, verified on v14. Requires Ionrift Library and a Discord server voice channel. When paired with Ionrift Resonance, weapon clashes, spells, and monster vocals use the same wall muffling and room acoustics."
+        ]
+      }
     ]
   },
   {
@@ -160,7 +197,9 @@
     "name": "Bloodshed",
     "tagline": "Combat Splatter & Wounds",
     "seoTitle": "Bloodshed: Directional Blood Splatter and Token Wounds for Foundry VTT | Ionrift Workshop",
-    "description": "Directional combat splatter and token wounds for Foundry VTT. Attacks leave directional floor spray and wound stains matched to weapon angles, damage types, and creature biology.",
+    "seoDescription": "System-agnostic Foundry VTT blood splatter module. Directional floor spray, creature biology colours, persistent token wounds, blood trails, and hit shakes for v14.",
+    "detailTagline": "Blood splatter and combat wounds for Foundry VTT",
+    "description": "Directional blood splatter and persistent token wounds for Foundry VTT. Attacks cast floor spray and debris matched to strike angle, damage type, and creature biology.",
     "accent": "#DC2626",
     "icon": "/img/modules/bloodshed.png",
     "status": "ga",
@@ -180,9 +219,27 @@
     "detail": true,
     "order": 37,
     "related": ["waterline", "resonance"],
-    "detailBody": [
-      "Hits cast directional spray from the attacker through the target. Token wounds build up as HP drops and dry into faded battle stains as characters heal.",
-      "Creature biology sets the palette: oozes bleed green, skeletons and constructs shed dry debris, and spirits leave no mark. With Waterline active, blood disperses into water plumes and washes off wading tokens. System-agnostic. Needs Foundry v14 and Ionrift Library 3.3.1 or later."
+    "seoSections": [
+      {
+        "heading": "Directional splatter, wounds, and hit feedback",
+        "paragraphs": [
+          "Hits cast directional blood splatter across the floor along the angle from attacker to target, shaped by the damage type. Struck tokens jolt on impact, and heavy hits on owned characters trigger camera shake, a damage vignette, and a low-health near-death overlay.",
+          "Wounds build up on tokens as HP drops, leave blood trails behind injured characters as they move, and dry into darker stains over time. Healing, Short Rests, and Long Rests clear fresh wounds automatically."
+        ]
+      },
+      {
+        "heading": "Creature colours, presets, and Waterline support",
+        "paragraphs": [
+          "Ionrift Library maps creature types to distinct splatter palettes: oozes bleed green, skeletons and constructs scatter dry bone or shrapnel debris, and incorporeal spirits leave no mark. Individual actors and tokens can override their fluid colour or intensity directly.",
+          "Choose between Lightweight, Standard, and Cinematic intensity presets to set floor splatter density across the table. When paired with Ionrift Waterline, splatter disperses into water regions as drifting plumes and washes off tokens wading through rivers or surf."
+        ]
+      },
+      {
+        "heading": "System support and requirements",
+        "paragraphs": [
+          "System-agnostic across Foundry VTT v14 combat workflows. Requires Foundry v14 and Ionrift Library 3.3.1 or later. Open source under the MIT licence."
+        ]
+      }
     ]
   },
   {
