@@ -16,13 +16,14 @@ import {
   clearToken,
   downloadEntitledPack,
   downloadOverlayBundle,
+  isNonMemberTier,
+  PATREON_HOME,
   onSessionChange,
 } from "./overlay-shelf-auth.js";
 import { track } from "./track.js";
 
 const API_BASE = "https://api.ionrift.cloud";
 const PUBLIC_LATEST = (id) => `${API_BASE}/packs/public/${id}/latest`;
-const PATREON_HOME = "https://www.patreon.com/c/Ionrift";
 const PATREON_PATH =
   "M19.14 6.025C19.14 3.471 17.15 1.378 14.82 0.623C11.92 -0.315 8.10 -0.179 5.33 1.127C1.98 2.709 0.93 6.176 0.89 9.633C0.85 12.476 1.14 19.963 5.36 20.016C8.50 20.056 8.97 16.013 10.42 14.066C11.45 12.680 12.78 12.289 14.42 11.884C17.23 11.187 19.15 8.967 19.14 6.025Z";
 const PATREON_ICON = `<svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="${PATREON_PATH}"/></svg>`;
@@ -63,6 +64,15 @@ let openModuleIds = null;
 let notOfferedOpen = false;
 
 let statusLoadGeneration = 0;
+
+/** Live membership from the last status response. Null until the API reports it. */
+let liveMember = null;
+
+/** Connected to Patreon, but not a member of Ionrift there. */
+function isNonMemberSession(session = getSession()) {
+  if (!session.authenticated) return false;
+  return liveMember === null ? isNonMemberTier(session.tier) : !liveMember;
+}
 
 function readJsonMap(id) {
   const el = document.getElementById(id);
@@ -256,6 +266,8 @@ function renderOverlayTile(row) {
     action = `<a class="btn btn-primary btn-sm" href="${escapeHtml(PUBLIC_LATEST(row.id))}" rel="noopener" data-public-download data-pack-id="${escapeHtml(row.id)}">Download</a>`;
   } else if (isEntitled) {
     action = `<button type="button" class="btn btn-primary btn-sm" data-entitled-download="${escapeHtml(row.id)}">Download</button>`;
+  } else if (isNonMemberSession() && tierLabel(row) === "Member") {
+    action = `<a class="btn btn-patreon btn-sm" href="${PATREON_HOME}" target="_blank" rel="noopener">Join free on Patreon</a>`;
   } else if (getSession().authenticated) {
     action = `<a class="btn btn-patreon btn-sm" href="${PATREON_HOME}" target="_blank" rel="noopener">Upgrade (${escapeHtml(tierLabel(row))})</a>`;
   } else {
@@ -557,7 +569,16 @@ function defaultSelectOpen(overlays) {
 function renderAuthChrome(session = getSession()) {
   const slot = document.getElementById("shelf-auth-slot");
   if (!slot) return;
-  if (session.authenticated) {
+  if (isNonMemberSession(session)) {
+    slot.innerHTML = `
+      <span class="v2-auth-chip" id="shelf-auth-chip">
+        ${PATREON_BTN_ICON}
+        <span class="v2-auth-tier">Connected: not an Ionrift member yet</span>
+        <a class="v2-auth-join" href="${PATREON_HOME}" target="_blank" rel="noopener">Join free</a>
+        <button type="button" class="v2-auth-disconnect" id="shelf-check-btn">Check again</button>
+        <button type="button" class="v2-auth-disconnect" id="shelf-disconnect-btn">Disconnect</button>
+      </span>`;
+  } else if (session.authenticated) {
     const tierName = String(session.tier || "Free").trim() || "Free";
     slot.innerHTML = `
       <span class="v2-auth-chip" id="shelf-auth-chip">
@@ -590,7 +611,11 @@ async function runConnect() {
       renderAuthChrome(getSession());
       return;
     }
+    liveMember = null;
     await loadStatus({ resetSelection: true });
+    setDownloadNotice(isNonMemberSession()
+      ? "Patreon does not show an Ionrift membership for this account yet. Joining is free. Join on Patreon, then check again."
+      : "");
   } catch (err) {
     console.warn("Overlay Shelf: Connect Patreon failed", err);
     renderAuthChrome(getSession());
@@ -618,6 +643,8 @@ async function loadStatus(opts = {}) {
     if (generation !== statusLoadGeneration) return;
 
     window.__ionriftStatus = data;
+    liveMember = typeof data.session?.member === "boolean" ? data.session.member : null;
+    renderAuthChrome(session);
     if (opts.resetSelection) selectedIds.clear();
     captureNotOfferedOpen();
     const capturedModules = captureOpenModules();
@@ -681,9 +708,15 @@ function wireUi() {
       await runConnect();
       return;
     }
+    if (target.closest("#shelf-check-btn")) {
+      await runConnect();
+      return;
+    }
     if (target.id === "shelf-disconnect-btn" || target.closest("#shelf-disconnect-btn")) {
+      liveMember = null;
       clearToken();
       selectedIds.clear();
+      setDownloadNotice("");
       await loadStatus({ resetSelection: true });
     }
   });

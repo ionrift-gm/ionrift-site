@@ -11,6 +11,11 @@ const TOKEN_KEY = "ionrift_sigil";
 const CLIENT_ID = "tc0M_ZBHMPeQUQh5UGuxf5rePVmv9c9Af0hoMeMYdbmDmxEb7d334xn51Fk-nhOy";
 const REDIRECT_URI = `${API_BASE}/auth/callback`;
 
+/** Tier the API reports for a connected Patreon account with no Ionrift membership. */
+const NON_MEMBER_TIER = "Non-member";
+/** Ionrift Patreon page: free join and paid tiers. */
+export const PATREON_HOME = "https://www.patreon.com/c/Ionrift";
+
 const TIER_RANK = { Free: 0, Initiate: 1, Acolyte: 2, Weaver: 3, Artificer: 4 };
 
 /** @type {((session: ReturnType<typeof getSession>) => void)[]} */
@@ -74,9 +79,14 @@ export function getSession() {
  * @param {string} required
  */
 export function tierAtLeast(tier, required) {
-  const have = TIER_RANK[String(tier || "Free")] ?? 0;
+  const have = TIER_RANK[String(tier || "Free")] ?? -1;
   const need = TIER_RANK[String(required || "Free")] ?? 0;
   return have >= need;
+}
+
+/** @param {string|null|undefined} tier */
+export function isNonMemberTier(tier) {
+  return String(tier || "").trim().toLowerCase() === NON_MEMBER_TIER.toLowerCase();
 }
 
 export function onSessionChange(fn) {
@@ -265,14 +275,17 @@ export async function downloadOverlayBundle(bundle) {
 }
 
 /**
- * Mint (or rotate) a durable Foundry install manifest URL for a premium module.
+ * Mint a durable Foundry install manifest URL for a premium module.
+ * Without `replace`, an existing active link is left alone and the call fails with
+ * code ACTIVE_LINK_EXISTS. Other coded refusals: MEMBERSHIP_REQUIRED.
  * @param {string} moduleId
+ * @param {{ replace?: boolean }} [opts]
  * @returns {Promise<{ manifestUrl: string, version: string, rotated: boolean, note?: string }>}
  */
-export async function mintFoundryInstallToken(moduleId) {
+export async function mintFoundryInstallToken(moduleId, { replace = false } = {}) {
   const { token, authenticated } = getSession();
   if (!authenticated) throw new Error("not-authenticated");
-  const url = `${API_BASE}/foundry/modules/${encodeURIComponent(moduleId)}/install-token`;
+  const url = `${API_BASE}/foundry/modules/${encodeURIComponent(moduleId)}/install-token${replace ? "" : "?ifActive=confirm"}`;
   const res = await fetch(url, {
     method: "POST",
     headers: {
@@ -287,7 +300,15 @@ export async function mintFoundryInstallToken(moduleId) {
   }
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(text || `HTTP ${res.status}`);
+    let refusal = null;
+    try {
+      refusal = JSON.parse(text);
+    } catch {
+      /* plain-text error */
+    }
+    const err = new Error(refusal?.message || text || `HTTP ${res.status}`);
+    if (refusal?.code) err.code = refusal.code;
+    throw err;
   }
   return res.json();
 }

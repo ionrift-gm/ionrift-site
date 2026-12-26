@@ -23,7 +23,8 @@ bodyClass: page-overlay-shelf page-module-shelf
                 <p class="v2-shelf-banner-subtitle">Install links for every Ionrift Foundry module</p>
                 <p class="v2-shelf-banner-lead">
                     Open modules use a public manifest. Member and Premium modules unlock a personal install link after you Connect Patreon.
-                    Paste the link into Foundry Add-on Modules. Updates come through Foundry while your membership is active.
+                    Member modules need a free Ionrift membership on Patreon.
+                    Paste the link into Foundry's Install Module box. Updates come through Foundry while your membership is active.
                 </p>
                 <div class="v2-shelf-banner-actions">
                     <span id="module-shelf-auth-slot" class="shelf-auth-slot"></span>
@@ -63,6 +64,15 @@ bodyClass: page-overlay-shelf page-module-shelf
                     <button type="button" class="v2-filter-pill" data-filter-pill="roadmap" aria-pressed="false">In development <span data-pill-count></span></button>
                 </div>
             </div>
+
+            <aside class="v2-shelf-help" aria-labelledby="module-shelf-forbidden-heading">
+                <h3 id="module-shelf-forbidden-heading" class="v2-shelf-help-title">Update says forbidden?</h3>
+                <p>
+                    If Foundry reports a forbidden manifest error on update, the module's install link has been replaced or the membership has changed.
+                    Copy a new link here and paste it into Foundry's Install Module box. World data stays in place.
+                </p>
+                <p>The link is personal. Hide it in any screenshot shared for support.</p>
+            </aside>
 
             <div id="module-shelf-list" class="v2-module-grid" aria-live="polite">
                 <p class="shelf-loading">Loading modules...</p>
