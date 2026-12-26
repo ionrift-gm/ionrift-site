@@ -11,7 +11,7 @@
     "tier": "free",
     "compatibility": "v12+, verified v14",
     "install": { "method": "foundry", "manifest": "https://github.com/ionrift-gm/ionrift-respite/releases/latest/download/module.json", "label": "Foundry Module" },
-    "links": { "github": "https://github.com/ionrift-gm/ionrift-respite", "foundryPackage": "https://foundryvtt.com/packages/ionrift-respite", "patreon": "https://www.patreon.com/c/Ionrift", "wiki": "https://github.com/ionrift-gm/ionrift-library/wiki/6-Setup-Respite" },
+    "links": { "github": "https://github.com/ionrift-gm/ionrift-respite", "foundryPackage": "https://foundryvtt.com/packages/ionrift-respite", "patreon": "https://www.patreon.com/c/Ionrift", "guide": "/guides/respite/" },
     "try": null,
     "trailer": "nKByCDttG3M",
     "highlights": ["Three rest profiles", "Night events", "Food & water"],
@@ -206,11 +206,11 @@
     "tier": "free",
     "compatibility": "v14, verified v14",
     "install": {
-      "method": "github",
+      "method": "foundry",
       "manifest": "https://github.com/ionrift-gm/ionrift-bloodshed/releases/latest/download/module.json",
-      "label": "GitHub Release"
+      "label": "Foundry Module"
     },
-    "links": { "github": "https://github.com/ionrift-gm/ionrift-bloodshed", "foundryPackage": null, "patreon": "https://www.patreon.com/c/Ionrift" },
+    "links": { "github": "https://github.com/ionrift-gm/ionrift-bloodshed", "foundryPackage": "https://foundryvtt.com/packages/ionrift-bloodshed", "patreon": "https://www.patreon.com/c/Ionrift", "guide": "/guides/bloodshed/" },
     "try": null,
     "trailer": "KEp3MOj1KkM",
     "accessLabel": null,

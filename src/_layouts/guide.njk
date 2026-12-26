@@ -1,0 +1,77 @@
+{% set canonical = site.url + page.url %}
+{% set socialImage = site.url + "/img/blog/default-cover.png" %}
+{% set guideModule = moduleId | moduleById %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ seoTitle or (title + " | Ionrift Workshop") }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="theme-color" content="#06091a">
+
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+    <link rel="icon" href="/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/favicon-48.png?v=2" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="/img/favicon-180.png?v=2" sizes="180x180">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:site_name" content="Ionrift Workshop">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:image" content="{{ socialImage }}">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:image" content="{{ socialImage }}">
+
+    <link rel="canonical" href="{{ canonical }}">
+
+    <meta name="robots" content="{% if noindex or site.isStaging %}noindex, nofollow{% else %}index, follow{% endif %}">
+
+    {% include "consent-head.njk" %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/theme-v2.css">
+    <link rel="stylesheet" href="/css/shelves-v2.css">
+    <link rel="stylesheet" href="/css/blog.css">
+    <link rel="stylesheet" href="/css/guide.css">
+</head>
+<body class="blog-shell guide-page">
+
+    {% include "consent-banner.njk" %}
+
+    <div class="wrapper">
+        {% include "landing/nav.njk" %}
+
+        <article class="blog-main blog-main--post" data-track-location="guide">
+{% if guideModule %}
+            <div class="blog-back-wrap">
+                <a href="/modules/{{ guideModule.id }}/" class="v2-back-link">&larr; {{ guideModule.name }} module page</a>
+            </div>
+{% endif %}
+
+            <header class="blog-post-header">
+                <h1 class="blog-title">{{ title }}</h1>
+                <p class="blog-meta">Covers version {{ moduleVersion }}. Updated <time datetime="{{ page.date | htmlDateString }}">{{ page.date | postDateSlash }}</time></p>
+            </header>
+
+            <div class="blog-prose guide-prose">
+                {{ content | safe }}
+            </div>
+        </article>
+
+        {% include "landing/footer.njk" %}
+    </div>
+
+    {% include "landing/scripts.njk" %}
+    <script src="/js/consent.js" defer></script>
+    <script type="module" src="/js/track.js"></script>
+</body>
+</html>

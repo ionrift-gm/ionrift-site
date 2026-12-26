@@ -1,0 +1,114 @@
+---
+layout: guide.njk
+permalink: /guides/bloodshed/
+title: "Bloodshed setup guide"
+seoTitle: "Bloodshed Setup Guide: Blood and Wounds for Foundry VTT | Ionrift Workshop"
+description: "Install Ionrift Bloodshed in Foundry VTT v14, choose a preset, set blood colours for a token, and see every world and player setting with its default."
+moduleId: bloodshed
+moduleVersion: "1.0.1"
+date: 2026-12-26
+---
+<p><a href="/modules/bloodshed/">Bloodshed</a> adds blood spray, floor stains, and token wounds when tokens take damage. This guide covers installing it, the presets, and the settings.</p>
+
+<h2>Requirements</h2>
+<ul>
+    <li>Foundry VTT v14.</li>
+    <li><a href="/modules/library/">Ionrift Library</a> 3.3.1 or later.</li>
+    <li>Any game system. D&amp;D 5e has extra damage support.</li>
+</ul>
+<p>Bloodshed is a free module under the MIT license.</p>
+
+<h2>Step 1: Install and enable</h2>
+<ol>
+    <li>On the Foundry setup screen, open <strong>Add-on Modules</strong> and click <strong>Install Module</strong>.</li>
+    <li>Search for <strong>Ionrift Bloodshed</strong> and click <strong>Install</strong>. If Foundry offers to install Ionrift Library as a dependency, accept.</li>
+    <li>Open the world, go to <strong>Game Settings &gt; Manage Modules</strong>, and enable both Ionrift Bloodshed and Ionrift Library.</li>
+</ol>
+
+<h2>Step 2: Pick a preset</h2>
+<p>Open <strong>Game Settings &gt; Configure Settings &gt; Ionrift Bloodshed</strong>. <strong>Preset settings</strong> at the top sets the world options in one go. Each option can still be changed afterwards.</p>
+<ul>
+    <li><strong>Lightweight:</strong> short spray, floor stains, and token wounds. No blood trails, token shake, camera shakes, or near-death effect. The damage vignette stays on.</li>
+    <li><strong>Standard:</strong> medium spray, with trails, token shake, camera effects, and the near-death effect on.</li>
+    <li><strong>Cinematic:</strong> the same as Standard, with More Blood on and more spray that travels further.</li>
+</ul>
+
+<h2>Step 3: Test it in combat</h2>
+<p>Damage a token on the scene. Losing HP is enough to trigger the effects, so no per-item setup is needed.</p>
+<ul>
+    <li>Spray follows the angle of the attack. Slashing, bludgeoning, and piercing damage each leave a different pattern.</li>
+    <li>With Dice So Nice active, the effects wait for the dice to finish rolling.</li>
+    <li>Wounds stay on the token. A wounded token leaves a blood trail as it moves, which tapers off.</li>
+    <li>Healing removes one or two wound marks and leaves at least one stain.</li>
+    <li>A short rest removes the older half of the wounds and dries the rest. A long rest clears them all.</li>
+</ul>
+<p>Rests taken through <a href="/modules/respite/">Respite</a> or the D&amp;D 5e sheet both count. In Pathfinder 2e, resting for the night and a successful Treat Wounds are recognised too.</p>
+<p>With <a href="/modules/waterline/">Waterline</a> installed, blood disperses in water and washes off tokens that wade through it.</p>
+
+<h2>World settings</h2>
+<p>These apply to the whole table and only the GM can change them.</p>
+<div class="guide-table" tabindex="0" role="region" aria-label="World settings">
+<table>
+    <thead><tr><th scope="col">Setting</th><th scope="col">Effect</th><th scope="col">Default</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Blood &amp; Shrapnel</th><td>Blood spray, floor stains, and debris when tokens take damage.</td><td>On</td></tr>
+        <tr><th scope="row">Bloodshed scale</th><td>How far spray travels and how much there is: Grounded, Visceral, or Cinematic.</td><td>Visceral</td></tr>
+        <tr><th scope="row">More Blood</th><td>Increases the amount of blood.</td><td>Off</td></tr>
+        <tr><th scope="row">Wounded trails</th><td>Freshly wounded tokens leave blood on the ground as they move.</td><td>On</td></tr>
+        <tr><th scope="row">Blood color overrides</th><td>Opens a menu for colours by creature type. It also lists every token with its own override.</td><td>None set</td></tr>
+        <tr><th scope="row">Token wounds &amp; scars</th><td>Draws wound marks on the token.</td><td>On</td></tr>
+        <tr><th scope="row">Token impact shake</th><td>Shakes the token when hit. Bigger hits shake it more.</td><td>On</td></tr>
+        <tr><th scope="row">Desaturate defeated tokens</th><td>Fades the colour of defeated tokens. Wounds keep their colour.</td><td>On</td></tr>
+        <tr><th scope="row">Impact screen shake</th><td>Shakes the camera when an owned token takes damage.</td><td>On</td></tr>
+        <tr><th scope="row">AoE camera shake</th><td>A heavier shake when several tokens owned by one player are hit together.</td><td>On</td></tr>
+        <tr><th scope="row">Damage vignette</th><td>Pulses red at the screen edges on heavy damage.</td><td>On</td></tr>
+        <tr><th scope="row">'Near-Death' sensory state</th><td>Camera sway and blur when a token drops to about 25% HP, with a short reminder on its turn.</td><td>On</td></tr>
+        <tr><th scope="row">Camera impact recipients</th><td>Who sees camera shakes and the vignette: Token Owner &amp; GM, All Players, or GM Only.</td><td>Token Owner &amp; GM</td></tr>
+        <tr><th scope="row">Clear scene blood</th><td>Button. Removes all blood and token wounds from the scene.</td><td>Not applicable</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>Player settings</h2>
+<p>Each user sets these for their own screen. They can turn an effect off for one person, but cannot turn on something the GM has disabled.</p>
+<div class="guide-table" tabindex="0" role="region" aria-label="Player settings">
+<table>
+    <thead><tr><th scope="col">Setting</th><th scope="col">Effect</th><th scope="col">Default</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Personal screen shake</th><td>Turn off to stop camera shakes.</td><td>On</td></tr>
+        <tr><th scope="row">Personal damage vignette</th><td>Turn off to stop the red pulse.</td><td>On</td></tr>
+        <tr><th scope="row">Personal 'Near-death' effect</th><td>Turn off to stop the sway and blur.</td><td>On</td></tr>
+        <tr><th scope="row">Effects quality</th><td>Reduced lowers particle counts, stain detail, and near-death blur and sway.</td><td>Full</td></tr>
+        <tr><th scope="row">Performance Check</th><td>Button. Runs a short benchmark on this computer.</td><td>Not applicable</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>Set blood for one token</h2>
+<p>Blood colour and debris come from the creature's type. To change them for a single token:</p>
+<ol>
+    <li>As GM, open the token's configuration, or the actor's <strong>Prototype Token</strong> to cover future tokens.</li>
+    <li>Open the <strong>Appearance</strong> tab and find <strong>Blood &amp; Debris</strong>.</li>
+    <li>Pick an option and save.</li>
+</ol>
+<div class="guide-table" tabindex="0" role="region" aria-label="Blood and Debris options">
+<table>
+    <thead><tr><th scope="col">Option</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Auto (By Creature)</th><td>Uses the creature type. This is the default.</td></tr>
+        <tr><th scope="row">Creature presets</th><td>Humanoid &amp; Beast, Fiend &amp; Fleshy Undead, Celestial, Ooze &amp; Slime, Aberration, or Plant &amp; Fungus.</td></tr>
+        <tr><th scope="row">Dry presets</th><td>Construct &amp; Stone, or Skeleton &amp; Bone. These throw debris in place of blood.</td></tr>
+        <tr><th scope="row">Custom fluid color</th><td>Blood in a chosen colour.</td></tr>
+        <tr><th scope="row">Custom shrapnel color</th><td>Debris in a chosen colour.</td></tr>
+        <tr><th scope="row">Bloodless (Off)</th><td>No blood or debris for this token.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>Related</h2>
+<ul>
+    <li><a href="/modules/bloodshed/">Bloodshed module page</a></li>
+    <li><a href="/modules/library/">Ionrift Library</a></li>
+    <li><a href="/modules/waterline/">Waterline</a></li>
+</ul>
+<p>Questions: <a href="https://discord.gg/vFGXf7Fncj" target="_blank" rel="noopener">Discord</a>.</p>

@@ -1,0 +1,146 @@
+---
+layout: guide.njk
+permalink: /guides/respite/
+title: "Respite setup guide"
+seoTitle: "Respite Setup Guide: Rests and Camp for Foundry VTT | Ionrift Workshop"
+description: "Install Ionrift Respite in Foundry VTT, start a first rest, pick a quick setup profile, and see what each setting does and its default."
+moduleId: respite
+moduleVersion: "4.5.4"
+date: 2026-12-26
+---
+<p><a href="/modules/respite/">Respite</a> runs long and short rests as a shared camp: activities, a campfire, night events, and optional food and water. This guide covers installing it, starting a rest, and the settings.</p>
+
+<h2>Requirements</h2>
+<ul>
+    <li>Foundry VTT v12 or later (verified on v14).</li>
+    <li>One of these game systems: D&amp;D 5e, Pathfinder 2e, Pathfinder 1e, Starfinder, D&amp;D 3.5e, or Old-School Essentials.</li>
+    <li><a href="/modules/library/">Ionrift Library</a> 3.3.1 or later.</li>
+    <li>Optional: Simple Calendar, for in-world dates and rest cooldown checks.</li>
+</ul>
+
+<h2>Step 1: Install and enable</h2>
+<ol>
+    <li>On the Foundry setup screen, open <strong>Add-on Modules</strong> and click <strong>Install Module</strong>.</li>
+    <li>Search for <strong>Ionrift Respite</strong> and click <strong>Install</strong>. If Foundry offers to install Ionrift Library as a dependency, accept.</li>
+    <li>Open the world, go to <strong>Game Settings &gt; Manage Modules</strong>, and enable both Ionrift Respite and Ionrift Library.</li>
+</ol>
+
+<h2>Step 2: Pick a quick setup profile</h2>
+<p>Open <strong>Game Settings &gt; Configure Settings &gt; Ionrift Respite</strong>. The <strong>Quick setup</strong> cards at the top set a group of options in one go. Each option can still be changed afterwards.</p>
+<figure>
+    <img src="/img/guides/respite/settings-quick-setup.webp" width="780" height="680" loading="lazy" decoding="async" alt="Ionrift Respite settings in Foundry. Quick setup shows Simple, Standard, Survival and Custom cards, with Survival marked Active. Below are Item Provisions, Custom Recipes and UI Theme.">
+    <figcaption>Quick setup with the Survival profile active.</figcaption>
+</figure>
+<ul>
+    <li><strong>Simple:</strong> rest and recovery only. No comfort, professions, food, encounters, or extra activities.</li>
+    <li><strong>Standard:</strong> professions, fletching, and night encounters. No comfort tiers or food.</li>
+    <li><strong>Survival:</strong> Standard plus comfort tiers, food, and water. Players cannot change item quantities.</li>
+    <li><strong>Custom:</strong> shown when the options no longer match one of the other three.</li>
+</ul>
+<p>Gritty Realism is not a profile. Respite reads it from the D&amp;D 5e system's own rest setting. Long rests then take 7 days of downtime, and short rests run overnight.</p>
+
+<h2>Step 3: Start a rest</h2>
+<p>The GM starts the rest, in either of two ways:</p>
+<ul>
+    <li>Type <code>/respite</code> in chat.</li>
+    <li>Select the token controls on the left of the canvas and click the campground icon.</li>
+</ul>
+<figure class="guide-figure--small">
+    <img src="/img/guides/respite/scene-control-campground.webp" width="105" height="91" loading="lazy" decoding="async" alt="Foundry token controls with the Respite campground icon, a small tent, outlined in red.">
+    <figcaption>The campground icon in the token controls.</figcaption>
+</figure>
+<p>When a player clicks Long Rest or Short Rest on a character sheet, Respite blocks the default dialog so the rest goes through the GM. To turn this off, open <strong>Player Restrictions</strong> and disable <strong>Intercept Player Rests</strong>.</p>
+
+<h2>Step 4: Choose the rest interface</h2>
+<p><strong>Rest Interface Mode</strong> sets where camp takes place.</p>
+<ul>
+    <li><strong>One window</strong> (default): the whole rest runs in a panel, with nothing placed on the map.</li>
+    <li><strong>Camp stations:</strong> places camp pieces on the scene for players to use. See <a href="https://github.com/ionrift-gm/ionrift-library/wiki/8-Camp-and-Stations" target="_blank" rel="noopener">Camp and Stations</a>.</li>
+</ul>
+<p>7-day downtime always uses one window.</p>
+
+<h2>Settings menus</h2>
+<p>Most options sit in menus on the Respite settings page.</p>
+<div class="guide-table" tabindex="0" role="region" aria-label="Settings menus">
+<table>
+    <thead><tr><th scope="col">Menu</th><th scope="col">Contents</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Event Pool</th><td>Browse, import, and enable night events.</td></tr>
+        <tr><th scope="row">Recovery Rules</th><td>Comfort, campfire, armor, Hit Dice, and spell slot recovery.</td></tr>
+        <tr><th scope="row">Travel &amp; Activities</th><td>Professions, training, fletching, night encounters, foraging, and hunting.</td></tr>
+        <tr><th scope="row">Food &amp; Sleep</th><td>Meal tracking, diets, and sleep needs for each character.</td></tr>
+        <tr><th scope="row">Item Provisions</th><td>Which items count as food or water, how long they last, and their diet tags.</td></tr>
+        <tr><th scope="row">Custom Recipes</th><td>Homebrew recipes by profession.</td></tr>
+        <tr><th scope="row">Player Restrictions</th><td>Rest buttons, item quantities, attunement, and spell preparation.</td></tr>
+        <tr><th scope="row">Reset Rest State</th><td>Clears a stuck rest, removes camp tokens from the active scene, and reloads every client.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>Defaults</h2>
+<p>These are the values before a quick setup profile is applied.</p>
+
+<h3>Recovery Rules</h3>
+<div class="guide-table" tabindex="0" role="region" aria-label="Recovery Rules defaults">
+<table>
+    <thead><tr><th scope="col">Setting</th><th scope="col">Effect</th><th scope="col">Default</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Comfort Rules</th><td>Terrain, fire, and gear change how much a long rest restores.</td><td>Off</td></tr>
+        <tr><th scope="row">Campfire Minigame</th><td>Light and tend the fire by hand. Off uses tier buttons.</td><td>On</td></tr>
+        <tr><th scope="row">Identify and Potion Tasting</th><td>Players can identify items and taste potions during a rest.</td><td>On</td></tr>
+        <tr><th scope="row">Armor Sleep Penalties</th><td>Sleeping in medium or heavy armor restores fewer Hit Dice and does not reduce exhaustion. Characters on watch are exempt.</td><td>On</td></tr>
+        <tr><th scope="row">Recovery Max Level</th><td>Highest spell slot a wizard or druid can recover on a short rest.</td><td>5</td></tr>
+        <tr><th scope="row">Song of Rest Timing</th><td>Roll the Bard's bonus die at the end of the short rest, or with the first Hit Die.</td><td>End of short rest</td></tr>
+        <tr><th scope="row">Max Value Hit Dice</th><td>Hit Dice heal their maximum plus CON on a short rest.</td><td>Off</td></tr>
+        <tr><th scope="row">Chef Treats Provide Sustenance</th><td>Chef treats count towards the day's food.</td><td>On</td></tr>
+        <tr><th scope="row">Campfire Warmth</th><td>On overnight short rests, a warm camp burns 1 fuel and adds +1 or +1d4 HP to each Hit Die spent.</td><td>Disabled</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3>Food &amp; Sleep</h3>
+<div class="guide-table" tabindex="0" role="region" aria-label="Food and Sleep defaults">
+<table>
+    <thead><tr><th scope="col">Setting</th><th scope="col">Effect</th><th scope="col">Default</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Track Food &amp; Water</th><td>Adds a meal phase to long rests. Characters use up rations and water.</td><td>Off</td></tr>
+        <tr><th scope="row">Partial Sustenance</th><td>Where terrain doubles food or water needs, half the amount still helps.</td><td>Off</td></tr>
+        <tr><th scope="row">Spoilage Name Suffixes</th><td>Adds the days left to perishable item names, such as Bird Eggs (3d).</td><td>Off</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3>Player Restrictions</h3>
+<div class="guide-table" tabindex="0" role="region" aria-label="Player Restrictions defaults">
+<table>
+    <thead><tr><th scope="col">Setting</th><th scope="col">Effect</th><th scope="col">Default</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Intercept Player Rests</th><td>Blocks the sheet's own rest buttons for players.</td><td>On</td></tr>
+        <tr><th scope="row">Lock Player Quantity Controls</th><td>Players cannot change item quantities on their sheets.</td><td>Off</td></tr>
+        <tr><th scope="row">Lock Attunement to Rest</th><td>Players can only change attunement during a rest.</td><td>On</td></tr>
+        <tr><th scope="row">Lock Spell Preparation to Long Rest</th><td>Players can only change prepared spells during a long rest. D&amp;D 5e only.</td><td>Off</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3>Display</h3>
+<div class="guide-table" tabindex="0" role="region" aria-label="Display defaults">
+<table>
+    <thead><tr><th scope="col">Setting</th><th scope="col">Effect</th><th scope="col">Default</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">UI Theme</th><td>Ionrift Glass (translucent) or Gilded Slate (opaque). Each user picks their own.</td><td>Ionrift Glass</td></tr>
+        <tr><th scope="row">Hide Terrain Banners</th><td>Removes the terrain artwork from the top of rest windows.</td><td>Off</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>System support</h2>
+<p>D&amp;D 5e has every feature, including short rests, cooking, and 7-day downtime. The other systems run the core rest flow with the campfire and that system's own recovery.</p>
+
+<h2>Related</h2>
+<ul>
+    <li><a href="https://github.com/ionrift-gm/ionrift-library/wiki/7-Respite-Rest-Flow" target="_blank" rel="noopener">Respite Rest Flow</a>: a rest from start to finish, 7-day downtime, and overnight short rests.</li>
+    <li><a href="https://github.com/ionrift-gm/ionrift-library/wiki/8-Camp-and-Stations" target="_blank" rel="noopener">Camp and Stations</a>: placing camp on a scene and running the campfire.</li>
+    <li><a href="https://github.com/ionrift-gm/ionrift-library/wiki/9-Cooking-and-Meals" target="_blank" rel="noopener">Cooking and Meals</a>: recipes, meal buffs, and food storage.</li>
+</ul>
+<p>Questions: <a href="https://discord.gg/vFGXf7Fncj" target="_blank" rel="noopener">Discord</a>.</p>
