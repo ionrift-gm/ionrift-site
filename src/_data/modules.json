@@ -89,7 +89,11 @@
     "install": { "method": "foundry", "manifest": "https://github.com/ionrift-gm/ionrift-quartermaster/releases/latest/download/module.json", "label": "Foundry Module" },
     "links": { "github": "https://github.com/ionrift-gm/ionrift-quartermaster", "foundryPackage": "https://foundryvtt.com/packages/ionrift-quartermaster", "patreon": "https://www.patreon.com/c/Ionrift", "wiki": "https://github.com/ionrift-gm/ionrift-library/wiki/10-Setup-Quartermaster" },
     "try": null,
-    "trailer": "DBLM4srxaGE",
+    "trailer": "dr4_Ym3jiDY",
+    "trailerTitle": "Ionrift Quartermaster: Custom Loot Caches for Foundry VTT",
+    "trailerCredits": [
+      "Music: \"Lord of the Land\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+    ],
     "highlights": ["Level-tuned loot", "Concealed magic items", "Scroll distribution"],
     "systems": ["dnd5e", "pf2e", "sf2e"],
     "detail": true,
