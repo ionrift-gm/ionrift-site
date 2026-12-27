@@ -10,13 +10,13 @@ patreonId: "159627407"
 patreonContentHash: "sha256:e2c7d9e629ea965a"
 patreonUrl: "/Ionrift/posts/ionrift-is-live-159627407"
 patreonLabel: "Ionrift on Patreon"
-coverVideo: "https://www.youtube.com/embed/DBLM4srxaGE"
-ogImage: "https://img.youtube.com/vi/DBLM4srxaGE/maxresdefault.jpg"
+coverVideo: "https://www.youtube.com/embed/dr4_Ym3jiDY"
+ogImage: "https://img.youtube.com/vi/dr4_Ym3jiDY/maxresdefault.jpg"
 ---
 
 [Quartermaster](/modules/quartermaster/) has been quietly available for about a week now, but I wanted the core item pack and the install pipeline solid before making noise about it. That's done. Here's what it is.
 
-[https://youtu.be/DBLM4srxaGE](https://youtu.be/DBLM4srxaGE)
+[https://youtu.be/dr4_Ym3jiDY](https://youtu.be/dr4_Ym3jiDY)
 
 * * *
 
