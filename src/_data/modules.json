@@ -253,7 +253,7 @@
     "seoTitle": "Luminance: Light Sources, Fuel Tracking and Vision Cones for Foundry VTT | Ionrift Workshop",
     "description": "Torch, lantern, and spell light tracking for Foundry VTT. Tracks burn duration and oil flasks across world time, with directional vision cones and close-range dark navigation.",
     "accent": "#F59E0B",
-    "icon": null,
+    "icon": "/img/modules/luminance.png",
     "status": "ea",
     "tier": "premium",
     "compatibility": "v12+, verified v14",
