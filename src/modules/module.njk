@@ -56,6 +56,7 @@ eleventyComputed:
             </div>
         </header>
 
+{% if (module.gallery and module.gallery.length) or module.trailer or module.preview %}
         <div class="module-trailer">
 {% if module.gallery and module.gallery.length %}
             <section class="module-gallery" data-gallery aria-roledescription="carousel" aria-label="{{ module.name }} screenshots">
@@ -114,12 +115,9 @@ eleventyComputed:
                 <figcaption class="module-trailer-preview-caption">{{ module.previewCaption }}</figcaption>
 {% endif %}
             </figure>
-{% else %}
-            <div class="module-trailer-placeholder">
-                <span>Trailer coming soon</span>
-            </div>
 {% endif %}
         </div>
+{% endif %}
 
         <div class="module-detail-body ionrift-window">
             <p class="module-detail-lead">{{ module.description }}</p>
