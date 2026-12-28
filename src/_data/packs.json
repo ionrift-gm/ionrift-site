@@ -211,28 +211,5 @@
     "preview": false,
     "status": "available",
     "order": 80
-  },
-  {
-    "id": "cursewright-archetypes",
-    "catalogKeys": [
-      "cursewright-core-overlay"
-    ],
-    "name": "Curse Archetypes",
-    "tier": "Acolyte",
-    "tierLabel": "Acolyte",
-    "tierBadge": "acolyte",
-    "modules": [
-      "Cursewright"
-    ],
-    "accent": "#8b5cf6",
-    "iconAccent": "#6de896",
-    "description": "Curse archetype plugins: weight shift, parasitic drain, and more.",
-    "category": "curse",
-    "image": "/img/packs/cursewright.webp",
-    "featured": false,
-    "landing": false,
-    "preview": true,
-    "status": "preview",
-    "order": 90
   }
 ]

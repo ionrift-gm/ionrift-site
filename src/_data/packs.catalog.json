@@ -102,15 +102,5 @@
     "name": "Craft Professions",
     "description": "Brewing craft profession recipes that reuse Core Cooking Pack forage. Drink icons ship in Core pack art.",
     "order": 80
-  },
-  {
-    "id": "cursewright-archetypes",
-    "catalogKeys": ["cursewright-core-overlay"],
-    "category": "curse",
-    "image": "/img/packs/cursewright.webp",
-    "featured": false,
-    "name": "Curse Archetypes",
-    "description": "Curse archetype plugins: weight shift, parasitic drain, and more.",
-    "order": 90
   }
 ]

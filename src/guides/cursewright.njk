@@ -1,0 +1,128 @@
+---
+layout: guide.njk
+permalink: /guides/cursewright/
+title: "Cursewright setup guide"
+seoTitle: "Cursewright Setup Guide: Cursed Items for Foundry VTT (D&D 5e & PF2e) | Ionrift Workshop"
+description: "Install Ionrift Cursewright 2.0 and Cursewright: Grimoire in Foundry VTT via Module Shelf, set up cursed items in D&D 5e and Pathfinder 2e, and review every world setting."
+moduleId: cursewright
+moduleVersion: "2.0.0"
+date: 2026-12-28
+---
+<p><a href="/modules/cursewright/">Cursewright</a> runs multi-stage cursed items in D&amp;D 5e and Pathfinder 2e: ordinary gear before identification, a working magic lure once identified, background escalation across combat and rests, and GM activation gates when a threshold is reached. This guide covers installing the free base module and the optional <strong>Cursewright: Grimoire</strong> expansion from the Modules page, placing cursed items in 5e and PF2e, authoring custom curses, and every world setting.</p>
+
+<h2>Requirements</h2>
+<ul>
+    <li>Foundry VTT v12 or later (verified on v14).</li>
+    <li>Game system: D&amp;D 5e (<code>dnd5e</code>) or Pathfinder 2e (<code>pf2e</code>).</li>
+    <li><a href="/modules/library/">Ionrift Library</a> 3.1.0 or later.</li>
+    <li>A free Ionrift membership on Patreon to unlock your personal install link for <code>ionrift-cursewright</code> on the <a href="/module-shelf/">Modules</a> page.</li>
+    <li>Optional: <strong>Cursewright: Grimoire</strong> (<code>ionrift-cursewright-grimoire</code>, Acolyte £5 tier on Patreon), which adds 10 cursed items and GM reference dossiers to the Curse Armory along with future Grimoire updates.</li>
+    <li>Optional: <a href="/modules/quartermaster/">Ionrift Quartermaster</a> 1.3.0 or later for seeding disguised curses into generated loot caches, and <a href="/modules/resonance/">Ionrift Resonance</a> 2.13.0 or later for curse sound triggers.</li>
+</ul>
+
+<h2>Step 1: Install Ionrift Library</h2>
+<ol>
+    <li>On the Foundry setup screen, open <strong>Add-on Modules</strong> and click <strong>Install Module</strong>.</li>
+    <li>Search for <strong>Ionrift Library</strong> in the Foundry package browser and click <strong>Install</strong>.</li>
+</ol>
+
+<h2>Step 2: Install Cursewright and Grimoire via Module Shelf</h2>
+<p>Neither <code>ionrift-cursewright</code> nor <code>ionrift-cursewright-grimoire</code> is listed in the public Foundry package browser. Both install through personal links from the <a href="/module-shelf/">Modules</a> page.</p>
+<ol>
+    <li>Open the <a href="/module-shelf/">Modules</a> page and click <strong>Connect to Patreon</strong>.</li>
+    <li>If your Patreon account is not an Ionrift member yet, click <strong>Join free on Patreon</strong>, complete the free sign-up, and click <strong>Check again</strong>.</li>
+    <li>On the <strong>Cursewright</strong> card, click <strong>Copy Foundry install link</strong>.</li>
+    <li>On the Foundry setup screen under <strong>Add-on Modules &gt; Install Module</strong>, paste the personal link into the <strong>Manifest URL</strong> field at the bottom and click <strong>Install</strong>.</li>
+    <li><strong>Optional (Acolyte tier and above):</strong> back on the <a href="/module-shelf/">Modules</a> page, click <strong>Copy Foundry install link</strong> on the <strong>Cursewright: Grimoire</strong> card, paste that link into Foundry's <strong>Manifest URL</strong> field, and click <strong>Install</strong>.</li>
+    <li>Launch your D&amp;D 5e or Pathfinder 2e world, open <strong>Game Settings &gt; Manage Modules</strong>, and enable <strong>Ionrift Library</strong>, <strong>Ionrift Cursewright</strong>, and (if installed) <strong>Ionrift Cursewright: Grimoire</strong>.</li>
+</ol>
+<p>Updates for both modules arrive through Foundry's standard module update check while your Patreon membership is active, including future Grimoire updates. Each link is tied to your Patreon account, so keep it out of public posts and support screenshots. Generating a replacement link on the <a href="/module-shelf/">Modules</a> page stops the previous link for that module.</p>
+
+<h2>Step 3: Open the Curse Registry and place an item</h2>
+<p>As GM, open the <strong>Curse Registry</strong> in any of three ways:</p>
+<ul>
+    <li>Click the skull icon (<strong>Curse Registry</strong>) in the header of Foundry's <strong>Items Directory</strong>, or press <code>Alt + C</code>.</li>
+    <li>Open <strong>Game Settings &gt; Configure Settings &gt; Ionrift Cursewright</strong> and click <strong>Manage Curses</strong>.</li>
+    <li>With Quartermaster enabled, open Quartermaster's <strong>Cursed Pool</strong> tab and click <strong>Curse Tracker</strong>.</li>
+</ul>
+<p>Switch to the <strong>Curse Armory</strong> tab to browse available curses:</p>
+<ul>
+    <li><strong>Free Core Armory (7 items, included in Cursewright 2.0):</strong> Potion of Poison (four potencies), Apothecary's Folly, Gauntlets of Ogre Power, Oathcleaver, Weasel Satchel, Wayfarer's Loadstone, and Fleetfoot Boots.</li>
+    <li><strong>Cursewright: Grimoire (10 Day One items, when Grimoire is enabled):</strong> Maw Satchel, Vigil Robe, Gilded Idol, and Kindling Cloak, plus six Iron &amp; Betrayal items (Verdant Fang, Hellforged Plate, Turncoat's Edge, Gorgonplate, Tallow-Palm Gloves, and Tightening Torque), each paired with a GM reference dossier.</li>
+</ul>
+<p>Click any Armory card to open its <strong>Drop Brief</strong>:</p>
+<ol>
+    <li>Check the party-level badge at the top. Where supported, toggle <strong>Scale Lv</strong> to match lower-level parties.</li>
+    <li>Pick a weapon profile or potion potency and quantity if the item offers them, and click <strong>Reference</strong> to read the GM running notes and removal rules.</li>
+    <li>Drag or deploy the item onto a character sheet, container, or scene floor. Dropping a <strong>Potion of Poison</strong> onto a matching healing potion stack blends the tainted dose into that stack without altering the player-facing name or icon.</li>
+</ol>
+
+<h2>Step 4: Set up D&amp;D 5e and Pathfinder 2e</h2>
+<p>Cursewright reads the active game system automatically and adjusts item stages, binding locks, identification checks, encumbrance, and curse removal rules.</p>
+<div class="guide-table" tabindex="0" role="region" aria-label="D&amp;D 5e and Pathfinder 2e rules comparison">
+<table>
+    <thead><tr><th scope="col">Mechanic</th><th scope="col">D&amp;D 5e (<code>dnd5e</code>)</th><th scope="col">Pathfinder 2e (<code>pf2e</code>)</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Party level &amp; gold</th><td>Reads the shared <a href="/modules/library/">Ionrift Library</a> party roster (or player-owned characters).</td><td>Reads the Ionrift Library party roster, PF2e's native Party sheet, or player-owned characters.</td></tr>
+        <tr><th scope="row">Lure names &amp; potions</th><td>Uses 5e names and potencies, such as <em>Bag of Holding</em> and <em>Potion of Healing</em> through <em>Supreme</em> (Con saves).</td><td>Uses PF2e names and potencies, such as <em>Spacious Pouch</em> and <em>Healing Potion (Lesser, Moderate, Greater, Major)</em> (Fortitude saves).</td></tr>
+        <tr><th scope="row">Binding &amp; bond locks</th><td>Tracks <strong>Attunement</strong> and equipped state. Bound curses block unattuning, unequipping, and deleting the item.</td><td>Tracks <strong>Invested</strong>, worn, and held state. Bound curses block uninvesting, dropping, and deleting the item.</td></tr>
+        <tr><th scope="row">Identification</th><td>Masked items present as mundane gear until identified through Quartermaster, <a href="/modules/respite/">Respite</a>, or the GM.</td><td>Applies PF2e level-based DCs (including Proficiency Without Level when enabled in system variants) with the +10 Unique DC adjustment to spot a hidden curse.</td></tr>
+        <tr><th scope="row">Weight &amp; encumbrance</th><td>Swelling curses add weight in pounds (<code>lb</code>).</td><td>Swelling curses convert weight shifts to PF2e <strong>Bulk</strong>.</td></tr>
+        <tr><th scope="row">Rests &amp; daily clocks</th><td>Advances on sheet Long Rests and <a href="/modules/respite/">Respite</a> rests.</td><td>Advances when resting for the night in PF2e or completing a Respite rest.</td></tr>
+        <tr><th scope="row">Breaking a curse</th><td>Recognises <em>Remove Curse</em> (and higher spell slot levels where a relic demands them).</td><td>Recognises <em>Cleanse Affliction</em> counteract ranks matched to the curse's tier.</td></tr>
+    </tbody>
+</table>
+</div>
+<p>When paired with <a href="/modules/quartermaster/">Quartermaster</a>, Cursewright registers its compiled items with Quartermaster's cursed item sources on world load. Turn on the <strong>Cursed Item Pool</strong> in Quartermaster's settings to let generated loot caches draw from your active Armory.</p>
+
+<h2>Step 5: Run active curses and build custom ones</h2>
+<p>Once a character picks up, attunes to, or invests a cursed item, it appears under the <strong>In Play</strong> tab of the Curse Registry:</p>
+<ul>
+    <li>Monitor live exposure counters, phase progression, and tainted consumable stacks across the party.</li>
+    <li>When an item crosses a phase threshold, an activation prompt lets you <strong>Apply &amp; Narrate</strong> in chat, <strong>Silent Activate</strong> with no chat card, or dismiss the prompt until a later scene.</li>
+    <li>Use row controls on any tracked curse to whisper a stage hint to the bearer, open its GM reference journal, or advance and lift stages manually.</li>
+</ul>
+<p>To customize or author curses:</p>
+<ul>
+    <li><strong>Reskin:</strong> open any built-in Armory item and edit its Masked, Identified, and Awakened names, icons, and descriptions while keeping its underlying rules.</li>
+    <li><strong>New Curse (scoped Custom Curse workbench):</strong> click <strong>New Curse</strong> in the Curse Registry toolbar. Drop an existing Foundry weapon, wearable, trinket, or consumable to adopt its stats and icon (or choose a base gear type), pick a progression clock (<strong>Exposure</strong>, <strong>Long Rests</strong>, <strong>Combat Rounds</strong>, <strong>Item Activations</strong>, or <strong>Immediate on Use</strong> for a single-use trap), choose pacing, severity tier, and an awakened penalty (saving throws, attack rolls, skill checks, Deception and Stealth, Armor Class, walking speed, dead weight, or table-rule text), and optionally attach GM-confirmed player whispers or an awakening Macro Unique ID.</li>
+</ul>
+<p>Feel free to share cursed-item homebrew in <strong>#community-packs</strong> on the <a href="https://discord.gg/vFGXf7Fncj" target="_blank" rel="noopener">Ionrift Discord</a>.</p>
+
+<h2>Settings menus</h2>
+<p>Open <strong>Game Settings &gt; Configure Settings &gt; Ionrift Cursewright</strong> (GM only). Two menus sit at the top under <strong>Start here</strong>, alongside a question-mark button that opens the in-world GM Setup Guide journal.</p>
+<div class="guide-table" tabindex="0" role="region" aria-label="Cursewright settings menus">
+<table>
+    <thead><tr><th scope="col">Menu</th><th scope="col">Contents</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Manage Curses</th><td>Opens the Curse Registry panel (<strong>In Play</strong> tracker, <strong>Curse Armory</strong>, <strong>New Curse</strong> workbench, compendium compiler, and world rescan).</td></tr>
+        <tr><th scope="row">Manage Packs</th><td>Shows registered expansion modules such as <strong>Cursewright: Grimoire</strong> and imports or toggles local curse data packs. Overlay packs for <a href="/modules/quartermaster/">Quartermaster</a>, <a href="/modules/respite/">Respite</a>, and <a href="/modules/resonance/">Resonance</a> download separately from the <a href="/overlay-shelf/">Packs</a> page.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>World settings</h2>
+<p>All Cursewright settings are world-scoped and visible only to the GM.</p>
+<div class="guide-table" tabindex="0" role="region" aria-label="Cursewright world settings">
+<table>
+    <thead><tr><th scope="col">Setting</th><th scope="col">Effect</th><th scope="col">Default</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Show Curse Badge on Inventory Items</th><td>Shows a small GM-only skull badge on cursed item icons in character sheets and Item Piles. Players never see it.</td><td>On</td></tr>
+        <tr><th scope="row">Allow Player Curse Whispers</th><td>Allows GM-confirmed short chat whispers to players. Turn off to silence player curse whispers across the world and keep every stage cue GM-only.</td><td>On</td></tr>
+        <tr><th scope="row">Compulsion Automation Default</th><td>How curses that force a strike or save resolve: <strong>Ask</strong> (confirm strikes; player rolls saves), <strong>GM Confirm</strong> (confirm strikes; GM rolls saves), or <strong>Auto</strong> (unprompted actions).</td><td>Ask</td></tr>
+        <tr><th scope="row">When a Bearer Tries to Remove a Locked Item</th><td>What happens when a player tries to remove a locked cursed item (the GM is always told privately): <strong>Nothing, just tell me</strong>, <strong>Add exposure</strong>, <strong>Jump to the next phase</strong>, or <strong>Ask me each time</strong>.</td><td>Add exposure</td></tr>
+        <tr><th scope="row">Exposure Added per Attempt</th><td>Exposure added (1 to 50) when a removal attempt adds exposure or asks each time.</td><td>10</td></tr>
+        <tr><th scope="row">How Often an Attempt Counts</th><td><strong>Once per rest</strong> (repeated tries between rests only advance the curse once) or <strong>Every attempt</strong>.</td><td>Once per rest</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>Related</h2>
+<ul>
+    <li><a href="/modules/cursewright/">Cursewright module page</a>: overview of Cursewright 2.0 and Cursewright: Grimoire.</li>
+    <li><a href="/module-shelf/">Modules</a>: personal Foundry install links for Cursewright and Cursewright: Grimoire.</li>
+    <li><a href="/overlay-shelf/">Packs</a>: downloadable overlay packs for Quartermaster, Respite, and Resonance.</li>
+    <li><a href="/modules/quartermaster/">Quartermaster</a>: level-scaled loot caches and concealed magic items.</li>
+    <li><a href="/modules/library/">Ionrift Library</a>: shared party roster and creature classification.</li>
+</ul>
+<p>Questions: <a href="https://discord.gg/vFGXf7Fncj" target="_blank" rel="noopener">Discord</a>.</p>

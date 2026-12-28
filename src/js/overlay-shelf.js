@@ -38,8 +38,8 @@ function statusUrl() {
   return `${API_BASE}/packs/status`;
 }
 
-/** Overlay ids hidden on the Shelf until a real GCS pack exists. */
-const SHELF_OVERLAY_HIDE = new Set(["cursewright-core-overlay"]);
+/** Legacy Cursewright overlay placeholder; Cursewright and Cursewright: Grimoire install via Module Shelf. */
+const SHELF_OVERLAY_HIDE = new Set(["cursewright-core-overlay", "ionrift-cursewright-grimoire"]);
 
 const MODULE_LABELS = {
   "ionrift-respite": "Respite",

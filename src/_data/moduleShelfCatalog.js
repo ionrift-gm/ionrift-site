@@ -41,7 +41,7 @@ export default function () {
         foundryPackage: m.links?.foundryPackage || null,
         github: m.links?.github || null,
         patreon: m.links?.patreon || null,
-        detailUrl: m.detail ? `/modules/${m.id}/` : null,
+        detailUrl: m.detailUrl || (m.detail ? `/modules/${m.id}/` : null),
         accessLabel: m.accessLabel || null,
       };
     });
