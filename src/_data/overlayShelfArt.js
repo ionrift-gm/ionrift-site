@@ -42,6 +42,12 @@ const FALLBACKS = {
     name: "Quartermaster Core Art",
     description: "Painted item and container icons for Core, Frost & Stone, and Bone & Dust caches.",
   },
+  "cursewright-core-art-overlay": {
+    image: "/img/packs/thumbs/cursewright.jpg",
+    cover: "/img/packs/cursewright.webp",
+    name: "Cursewright Core Art",
+    description: "Optional revealed-state item icons for Cursewright Core Armory and Grimoire cursed items.",
+  },
   "quartermaster-frost-stone-overlay": {
     image: "/img/packs/thumbs/frost-stone.jpg",
     cover: "/img/packs/frost-stone.webp",

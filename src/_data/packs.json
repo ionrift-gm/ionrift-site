@@ -73,6 +73,30 @@
     "order": 25
   },
   {
+    "id": "cursewright-core-art",
+    "catalogKeys": [
+      "cursewright-core-art-overlay"
+    ],
+    "name": "Cursewright Core Art",
+    "tier": "Free",
+    "tierLabel": "Public",
+    "tierBadge": "public",
+    "modules": [
+      "Cursewright"
+    ],
+    "accent": "#8b5cf6",
+    "iconAccent": "#6de896",
+    "description": "Optional revealed-state item icons for Cursewright Core Armory and Grimoire cursed items.",
+    "category": "curse",
+    "ai": "art",
+    "image": "/img/packs/cursewright.webp",
+    "featured": false,
+    "landing": false,
+    "preview": false,
+    "status": "available",
+    "order": 28
+  },
+  {
     "id": "wanderers",
     "catalogKeys": [
       "respite-wanderers-overlay"
