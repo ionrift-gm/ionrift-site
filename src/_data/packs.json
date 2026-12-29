@@ -86,7 +86,7 @@
     ],
     "accent": "#8b5cf6",
     "iconAccent": "#6de896",
-    "description": "Optional revealed-state item icons for Cursewright Starter Armory and Grimoire cursed items.",
+    "description": "Optional revealed-state item icons for Cursewright Core Armory and Grimoire cursed items.",
     "category": "curse",
     "ai": "art",
     "image": "/img/packs/cursewright.webp",

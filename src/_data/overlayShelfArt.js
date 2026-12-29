@@ -46,7 +46,7 @@ const FALLBACKS = {
     image: "/img/packs/thumbs/cursewright.jpg",
     cover: "/img/packs/cursewright.webp",
     name: "Cursewright Core Art",
-    description: "Optional revealed-state item icons for Cursewright Starter Armory and Grimoire cursed items.",
+    description: "Optional revealed-state item icons for Cursewright Core Armory and Grimoire cursed items.",
   },
   "quartermaster-frost-stone-overlay": {
     image: "/img/packs/thumbs/frost-stone.jpg",
