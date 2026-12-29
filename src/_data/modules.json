@@ -285,7 +285,7 @@
     "seoTitle": "Cursewright: Cursed Items and Escalating Curses for Foundry VTT (D&D 5e & PF2e) | Ionrift Workshop",
     "seoDescription": "Foundry VTT cursed items module for D&D 5e and Pathfinder 2e. Multi-stage escalating curses, GM activation gates, a free 7-item Core Armory, custom curse workbench, and Cursewright: Grimoire.",
     "detailTagline": "Escalating cursed items for D&D 5e and Pathfinder 2e",
-    "description": "Multi-stage cursed items for D&D 5e and Pathfinder 2e with hidden escalation, combat triggers, GM activation gates, a 7-item core armory, and a custom curse workbench.",
+    "description": "Multi-stage cursed items for D&D 5e and Pathfinder 2e with hidden escalation, GM activation gates, a 7-item Core Armory, and custom curse authoring.",
     "accent": "#8b5cf6",
     "iconAccent": "#6de896",
     "icon": "/img/modules/cursewright.png",
@@ -310,30 +310,23 @@
     "related": ["quartermaster"],
     "seoSections": [
       {
-        "heading": "Three-stage curses, combat triggers, and GM activation gates",
+        "heading": "Three stages and GM activation gates",
         "paragraphs": [
-          "Cursed items move through three stages on the character sheet: Masked (ordinary gear before identification), Identified (a working magic lure), and Activated (the true curse). Players see only what the active stage exposes while usage, combat rounds, and rests advance the curse counter in the background.",
-          "When a curse reaches a threshold, the GM chooses whether to send chat narration, apply the stage silently, or hold it for a better scene. Bound curses lock attunement or investment and block players from dropping or deleting the item until the curse is lifted. Deceptive poison potions share the exact name and icon of real healing potions and blend into existing stacks until consumed."
+          "Items move through three stages on the character sheet: Masked (ordinary gear), Identified (a working magic lure), and Activated (the true curse). Usage, combat rounds, and rests advance the curse in the background while players see only the active stage.",
+          "At each threshold, the GM can narrate in chat, apply the stage silently, or hold it for a later scene. Bound curses lock attunement or investment and block dropping or deleting the item, and poison potions blend into real healing potion stacks until drunk."
         ]
       },
       {
-        "heading": "Free Core Armory and Custom Curse workbench",
+        "heading": "Core Armory, custom curses, and packs",
         "paragraphs": [
-          "Cursewright 2.0 is available with a free Ionrift membership on Patreon through the Modules page. It ships with a 7-item Core Armory: Potion of Poison across four potencies, Apothecary's Folly, Gauntlets of Ogre Power, Oathcleaver, Weasel Satchel, Wayfarer's Loadstone, and Fleetfoot Boots.",
-          "Any built-in curse can be reskinned with custom names, icons, and stage text. The scoped Custom Curse workbench turns any Foundry weapon, wearable, trinket, or consumable into a timed three-stage curse or single-use trap with progression clocks, severity tiers, saving throw or speed penalties, GM-confirmed player whispers, and optional awakening macros."
+          "Ships with a 7-item Core Armory, plus tools to reskin built-in curses or turn any weapon, wearable, trinket, or consumable into a three-stage curse or single-use trap.",
+          "Optional packs add revealed item icons (Core Pack Art, free on the Packs page) and 10 extra curses with GM dossiers (Cursewright: Grimoire, Acolyte tier on Patreon)."
         ]
       },
       {
-        "heading": "Cursewright: Grimoire expansion (Acolyte)",
+        "heading": "D&D 5e, Pathfinder 2e, and Quartermaster",
         "paragraphs": [
-          "Cursewright: Grimoire (v1.0.0) is an optional overlay pack for Cursewright on the Packs page (/overlay-shelf/) at the Acolyte (£5) tier. Once installed with Cursewright 2.0, it registers 10 Day One items and their GM reference dossiers straight into the Curse Armory: Maw Satchel, Vigil Robe, Gilded Idol, and Kindling Cloak, plus six Iron & Betrayal items (Verdant Fang, Hellforged Plate, Turncoat's Edge, Gorgonplate, Tallow-Palm Gloves, and Tightening Torque).",
-          "Connect Patreon on the Packs page, download the Grimoire overlay, unzip it into Foundry's Data folder under ionrift-data/overlays/ionrift-cursewright/grimoire/, and reload the world. Future Grimoire updates are available from the Packs page while your Acolyte membership is active."
-        ]
-      },
-      {
-        "heading": "D&D 5e, Pathfinder 2e, and Quartermaster support",
-        "paragraphs": [
-          "Supports D&D 5e and Pathfinder 2e on Foundry VTT v12 or later, verified on v14. Rules adapt to the active system, covering attunement, pounds, and Remove Curse in D&D 5e alongside investment, Bulk, level-based DCs, and Cleanse Affliction in Pathfinder 2e. Requires Ionrift Library, and pairs with Ionrift Quartermaster to seed disguised curses into generated loot caches."
+          "Adapts binding locks, identification checks, encumbrance, and curse removal to D&D 5e or Pathfinder 2e on Foundry v12 or later, verified on v14. Requires Ionrift Library, and pairs with Quartermaster to seed disguised curses into loot caches."
         ]
       }
     ]
