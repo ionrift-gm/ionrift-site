@@ -98,7 +98,7 @@
     "catalogKeys": ["cursewright-core-art-overlay"],
     "category": "curse",
     "ai": "art",
-    "image": "/img/packs/cursewright.webp",
+    "image": "/img/packs/cursewright-core-art.webp",
     "featured": false,
     "name": "Cursewright Core Art",
     "description": "Optional revealed-state item icons for Cursewright Core Armory and Grimoire cursed items.",
