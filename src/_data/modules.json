@@ -301,7 +301,10 @@
     },
     "links": { "github": null, "foundryPackage": null, "patreon": "https://www.patreon.com/c/Ionrift", "guide": "/guides/cursewright/" },
     "try": null,
-    "trailer": "3C12IIHVs3M",
+    "trailer": "NbqxSgOdT8g",
+    "trailerCredits": [
+      "Music: \"Danse Macabre\" Kevin MacLeod (incompetech.com), CC BY 4.0"
+    ],
     "accessLabel": "Patreon Member",
     "highlights": ["Multi-stage progression", "7-item core armory", "Custom curse workbench"],
     "systems": ["dnd5e", "pf2e"],
