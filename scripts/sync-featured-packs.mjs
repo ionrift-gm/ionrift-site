@@ -136,9 +136,12 @@ function buildPack(product, registry, moduleByName) {
   });
 
   const tier = highestTier(entries.map((entry) => entry.tier));
-  const tierLabel = entries.every((entry) => catalogPublicDownload(entry.key))
+  let tierLabel = entries.every((entry) => catalogPublicDownload(entry.key))
     ? "Public"
     : (TIER_LABELS[tier] || tier);
+  if (product.id === "cursewright-core-art") {
+    tierLabel = "Free (members)";
+  }
   const tierBadge = tierLabel === "Public"
     ? "public"
     : (tier === "Free" ? "subscriber" : tier.toLowerCase());

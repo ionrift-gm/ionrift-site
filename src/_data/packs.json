@@ -79,8 +79,8 @@
     ],
     "name": "Cursewright Core Art",
     "tier": "Free",
-    "tierLabel": "Public",
-    "tierBadge": "public",
+    "tierLabel": "Free (members)",
+    "tierBadge": "subscriber",
     "modules": [
       "Cursewright"
     ],
