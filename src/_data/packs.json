@@ -213,11 +213,11 @@
     "order": 80
   },
   {
-    "id": "cursewright-archetypes",
+    "id": "cursewright-grimoire",
     "catalogKeys": [
-      "cursewright-core-overlay"
+      "ionrift-cursewright-grimoire"
     ],
-    "name": "Curse Archetypes",
+    "name": "Cursewright: Grimoire",
     "tier": "Acolyte",
     "tierLabel": "Acolyte",
     "tierBadge": "acolyte",
@@ -226,13 +226,13 @@
     ],
     "accent": "#8b5cf6",
     "iconAccent": "#6de896",
-    "description": "Curse archetype plugins: weight shift, parasitic drain, and more.",
+    "description": "10 cursed items (4 core relics and 6 Iron & Betrayal items) for Cursewright. Requires Cursewright 2.0.",
     "category": "curse",
     "image": "/img/packs/cursewright.webp",
     "featured": false,
     "landing": false,
-    "preview": true,
-    "status": "preview",
+    "preview": false,
+    "status": "available",
     "order": 90
   }
 ]

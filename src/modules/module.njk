@@ -201,6 +201,8 @@ eleventyComputed:
             </div>
 
 {% if module.status == "retired" %}
+{% elif module.install and module.install.method == "patreon-manifest" and module.install.minTier == "Free" %}
+            <p class="module-install-note">Join free on Patreon, then open the <a href="/module-shelf/">Modules</a> page, Connect Patreon, and copy the personal Foundry install link. Paste it into Foundry Add-on Modules. Not listed in the public Foundry browser.</p>
 {% elif module.install and module.install.method == "patreon-manifest" %}
             <p class="module-install-note">Subscribe on Patreon ({{ module.install.minTier or "Acolyte" }}+), then open the <a href="/module-shelf/">Modules</a> page, Connect Patreon, and copy the personal Foundry install link. Paste it into Foundry Add-on Modules. Not listed in the public Foundry browser.</p>
 {% elif module.install and module.links.github %}
