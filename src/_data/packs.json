@@ -211,5 +211,28 @@
     "preview": false,
     "status": "available",
     "order": 80
+  },
+  {
+    "id": "cursewright-grimoire",
+    "catalogKeys": [
+      "ionrift-cursewright-grimoire"
+    ],
+    "name": "Cursewright: Grimoire",
+    "tier": "Acolyte",
+    "tierLabel": "Acolyte",
+    "tierBadge": "acolyte",
+    "modules": [
+      "Cursewright"
+    ],
+    "accent": "#8b5cf6",
+    "iconAccent": "#6de896",
+    "description": "10 cursed items (4 core relics and 6 Iron & Betrayal items) for Cursewright. Requires Cursewright 2.0.",
+    "category": "curse",
+    "image": "/img/packs/cursewright.webp",
+    "featured": false,
+    "landing": false,
+    "preview": false,
+    "status": "available",
+    "order": 90
   }
 ]

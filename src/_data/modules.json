@@ -326,8 +326,8 @@
       {
         "heading": "Cursewright: Grimoire expansion (Acolyte)",
         "paragraphs": [
-          "Cursewright: Grimoire (v1.0.0) is an optional expansion at the Acolyte (£5) tier on the Modules page. Once installed and enabled alongside Cursewright 2.0, it registers 10 Day One items and their GM reference dossiers straight into the Curse Armory: Maw Satchel, Vigil Robe, Gilded Idol, and Kindling Cloak, plus six Iron & Betrayal items (Verdant Fang, Hellforged Plate, Turncoat's Edge, Gorgonplate, Tallow-Palm Gloves, and Tightening Torque).",
-          "Install Grimoire once from the Modules page to receive future Grimoire updates through Foundry's standard module update check while your Acolyte membership is active."
+          "Cursewright: Grimoire (v1.0.0) is an optional overlay pack for Cursewright on the Packs page (/overlay-shelf/) at the Acolyte (£5) tier. Once installed with Cursewright 2.0, it registers 10 Day One items and their GM reference dossiers straight into the Curse Armory: Maw Satchel, Vigil Robe, Gilded Idol, and Kindling Cloak, plus six Iron & Betrayal items (Verdant Fang, Hellforged Plate, Turncoat's Edge, Gorgonplate, Tallow-Palm Gloves, and Tightening Torque).",
+          "Connect Patreon on the Packs page, download the Grimoire overlay, unzip it into Foundry's Data folder under ionrift-data/overlays/ionrift-cursewright/grimoire/, and reload the world. Future Grimoire updates are available from the Packs page while your Acolyte membership is active."
         ]
       },
       {
@@ -337,33 +337,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "cursewright-grimoire",
-    "name": "Cursewright: Grimoire",
-    "tagline": "Cursed Item Expansion",
-    "description": "Acolyte expansion for Cursewright with 10 cursed items (4 signature relics and 6 Iron & Betrayal items), GM reference dossiers, and ongoing Grimoire updates.",
-    "accent": "#8b5cf6",
-    "iconAccent": "#6de896",
-    "icon": "/img/modules/cursewright.png",
-    "status": "ga",
-    "tier": "premium",
-    "compatibility": "v12+, verified v14",
-    "install": {
-      "method": "patreon-manifest",
-      "moduleId": "ionrift-cursewright-grimoire",
-      "minTier": "Acolyte",
-      "manifest": null,
-      "label": "Get install link"
-    },
-    "links": { "github": null, "foundryPackage": null, "patreon": "https://www.patreon.com/c/Ionrift", "guide": "/guides/cursewright/" },
-    "accessLabel": "Acolyte, on Patreon",
-    "highlights": ["10 cursed items", "GM reference dossiers", "Grimoire updates"],
-    "systems": ["dnd5e", "pf2e"],
-    "detail": false,
-    "detailUrl": "/modules/cursewright/",
-    "shelfOnly": true,
-    "order": 41
   },
   {
     "id": "quiz-night",
