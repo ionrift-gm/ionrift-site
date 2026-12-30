@@ -226,7 +226,14 @@ function formatPublishedAt(iso) {
   });
 }
 
+function isCursewrightCoreArtMembers(row) {
+  return row.id === "cursewright-core-art-overlay" && tierLabel(row) === "Member";
+}
+
 function packTierBadge(row) {
+  if (isCursewrightCoreArtMembers(row)) {
+    return `<span class="ui-badge ui-badge--neon">Free (members)</span>`;
+  }
   if (row.downloadMode === "public" || row.publicDownload) {
     return `<span class="ui-badge ui-badge--teal">Public</span>`;
   }
@@ -244,7 +251,7 @@ function packTierBadge(row) {
 }
 
 function tileMetaBits(row) {
-  const bits = [tierLabel(row), row.latest ? `v${row.latest}` : null];
+  const bits = [isCursewrightCoreArtMembers(row) ? "Free (members)" : tierLabel(row), row.latest ? `v${row.latest}` : null];
   const published = formatPublishedAt(row.publishedAt);
   if (published) bits.push(published);
   return bits.filter(Boolean);
@@ -296,7 +303,7 @@ function renderOverlayTile(row) {
     selected ? "shelf-tile--selected" : "",
   ].filter(Boolean).join(" ");
 
-  const headBadge = isEntitledOrPublic
+  const headBadge = isEntitledOrPublic || isCursewrightCoreArtMembers(row)
     ? packTierBadge(row)
     : `<span class="ui-badge ui-badge--patreon-blue">${PATREON_ICON}<span>Patreon content</span></span>`;
 
